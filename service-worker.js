@@ -1,4 +1,4 @@
-const CACHE_NAME = 'haq-bolo-v8';
+const CACHE_NAME = 'haq-bolo-v9';
 const AUDIO_CACHE = 'haq-bolo-audio-v3';
 const ASSETS = [
   './',
