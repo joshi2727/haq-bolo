@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f5f5f5" />
+  <meta name="description" content="Haq Bolo — Voice-first legal rights companion for India. Speak in Hindi, Hinglish, Marathi, Tamil, Telugu, or English." />
+  <title>Haq Bolo — हक़ बोलो | Voice Legal Rights</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <!-- Soft pastel atmospheric background orbs (inspired by ElevenLabs editorial design) -->
+  <div class="ambient-orbs" aria-hidden="true">
+    <div class="orb orb-mint"></div>
+    <div class="orb orb-peach"></div>
+    <div class="orb orb-lavender"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Top Navigation -->
+    <header class="top-bar">
+      <button id="logoBtn" class="brand-btn" type="button" aria-label="Haq Bolo Home (Long press for Demo Mode)">
+        <span class="brand-mark" aria-hidden="true">हक़</span>
+        <span class="brand-text">
+          <strong>Haq Bolo</strong>
+          <small>बोलो, जानो, हक़ पाओ</small>
+        </span>
+      </button>
+
+      <div class="top-actions">
+        <button id="captionsToggleBtn" class="pill-btn pill-outline" type="button" aria-pressed="true" title="Toggle live captions">
+          <span aria-hidden="true">💬</span>
+          <span id="captionsToggleLabel">Captions</span>
+        </button>
+        <button id="panicBtn" class="pill-btn pill-panic" type="button" aria-label="Emergency Help 112">
+          <span aria-hidden="true">🆘</span>
+          <span id="panicBtnLabel">बचाओ / Help</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Language Chips -->
+    <nav class="lang-strip" aria-label="Select Language">
+      <button class="lang-chip active" data-lang="hi" type="button">हिन्दी</button>
+      <button class="lang-chip" data-lang="mr" type="button">मराठी</button>
+      <button class="lang-chip" data-lang="ta" type="button">தமிழ்</button>
+      <button class="lang-chip" data-lang="te" type="button">తెలుగు</button>
+      <button class="lang-chip" data-lang="en" type="button">English</button>
+    </nav>
+
+    <!-- Voice Notice Banner (shown if device lacks TTS voice or mic is unavailable) -->
+    <div id="noticeBanner" class="notice-banner hidden" role="status" aria-live="polite"></div>
+
+    <!-- Live Captions Box (shows what the app is speaking) -->
+    <section id="captionsBox" class="captions-box" aria-live="polite" aria-label="Spoken Captions">
+      <div class="captions-tag">
+        <span class="speaker-dot" id="speakerDot"></span>
+        <span id="captionsTagText">Haq Bolo</span>
+      </div>
+      <p id="captionsText" class="captions-text">नमस्ते। बताइए क्या हुआ? बस बोलिए।</p>
+    </section>
+
+    <!-- Main Dynamic Stage -->
+    <main id="mainStage" class="main-stage">
+      <!-- Populated by js/ui.js -->
+    </main>
+
+    <!-- Demo Panel (hidden unless ?demo=1 or long-press on logo) -->
+    <aside id="demoPanel" class="demo-panel hidden" aria-label="Demo Mode Simulator">
+      <div class="demo-header">
+        <strong>🎬 Demo Mode (Simulated Voice)</strong>
+        <button id="demoCloseBtn" class="demo-close" type="button" aria-label="Hide Demo Panel">✕ Hide</button>
+      </div>
+      <p class="demo-hint">Tap any phrase to simulate speaking it (works even without mic):</p>
+      <div id="demoButtons" class="demo-buttons"></div>
+    </aside>
+
+    <!-- Footer: Privacy & Legal Awareness Disclaimer -->
+    <footer class="app-footer">
+      <p id="disclaimerText" class="disclaimer-line">⚖️ यह कानूनी जानकारी (legal awareness) है, कानूनी सलाह नहीं।</p>
+      <p id="privacyText" class="privacy-line">🔒 आपकी आवाज़ आपके ब्राउज़र की स्पीच सेवा से प्रोसेस होती है। Haq Bolo इसे सेव नहीं करता।</p>
+    </footer>
+  </div>
+
+  <!-- Say It For Me Fullscreen Overlay -->
+  <div id="sayItModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="sayItTitle">
+    <div class="modal-card sayit-card">
+      <div class="modal-head">
+        <span id="sayItTitle" class="modal-eyebrow">🔊 मेरे बदले बोलो / SAY IT FOR ME</span>
+        <button id="sayItCloseBtn" class="pill-btn pill-outline" type="button">✕</button>
+      </div>
+      <p id="sayItStatement" class="sayit-statement"></p>
+      <div class="modal-actions">
+        <button id="sayItReplayBtn" class="big-action-btn primary-btn" type="button">
+          🔊 <span id="sayItReplayLabel">फिर से बोलें / Speak Loudly</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/ui.js"></script>
+</body>
+</html>

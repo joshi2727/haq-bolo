@@ -1,0 +1,38 @@
+{
+  "wages": {
+    "hi": {
+      "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+      "label": "रुकी हुई पगार / मज़दूरी",
+      "confirmPrompt": "आप कह रहे हैं कि आपकी पगार या मज़दूरी रोक ली गई है। क्या यह सही है?",
+      "rights": [
+        "कानून के अनुसार समय पर और तय न्यूनतम मज़दूरी (Minimum Wage) से कम नहीं मिलनी चाहिए।",
+        "मालिक या ठेकेदार बिना सही कारण के आपकी मेहनत की कमाई नहीं रोक सकता।",
+        "सबूत संभाल कर रखें — हाज़िरी रजिस्टर की फोटो, WhatsApp मैसेज, कॉल रिकॉर्डिंग या बैंक स्टेटमेंट।",
+        "मुफ़्त कानूनी मदद के लिए आप राष्ट्रीय विधिक सेवा प्राधिकरण (NALSA) से 15100 पर बात कर सकते हैं।"
+      ],
+      "whatToSay": "सर, मेरा काम पूरा हो चुका है और कानून के हिसाब से मेरी पूरी पगार समय पर मिलनी चाहिए। कृपया मुझे भुगतान की तारीख लिखकर या मैसेज में दे दें।",
+      "nextStep": "पहले ठेकेदार या मालिक को WhatsApp या लिखकर पैसे मांगें। न दें तो अपने क्षेत्र के लेबर ऑफिस (Labour Commissioner) में शिकायत करें या 15100 पर मुफ़्त कानूनी मदद लें।",
+      "helpline": {
+        "number": "15100",
+        "label": "15100 — मुफ़्त कानूनी मदद (NALSA)"
+      }
+    },
+    "en": {
+      "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+      "label": "Unpaid or Cut Wages",
+      "confirmPrompt": "You are saying your salary or wages have been withheld or cut. Is that right?",
+      "rights": [
+        "Wages must be paid on time and cannot be below the legal minimum wage.",
+        "An employer or contractor cannot withhold earned wages without a valid legal reason.",
+        "Keep proof safe: attendance photos, WhatsApp messages, call logs, or UPI/bank records.",
+        "You can get free legal aid anytime by calling NALSA at 15100."
+      ],
+      "whatToSay": "Sir, I have completed my work and by law my full wages must be paid on time. Please confirm the exact payment date in writing or on message.",
+      "nextStep": "First send a written message asking for your pending wages. If they refuse, complain at your local Labour Office or call 15100 for free legal aid.",
+      "helpline": {
+        "number": "15100",
+        "label": "15100 — Free Legal Aid (NALSA)"
+      }
+    }
+  }
+}

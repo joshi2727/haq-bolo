@@ -1,0 +1,367 @@
+/**
+ * ui.js — DOM rendering, Captions, Demo Mode, Say-It-For-Me, and Bootstrapping
+ */
+
+import { VoiceEngine } from './voice.js';
+import { ConversationFlow, SITUATION_ICONS } from './flow.js';
+
+const DEMO_PHRASES = [
+  { label: '💰 Wages (Hinglish)', text: 'Do mahine se pagaar nahi mili, thekedaar phone nahi utha raha' },
+  { label: '🚓 Police Stop', text: 'Police ne mujhe roka hai aur kuch bata nahi rahi' },
+  { label: '🏠 Landlord / Deposit', text: 'Landlord deposit nahi de raha aur ghar khaali karne bol raha hai' },
+  { label: '📱 UPI Fraud', text: 'UPI se mere paise kat gaye' },
+  { label: '🛡️ Harassment / DV', text: 'Mere saath ghar mein maarpeet hoti hai' },
+  { label: '🔇 Noise / Failure Case', text: '...', simulateNoise: true },
+];
+
+async function init() {
+  const res = await fetch('./data/knowledge.json');
+  const knowledge = await res.json();
+
+  const els = {
+    mainStage: document.getElementById('mainStage'),
+    captionsBox: document.getElementById('captionsBox'),
+    captionsText: document.getElementById('captionsText'),
+    captionsToggleBtn: document.getElementById('captionsToggleBtn'),
+    speakerDot: document.getElementById('speakerDot'),
+    noticeBanner: document.getElementById('noticeBanner'),
+    panicBtn: document.getElementById('panicBtn'),
+    logoBtn: document.getElementById('logoBtn'),
+    langChips: Array.from(document.querySelectorAll('.lang-chip')),
+    disclaimerText: document.getElementById('disclaimerText'),
+    privacyText: document.getElementById('privacyText'),
+    demoPanel: document.getElementById('demoPanel'),
+    demoButtons: document.getElementById('demoButtons'),
+    demoCloseBtn: document.getElementById('demoCloseBtn'),
+    sayItModal: document.getElementById('sayItModal'),
+    sayItStatement: document.getElementById('sayItStatement'),
+    sayItCloseBtn: document.getElementById('sayItCloseBtn'),
+    sayItReplayBtn: document.getElementById('sayItReplayBtn'),
+  };
+
+  let captionsEnabled = true;
+
+  const voice = new VoiceEngine({
+    onSpeakStart: (text) => {
+      els.speakerDot.classList.add('speaking');
+      els.captionsText.textContent = text;
+    },
+    onSpeakEnd: () => {
+      els.speakerDot.classList.remove('speaking');
+    },
+    onListenStart: () => {
+      render(flow.state);
+    },
+    onListenEnd: () => {
+      render(flow.state);
+    },
+    onInterim: (interim) => {
+      flow.setState({ interim });
+    },
+    onResult: ({ transcript, confidence }) => {
+      flow.handleUserInput(transcript, confidence);
+    },
+    onSilence: () => {
+      flow.handleSilence();
+    },
+    onError: (err) => {
+      flow.handleRecognitionFailure(err);
+    },
+    onVoiceMissing: () => {
+      flow.setState({ notice: flow.t('voiceMissingNotice') });
+    },
+  });
+
+  const flow = new ConversationFlow({
+    voice,
+    knowledge,
+    onStateChange: (state) => render(state),
+  });
+
+  // Render function
+  function render(state) {
+    // Update language chips
+    els.langChips.forEach((chip) => {
+      chip.classList.toggle('active', chip.dataset.lang === state.lang);
+    });
+
+    // Update footer
+    els.disclaimerText.textContent = flow.t('disclaimer');
+    els.privacyText.textContent = flow.t('privacy');
+
+    // Update notice banner
+    if (state.notice) {
+      els.noticeBanner.textContent = state.notice;
+      els.noticeBanner.classList.remove('hidden');
+    } else {
+      els.noticeBanner.classList.add('hidden');
+    }
+
+    // Render active screen
+    if (state.screen === 'panic') {
+      renderPanic();
+    } else if (state.screen === 'confirm') {
+      renderConfirm(state);
+    } else if (state.screen === 'answer') {
+      renderAnswer(state);
+    } else if (state.screen === 'cards') {
+      renderCards();
+    } else {
+      renderHomeOrListening(state);
+    }
+  }
+
+  function renderHomeOrListening(state) {
+    const isListening = voice.isListening;
+    const transcriptText = state.interim || state.transcript;
+
+    els.mainStage.innerHTML = `
+      <section class="hero-card">
+        <div class="mic-orb-wrap">
+          <button id="micOrbBtn" class="mic-orb-btn ${isListening ? 'listening' : ''}" type="button">
+            <span class="mic-icon" aria-hidden="true">🎙️</span>
+            <span class="mic-label">${isListening ? flow.t('listeningLabel') : flow.t('micLabel')}</span>
+          </button>
+        </div>
+
+        <div class="waveform ${isListening ? 'active' : ''}" aria-hidden="true">
+          <span class="wave-bar"></span>
+          <span class="wave-bar"></span>
+          <span class="wave-bar"></span>
+          <span class="wave-bar"></span>
+          <span class="wave-bar"></span>
+          <span class="wave-bar"></span>
+          <span class="wave-bar"></span>
+        </div>
+
+        <div class="live-transcript ${transcriptText ? '' : 'placeholder'}" aria-live="polite">
+          ${escapeHtml(transcriptText || flow.t('transcriptPlaceholder'))}
+        </div>
+
+        <form id="typedForm" class="typed-fallback">
+          <input id="typedInput" class="typed-input" type="text" placeholder="${escapeHtml(flow.t('typedPlaceholder'))}" autocomplete="off" />
+          <button class="typed-send-btn" type="submit">${escapeHtml(flow.t('send'))}</button>
+        </form>
+      </section>
+    `;
+
+    document.getElementById('micOrbBtn').addEventListener('click', () => {
+      if (voice.isListening) {
+        voice.stopListening();
+      } else {
+        flow.startVoiceInteraction();
+      }
+    });
+
+    document.getElementById('typedForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = document.getElementById('typedInput').value.trim();
+      if (val) {
+        flow.setState({ handsFree: false });
+        flow.handleUserInput(val, 1.0);
+      }
+    });
+  }
+
+  function renderConfirm(state) {
+    const entry = flow.getEntry();
+    const icon = SITUATION_ICONS[state.situation] || '⚖️';
+    els.mainStage.innerHTML = `
+      <section class="stage-card">
+        <h2 class="stage-title">${icon} ${escapeHtml(flow.t('confirmTitle'))}</h2>
+        <p class="quote-box">${escapeHtml(entry?.confirmPrompt || '')}</p>
+        <div class="btn-row">
+          <button id="confirmYesBtn" class="big-action-btn confirm-yes-btn" type="button">✓ ${escapeHtml(flow.t('yesBtn'))}</button>
+          <button id="confirmNoBtn" class="big-action-btn confirm-no-btn" type="button">✕ ${escapeHtml(flow.t('noBtn'))}</button>
+        </div>
+      </section>
+    `;
+
+    document.getElementById('confirmYesBtn').addEventListener('click', () => flow.confirmYes());
+    document.getElementById('confirmNoBtn').addEventListener('click', () => flow.confirmNo());
+  }
+
+  function renderAnswer(state) {
+    const entry = flow.getEntry();
+    if (!entry) return;
+    const icon = SITUATION_ICONS[state.situation] || '⚖️';
+
+    els.mainStage.innerHTML = `
+      <section class="stage-card">
+        <h2 class="stage-title">${icon} ${escapeHtml(entry.label)}</h2>
+      </section>
+
+      <section class="stage-card">
+        <h3 class="stage-title">🛡️ ${escapeHtml(flow.t('rightsTitle'))}</h3>
+        <ul class="rights-list">
+          ${entry.rights.map((r) => `<li>${escapeHtml(r)}</li>`).join('')}
+        </ul>
+      </section>
+
+      <section class="stage-card">
+        <h3 class="stage-title">🗣️ ${escapeHtml(flow.t('sayTitle'))}</h3>
+        <div class="quote-box">“${escapeHtml(entry.whatToSay)}”</div>
+        <button id="sayItForMeBtn" class="big-action-btn primary-btn" type="button">
+          🔊 ${escapeHtml(flow.t('sayItBtn'))}
+        </button>
+      </section>
+
+      <section class="stage-card">
+        <h3 class="stage-title">➡️ ${escapeHtml(flow.t('nextTitle'))}</h3>
+        <p style="margin:0;color:var(--body);">${escapeHtml(entry.nextStep)}</p>
+        <a class="big-action-btn call-btn" href="tel:${escapeHtml(entry.helpline.number)}">
+          📞 ${escapeHtml(entry.helpline.label)}
+        </a>
+      </section>
+
+      <section class="stage-card">
+        <div class="menu-grid">
+          <button id="repeatBtn" class="big-action-btn secondary-btn" type="button">🔁 ${escapeHtml(flow.t('repeatBtn'))}</button>
+          <button id="slowBtn" class="big-action-btn secondary-btn" type="button">🐢 ${escapeHtml(flow.t('slowBtn'))}</button>
+          <button id="shareBtn" class="big-action-btn whatsapp-btn" type="button">📲 ${escapeHtml(flow.t('shareBtn'))}</button>
+          <button id="restartBtn" class="big-action-btn secondary-btn" type="button">🎙️ ${escapeHtml(flow.t('restartBtn'))}</button>
+        </div>
+      </section>
+    `;
+
+    document.getElementById('sayItForMeBtn').addEventListener('click', () => {
+      openSayItModal(entry.whatToSay);
+    });
+    document.getElementById('repeatBtn').addEventListener('click', () => flow.handleVoiceCommand('repeat'));
+    document.getElementById('slowBtn').addEventListener('click', () => flow.handleVoiceCommand('slow'));
+    document.getElementById('shareBtn').addEventListener('click', () => flow.openWhatsAppShare());
+    document.getElementById('restartBtn').addEventListener('click', () => flow.startHome());
+  }
+
+  function renderCards() {
+    const keys = Object.keys(knowledge);
+    els.mainStage.innerHTML = `
+      <section class="stage-card">
+        <h2 class="stage-title">📋 ${escapeHtml(flow.t('cardsTitle'))}</h2>
+        <div class="situation-grid">
+          ${keys
+            .map((key) => {
+              const entry = flow.getEntry(key);
+              const icon = SITUATION_ICONS[key] || '⚖️';
+              return `
+                <button class="situation-card-btn" data-situation="${key}" type="button">
+                  <span class="sit-icon" aria-hidden="true">${icon}</span>
+                  <span>${escapeHtml(entry?.label || key)}</span>
+                </button>
+              `;
+            })
+            .join('')}
+        </div>
+        <form id="cardsTypedForm" class="typed-fallback" style="margin-top:6px;">
+          <input id="cardsTypedInput" class="typed-input" type="text" placeholder="${escapeHtml(flow.t('typedPlaceholder'))}" autocomplete="off" />
+          <button class="typed-send-btn" type="submit">${escapeHtml(flow.t('send'))}</button>
+        </form>
+        <button id="cardsBackBtn" class="big-action-btn secondary-btn" type="button">🎙️ ${escapeHtml(flow.t('restartBtn'))}</button>
+      </section>
+    `;
+
+    document.querySelectorAll('.situation-card-btn').forEach((btn) => {
+      btn.addEventListener('click', () => flow.selectCard(btn.dataset.situation));
+    });
+    document.getElementById('cardsTypedForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = document.getElementById('cardsTypedInput').value.trim();
+      if (val) flow.handleUserInput(val, 1.0);
+    });
+    document.getElementById('cardsBackBtn').addEventListener('click', () => flow.startHome());
+  }
+
+  function renderPanic() {
+    const script = flow.t('panicScript');
+    els.mainStage.innerHTML = `
+      <section class="panic-card">
+        <h2 class="stage-title" style="color:var(--panic);">🆘 ${escapeHtml(flow.t('panicTitle'))}</h2>
+        <a class="big-action-btn panic-call-btn" href="tel:112">
+          ${escapeHtml(flow.t('panicCall'))}
+        </a>
+        <ol class="panic-script">
+          ${script.map((line) => `<li>${escapeHtml(line)}</li>`).join('')}
+        </ol>
+        <button id="panicBackBtn" class="big-action-btn secondary-btn" type="button">← ${escapeHtml(flow.t('restartBtn'))}</button>
+      </section>
+    `;
+    document.getElementById('panicBackBtn').addEventListener('click', () => flow.startHome());
+  }
+
+  function openSayItModal(statement) {
+    els.sayItStatement.textContent = statement;
+    els.sayItModal.classList.remove('hidden');
+    voice.speak(statement, { volume: 1.0, rate: 0.9, lang: flow.state.lang });
+  }
+
+  els.sayItCloseBtn.addEventListener('click', () => {
+    voice.stopSpeaking();
+    els.sayItModal.classList.add('hidden');
+  });
+
+  els.sayItReplayBtn.addEventListener('click', () => {
+    voice.speak(els.sayItStatement.textContent, { volume: 1.0, rate: 0.9, lang: flow.state.lang });
+  });
+
+  // Top bar & language chip events
+  els.panicBtn.addEventListener('click', () => flow.triggerPanic());
+
+  els.captionsToggleBtn.addEventListener('click', () => {
+    captionsEnabled = !captionsEnabled;
+    els.captionsToggleBtn.setAttribute('aria-pressed', String(captionsEnabled));
+    els.captionsBox.classList.toggle('hidden', !captionsEnabled);
+  });
+
+  els.langChips.forEach((chip) => {
+    chip.addEventListener('click', () => flow.setLanguage(chip.dataset.lang));
+  });
+
+  // Demo Mode (?demo=1 or long-press logo)
+  function showDemoPanel(show) {
+    els.demoPanel.classList.toggle('hidden', !show);
+  }
+
+  if (new URLSearchParams(window.location.search).get('demo') === '1') {
+    showDemoPanel(true);
+  }
+
+  let pressTimer = null;
+  els.logoBtn.addEventListener('pointerdown', () => {
+    pressTimer = setTimeout(() => showDemoPanel(true), 650);
+  });
+  els.logoBtn.addEventListener('pointerup', () => clearTimeout(pressTimer));
+  els.logoBtn.addEventListener('pointerleave', () => clearTimeout(pressTimer));
+  els.logoBtn.addEventListener('click', () => flow.startHome());
+  els.demoCloseBtn.addEventListener('click', () => showDemoPanel(false));
+
+  els.demoButtons.innerHTML = DEMO_PHRASES.map(
+    (p, idx) => `<button class="demo-phrase-btn" data-idx="${idx}" type="button">${escapeHtml(p.label)}</button>`
+  ).join('');
+
+  els.demoButtons.addEventListener('click', (e) => {
+    const btn = e.target.closest('.demo-phrase-btn');
+    if (!btn) return;
+    const item = DEMO_PHRASES[Number(btn.dataset.idx)];
+    if (!item) return;
+    if (item.simulateNoise) {
+      flow.setState({ handsFree: false });
+      flow.handleRecognitionFailure('no-speech');
+    } else {
+      flow.setState({ handsFree: false });
+      flow.handleUserInput(item.text, 0.95);
+    }
+  });
+
+  // Initial render
+  render(flow.state);
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+init();

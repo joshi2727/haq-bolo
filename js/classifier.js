@@ -1,0 +1,182 @@
+/**
+ * classifier.js — Deterministic, local multilingual keyword + Levenshtein scorer
+ * Zero external AI calls. Handles Devanagari, Roman Hinglish, English (and later mr/ta/te).
+ */
+
+export function normalizeText(text) {
+  return String(text || '')
+    .toLowerCase()
+    .replace(/[.,!?।॥"'()\-:/\\]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+export function levenshtein(a, b) {
+  if (a === b) return 0;
+  if (!a.length) return b.length;
+  if (!b.length) return a.length;
+  const dp = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0));
+  for (let i = 0; i <= a.length; i++) dp[i][0] = i;
+  for (let j = 0; j <= b.length; j++) dp[0][j] = j;
+  for (let i = 1; i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      dp[i][j] = Math.min(
+        dp[i - 1][j] + 1,
+        dp[i][j - 1] + 1,
+        dp[i - 1][j - 1] + cost
+      );
+    }
+  }
+  return dp[a.length][b.length];
+}
+
+const SITUATION_KEYWORDS = {
+  wages: [
+    'pagaar', 'pagar', 'paisa', 'paise', 'salary', 'tankhwah', 'tankhwa',
+    'mazdoori', 'majdoori', 'majduri', 'thekedaar', 'thekedar', 'contractor',
+    'malik', 'maalik', 'seth', 'vetan', 'kamai', 'wages', 'wage', 'unpaid',
+    'pay', 'hold', 'cut', 'katti', 'kaat', 'bonus', 'overtime', 'diwali',
+    'पगार', 'तनख्वाह', 'मजदूरी', 'मज़दूरी', 'ठेकेदार', 'मालिक', 'पैसे', 'सैलरी', 'वेतन'
+  ],
+};
+
+const YES_WORDS = [
+  'haan', 'ha', 'han', 'yes', 'yeah', 'yep', 'sahi', 'thik', 'theek',
+  'bilkul', 'ji', 'ho', 'aama', 'avunu', 'correct', 'right',
+  'हाँ', 'हां', 'जी', 'सही', 'ठीक', 'हो', 'आमा'
+];
+
+const NO_WORDS = [
+  'nahi', 'nahin', 'na', 'no', 'nope', 'galat', 'wrong', 'change', 'badlo',
+  'नहीं', 'ना', 'गलत', 'नाही', 'இல்லை', 'కాదు'
+];
+
+const DANGER_WORDS = [
+  'bachao', 'help', 'madad', 'marta', 'maarta', 'maar', 'maarpeet', 'peet',
+  'threat', 'dhamki', 'band kar', 'locked', 'violence', 'attack', 'gun', 'knife',
+  'बचाओ', 'मदद', 'मारता', 'मारपीट', 'धमकी', 'बंद कर'
+];
+
+const COMMAND_PATTERNS = [
+  { cmd: 'repeat', words: ['repeat', 'phir se', 'fir se', 'dobara', 'again', 'फिर से', 'दोबारा'] },
+  { cmd: 'slow', words: ['slow', 'slowly', 'dheere', 'dhire', 'aram se', 'धीरे'] },
+  { cmd: 'call', words: ['call', 'phone', 'dial', 'कॉल', 'फोन'] },
+  { cmd: 'share', words: ['share', 'whatsapp', 'bhejo', 'भेजो', 'शेयर'] },
+  { cmd: 'restart', words: ['start again', 'naya', 'new', 'shuru', 'reset', 'नया', 'शुरू'] },
+  { cmd: 'language', words: ['change language', 'bhasha', 'language', 'भाषा'] },
+];
+
+const NUMBER_WORDS = {
+  ek: 1, one: 1, 'एक': 1,
+  do: 2, two: 2, 'दो': 2,
+  teen: 3, three: 3, 'तीन': 3,
+  chaar: 4, char: 4, four: 4, 'चार': 4,
+  paanch: 5, panch: 5, five: 5, 'पांच': 5, 'पाँच': 5,
+  chhah: 6, che: 6, six: 6, 'छह': 6,
+  saat: 7, seven: 7, 'सात': 7,
+  aath: 8, eight: 8, 'आठ': 8,
+  nau: 9, nine: 9, 'नौ': 9,
+  das: 10, ten: 10, 'दस': 10,
+  bees: 20, twenty: 20, 'बीस': 20,
+  pachaas: 50, fifty: 50, 'पचास': 50,
+  sau: 100, hundred: 100, 'सौ': 100,
+  hazaar: 1000, hajar: 1000, thousand: 1000, 'हज़ार': 1000, 'हजार': 1000,
+};
+
+export function extractDurationOrAmount(text) {
+  const norm = normalizeText(text);
+  const tokens = norm.split(' ');
+  let amount = null;
+  let duration = null;
+
+  // Match digits + unit
+  const digitDur = norm.match(/(\d+)\s*(mahine|mahina|month|months|hafte|hafta|week|weeks|din|day|days|saal|year|years|महीने|हफ्ते|दिन|साल)/);
+  if (digitDur) {
+    duration = `${digitDur[1]} ${digitDur[2]}`;
+  }
+
+  // Word numbers + duration unit
+  for (let i = 0; i < tokens.length; i++) {
+    const val = NUMBER_WORDS[tokens[i]];
+    if (val && tokens[i + 1]) {
+      const next = tokens[i + 1];
+      if (/^(mahine|mahina|month|months|hafte|week|weeks|din|day|days|महीने|दिन)$/.test(next)) {
+        duration = `${val} ${next}`;
+      } else if (/^(hazaar|hajar|thousand|sau|hundred|हज़ार|हजार|सौ)$/.test(next)) {
+        amount = val * NUMBER_WORDS[next];
+      }
+    }
+  }
+
+  return { duration, amount };
+}
+
+export function detectDanger(text) {
+  const norm = normalizeText(text);
+  return DANGER_WORDS.some((w) => norm.includes(w));
+}
+
+export function parseConfirmation(text) {
+  const norm = normalizeText(text);
+  const tokens = norm.split(' ');
+  const hasYes = tokens.some((t) => YES_WORDS.includes(t));
+  const hasNo = tokens.some((t) => NO_WORDS.includes(t));
+  if (hasYes && !hasNo) return 'yes';
+  if (hasNo && !hasYes) return 'no';
+  return 'unclear';
+}
+
+export function parseVoiceCommand(text) {
+  const norm = normalizeText(text);
+  for (const { cmd, words } of COMMAND_PATTERNS) {
+    if (words.some((w) => norm.includes(w))) {
+      return cmd;
+    }
+  }
+  return null;
+}
+
+export function classifyText(text) {
+  const norm = normalizeText(text);
+  if (!norm) {
+    return { situation: null, score: 0, danger: false };
+  }
+
+  const danger = detectDanger(norm);
+  const tokens = norm.split(' ').filter((t) => t.length >= 2);
+  const scores = {};
+
+  for (const [situation, keywords] of Object.entries(SITUATION_KEYWORDS)) {
+    let score = 0;
+    for (const kw of keywords) {
+      if (norm.includes(kw)) {
+        score += kw.length >= 5 ? 3 : 2;
+        continue;
+      }
+      // Light fuzzy match (Levenshtein 1-2) on tokens >= 4 chars
+      if (kw.length >= 4) {
+        for (const tok of tokens) {
+          if (tok.length < 4) continue;
+          const maxDist = kw.length >= 7 ? 2 : 1;
+          if (Math.abs(tok.length - kw.length) <= maxDist && levenshtein(tok, kw) <= maxDist) {
+            score += 1.5;
+            break;
+          }
+        }
+      }
+    }
+    scores[situation] = score;
+  }
+
+  const ranked = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+  const [bestSit, bestScore] = ranked[0] || [null, 0];
+
+  return {
+    situation: bestScore >= 2 ? bestSit : null,
+    score: bestScore,
+    scores,
+    danger,
+    meta: extractDurationOrAmount(norm),
+  };
+}
