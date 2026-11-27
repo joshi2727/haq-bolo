@@ -9,6 +9,9 @@ export const LANG_BCP47 = {
   mr: 'mr-IN',
   ta: 'ta-IN',
   te: 'te-IN',
+  bn: 'bn-IN',
+  kn: 'kn-IN',
+  gu: 'gu-IN',
 };
 
 const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition || null;
@@ -24,6 +27,7 @@ export class VoiceEngine {
     onSilence = () => {},
     onError = () => {},
     onVoiceMissing = () => {},
+    onAudioLevel = () => {},
   } = {}) {
     this.cb = {
       onSpeakStart,
@@ -35,6 +39,7 @@ export class VoiceEngine {
       onSilence,
       onError,
       onVoiceMissing,
+      onAudioLevel,
     };
     this.lang = 'hi';
     this.rate = 0.96;
@@ -44,6 +49,10 @@ export class VoiceEngine {
     this.silenceTimer = null;
     this.speechToken = 0;
     this.voices = [];
+    this.audioCtx = null;
+    this.analyser = null;
+    this.micStream = null;
+    this.levelRaf = null;
 
     if ('speechSynthesis' in window) {
       this.loadVoices();
@@ -227,6 +236,7 @@ export class VoiceEngine {
 
     rec.onstart = () => {
       this.isListening = true;
+      this.startAudioMeter();
       this.cb.onListenStart();
     };
 
@@ -301,9 +311,57 @@ export class VoiceEngine {
     }
   }
 
+  async startAudioMeter() {
+    if (!navigator.mediaDevices?.getUserMedia) return;
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+
+    try {
+      this.micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      this.audioCtx = new AudioCtx();
+      const source = this.audioCtx.createMediaStreamSource(this.micStream);
+      this.analyser = this.audioCtx.createAnalyser();
+      this.analyser.fftSize = 32;
+      source.connect(this.analyser);
+
+      const data = new Uint8Array(this.analyser.frequencyBinCount);
+      const tick = () => {
+        if (!this.isListening || !this.analyser) return;
+        this.analyser.getByteFrequencyData(data);
+        const bars = Array.from({ length: 7 }, (_, idx) => {
+          const val = data[idx + 1] || 0;
+          return Math.min(1, val / 170);
+        });
+        this.cb.onAudioLevel(bars);
+        this.levelRaf = requestAnimationFrame(tick);
+      };
+      this.levelRaf = requestAnimationFrame(tick);
+    } catch {
+      // Graceful fallback to CSS animation if getUserMedia is unavailable
+    }
+  }
+
+  stopAudioMeter() {
+    if (this.levelRaf) {
+      cancelAnimationFrame(this.levelRaf);
+      this.levelRaf = null;
+    }
+    if (this.micStream) {
+      this.micStream.getTracks().forEach((t) => t.stop());
+      this.micStream = null;
+    }
+    if (this.audioCtx) {
+      this.audioCtx.close().catch(() => {});
+      this.audioCtx = null;
+    }
+    this.analyser = null;
+    this.cb.onAudioLevel(null);
+  }
+
   stopListening() {
     this.clearSilenceTimer();
     this.isListening = false;
+    this.stopAudioMeter();
     if (this.recognition) {
       try {
         this.recognition.abort();

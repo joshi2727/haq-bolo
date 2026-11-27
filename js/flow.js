@@ -8,6 +8,7 @@ import {
   parseConfirmation,
   parseVoiceCommand,
   detectDanger,
+  detectInputLanguage,
 } from './classifier.js';
 
 export const UI_STRINGS = {
@@ -34,14 +35,16 @@ export const UI_STRINGS = {
     shareBtn: 'WhatsApp पर भेजें',
     repeatBtn: 'फिर से सुनें',
     slowBtn: 'धीरे सुनें',
+    changeLangBtn: 'भाषा बदलें',
+    talkToPersonBtn: 'असली व्यक्ति से बात करें',
     restartBtn: 'नया सवाल पूछें',
     cardsTitle: 'अपनी समस्या चुनें',
     disclaimer: '⚖️ यह कानूनी जानकारी (legal awareness) है, कानूनी सलाह नहीं।',
     privacy: '🔒 आपकी आवाज़ आपके ब्राउज़र की स्पीच सेवा से प्रोसेस होती है। Haq Bolo इसे सेव नहीं करता।',
     panicTitle: 'आपातकालीन मदद (Emergency)',
-    panicCall: '📞 112 पर कॉल करें',
+    panicCall: '📞 अभी 112 पर कॉल करें',
     panicScript: [
-      'शांत रहें, गहरी सांस लें।',
+      'अभी 112 पर कॉल करें। शांत रहें।',
       '112 पर अपनी सही जगह (लोकेशन) बताएं।',
       'बिना पढ़े या समझे किसी कागज़ पर साइन न करें।'
     ],
@@ -70,8 +73,10 @@ export const UI_STRINGS = {
     nextTitle: 'What to Do Next',
     sayItBtn: 'Say it for me',
     shareBtn: 'Share on WhatsApp',
-    repeatBtn: 'Repeat',
-    slowBtn: 'Speak Slowly',
+    repeatBtn: 'Replay',
+    slowBtn: 'Slow down',
+    changeLangBtn: 'Change language',
+    talkToPersonBtn: 'Talk to a real person',
     restartBtn: 'Start Again',
     cardsTitle: 'Choose your situation',
     disclaimer: '⚖️ This is legal awareness, not legal advice.',
@@ -79,7 +84,7 @@ export const UI_STRINGS = {
     panicTitle: 'Emergency Help',
     panicCall: '📞 Call 112 Now',
     panicScript: [
-      'Stay calm and take a breath.',
+      'Call 112 now. Stay calm.',
       'Tell them your exact location.',
       'Do not sign any blank or unread paper.'
     ],
@@ -200,6 +205,126 @@ export const UI_STRINGS = {
     micDeniedNotice: 'మైక్ అనుమతి లేదు. మీరు క్రింద టైప్ చేయవచ్చు లేదా కార్డును ఎంచుకోవచ్చు.',
     micUnsupportedNotice: 'ఈ బ్రౌజర్‌లో వాయిస్ ఇన్‌పుట్ లేదు. క్రింద టైప్ చేయండి లేదా కార్డును ఎంచుకోండి.',
     voiceMissingNotice: 'ఈ భాషకు మీ ఫోన్‌లో వాయిస్ లేదు. టెక్స్ట్ స్క్రీన్‌పై చూపబడుతోంది.',
+  },
+  bn: {
+    greeting: 'নমস্কার। কী হয়েছে বলুন। শুধু বলুন।',
+    micLabel: 'বলতে চাপ দিন',
+    listeningLabel: 'শুনছি...',
+    transcriptPlaceholder: 'আপনি যা বলবেন এখানে দেখা যাবে...',
+    typedPlaceholder: 'অথবা এখানে লিখুন (যেমন: মালিক বেতন দিচ্ছে না)...',
+    send: 'পাঠান',
+    silencePrompt: 'আমি শুনছি। আপনি বলতে শুরু করতে পারেন।',
+    noiseRetry: 'কথা পরিষ্কার শোনা যায়নি। একটু শান্ত জায়গায় গিয়ে আবার বলুন।',
+    confirmTitle: 'আমি কি ঠিক বুঝেছি?',
+    yesBtn: 'হ্যাঁ, ঠিক',
+    noBtn: 'না, ভুল',
+    retryAsk: 'ঠিক আছে, দয়া করে অন্যভাবে আবার বলুন কী হয়েছে।',
+    followup1: 'এটা কি কাজ ও বেতন নিয়ে, নাকি বাড়ি/ভাড়া নিয়ে?',
+    followup2: 'এই সমস্যা কতদিন ধরে চলছে?',
+    outOfScope: 'এই বিষয়টি আমার তালিকায় নেই। বিনামূল্যে আইনি সাহায্যের জন্য 15100-এ কল করুন।',
+    rightsTitle: 'আপনার অধিকার',
+    sayTitle: 'কী বলবেন',
+    nextTitle: 'এরপর কী করবেন',
+    sayItBtn: 'আমার হয়ে বলুন (Say it for me)',
+    shareBtn: 'WhatsApp-এ পাঠান',
+    repeatBtn: 'আবার শুনুন',
+    slowBtn: 'ধীরে শুনুন',
+    changeLangBtn: 'ভাষা বদলান',
+    talkToPersonBtn: 'সরাসরি কথা বলুন',
+    restartBtn: 'আবার শুরু করুন',
+    cardsTitle: 'আপনার সমস্যা বেছে নিন',
+    disclaimer: '⚖️ এটি আইনি সচেতনতা, আইনি পরামর্শ নয়।',
+    privacy: '🔒 আপনার কথা ব্রাউজারের স্পিচ সার্ভিসে প্রসেস হয়। Haq Bolo তা সেভ করে না।',
+    panicTitle: 'জরুরি সাহায্য (Emergency)',
+    panicCall: '📞 এখনই 112-এ কল করুন',
+    panicScript: [
+      'এখনই 112-এ কল করুন। শান্ত থাকুন।',
+      'আপনার সঠিক ঠিকানা বা লোকেশন বলুন।',
+      'না পড়ে কোনো সাদা কাগজে সই করবেন না।'
+    ],
+    micDeniedNotice: 'মাইকের অনুমতি মেলেনি। নিচে লিখুন বা কার্ড বেছে নিন।',
+    micUnsupportedNotice: 'এই ব্রাউজারে ভয়েস ইনপুট নেই। নিচে লিখুন বা কার্ড বেছে নিন।',
+    voiceMissingNotice: 'আপনার ফোনে এই ভাষার ভয়েস নেই। স্ক্রিনে লেখা দেখানো হচ্ছে।',
+  },
+  kn: {
+    greeting: 'ನಮಸ್ಕಾರ. ಏನಾಯಿತು ಹೇಳಿ. ಮಾತನಾಡಿ.',
+    micLabel: 'ಮಾತನಾಡಲು ಒತ್ತಿರಿ',
+    listeningLabel: 'ಕೇಳುತ್ತಿದ್ದೇನೆ...',
+    transcriptPlaceholder: 'ನೀವು ಹೇಳುವುದು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ...',
+    typedPlaceholder: 'ಅಥವಾ ಇಲ್ಲಿ ಟೈಪ್ ಮಾಡಿ (ಉದಾ: ಸಂಬಳ ಕೊಟ್ಟಿಲ್ಲ)...',
+    send: 'ಕಳುಹಿಸಿ',
+    silencePrompt: 'ನಾನು ಕೇಳುತ್ತಿದ್ದೇನೆ. ನೀವು ಮಾತನಾಡಬಹುದು.',
+    noiseRetry: 'ಧ್ವನಿ ಸ್ಪಷ್ಟವಾಗಿಲ್ಲ. ದಯವಿಟ್ಟು ಶಾಂತ ಜಾಗದಲ್ಲಿ ಮತ್ತೆ ಹೇಳಿ.',
+    confirmTitle: 'ನಾನು ಸರಿಯಾಗಿ ಅರ್ಥಮಾಡಿಕೊಂಡಿದ್ದೇನೆಯೇ?',
+    yesBtn: 'ಹೌದು, ಸರಿ',
+    noBtn: 'ಇಲ್ಲ, ತಪ್ಪು',
+    retryAsk: 'ಸರಿ, ದಯವಿಟ್ಟು ಬೇರೆ ಪದಗಳಲ್ಲಿ ಮತ್ತೆ ಹೇಳಿ.',
+    followup1: 'ಇದು ಕೆಲಸ ಮತ್ತು ಸಂಬಳದ ಬಗ್ಗೆನಾ, ಅಥವಾ ಮನೆ/ಬಾಡಿಗೆ ಬಗ್ಗೆನಾ?',
+    followup2: 'ಈ ಸಮಸ್ಯೆ ಎಷ್ಟು ದಿನದಿಂದ ನಡೆಯುತ್ತಿದೆ?',
+    outOfScope: 'ಈ ವಿಷಯ ನನ್ನ ಪಟ್ಟಿಯಲ್ಲಿ ಇಲ್ಲ. ಉಚಿತ ಕಾನೂನು ನೆರವಿಗಾಗಿ 15100 ಗೆ ಕರೆ ಮಾಡಿ.',
+    rightsTitle: 'ನಿಮ್ಮ ಹಕ್ಕುಗಳು',
+    sayTitle: 'ಏನು ಹೇಳಬೇಕು',
+    nextTitle: 'ಮುಂದೆ ಏನು ಮಾಡಬೇಕು',
+    sayItBtn: 'ನನ್ನ ಪರವಾಗಿ ಹೇಳು (Say it for me)',
+    shareBtn: 'WhatsApp ನಲ್ಲಿ ಹಂಚಿ',
+    repeatBtn: 'ಮತ್ತೆ ಕೇಳಿ',
+    slowBtn: 'ನಿಧಾನವಾಗಿ ಕೇಳಿ',
+    changeLangBtn: 'ಭಾಷೆ ಬದಲಿಸಿ',
+    talkToPersonBtn: 'ನೇರವಾಗಿ ಮಾತನಾಡಿ',
+    restartBtn: 'ಮತ್ತೆ ಪ್ರಾರಂಭಿಸಿ',
+    cardsTitle: 'ನಿಮ್ಮ ಸಮಸ್ಯೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ',
+    disclaimer: '⚖️ ಇದು ಕಾನೂನು ಅರಿವು ಮಾತ್ರ, ಕಾನೂನು ಸಲಹೆಯಲ್ಲ.',
+    privacy: '🔒 ನಿಮ್ಮ ಧ್ವನಿ ಬ್ರೌಸರ್ ಸ್ಪೀಚ್ ಸೇವೆಯಿಂದ ಪ್ರಕ್ರಿಯೆಗೊಳ್ಳುತ್ತದೆ. Haq Bolo ಉಳಿಸುವುದಿಲ್ಲ.',
+    panicTitle: 'ತುರ್ತು ಸಹಾಯ (Emergency)',
+    panicCall: '📞 ಈಗಲೇ 112 ಗೆ ಕರೆ ಮಾಡಿ',
+    panicScript: [
+      'ಈಗಲೇ 112 ಗೆ ಕರೆ ಮಾಡಿ. ಶಾಂತವಾಗಿರಿ.',
+      'ನಿಮ್ಮ ಸರಿಯಾದ ಸ್ಥಳವನ್ನು ತಿಳಿಸಿ.',
+      'ಓದದೆ ಯಾವುದೇ ಖಾಲಿ ಕಾಗದಕ್ಕೆ ಸಹಿ ಹಾಕಬೇಡಿ.'
+    ],
+    micDeniedNotice: 'ಮೈಕ್ ಅನುಮತಿ ಇಲ್ಲ. ಕೆಳಗೆ ಟೈಪ್ ಮಾಡಿ ಅಥವಾ ಕಾರ್ಡ್ ಆಯ್ಕೆಮಾಡಿ.',
+    micUnsupportedNotice: 'ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಧ್ವನಿ ಇನ್‌ಪುಟ್ ಇಲ್ಲ. ಕೆಳಗೆ ಟೈಪ್ ಮಾಡಿ ಅಥವಾ ಕಾರ್ಡ್ ಆಯ್ಕೆಮಾಡಿ.',
+    voiceMissingNotice: 'ಈ ಭಾಷೆಯ ಧ್ವನಿ ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲಿಲ್ಲ. ಪಠ್ಯವನ್ನು ತೋರಿಸಲಾಗಿದೆ.',
+  },
+  gu: {
+    greeting: 'નમસ્તે. શું થયું તે કહો. બસ બોલો.',
+    micLabel: 'બોલવા માટે દબાવો',
+    listeningLabel: 'સાંભળું છું...',
+    transcriptPlaceholder: 'તમે જે બોલશો તે અહીં દેખાશે...',
+    typedPlaceholder: 'અથવા અહીં લખો (દા.ત. પગાર આપ્યો નથી)...',
+    send: 'મોકલો',
+    silencePrompt: 'હું સાંભળું છું. તમે બોલવાનું શરૂ કરી શકો છો.',
+    noiseRetry: 'અવાજ સ્પષ્ટ સંભળાયો નહીં. શાંત જગ્યાએ જઈને ફરી બોલો.',
+    confirmTitle: 'શું હું બરાબર સમજ્યો?',
+    yesBtn: 'હા, સાચું છે',
+    noBtn: 'ના, ખોટું છે',
+    retryAsk: 'સારું, કૃપા કરીને બીજા શબ્દોમાં ફરીથી કહો.',
+    followup1: 'આ વાત કામ અને પગાર વિશે છે, કે ઘર/ભાડા વિશે?',
+    followup2: 'આ સમસ્યા કેટલા સમયથી ચાલી રહી છે?',
+    outOfScope: 'આ વિષય મારી યાદીમાં નથી. મફત કાનૂની મદદ માટે 15100 પર કૉલ કરો.',
+    rightsTitle: 'તમારા અધિકારો',
+    sayTitle: 'શું બોલવું',
+    nextTitle: 'આગળ શું કરવું',
+    sayItBtn: 'મારા વતી બોલો (Say it for me)',
+    shareBtn: 'WhatsApp પર મોકલો',
+    repeatBtn: 'ફરી સાંભળો',
+    slowBtn: 'ધીમે સાંભળો',
+    changeLangBtn: 'ભાષા બદલો',
+    talkToPersonBtn: 'વાત કરો (Call)',
+    restartBtn: 'નવું પૂછો',
+    cardsTitle: 'તમારી સમસ્યા પસંદ કરો',
+    disclaimer: '⚖️ આ કાનૂની જાણકારી છે, કાનૂની સલાહ નથી.',
+    privacy: '🔒 તમારો અવાજ બ્રાઉઝરની સ્પીચ સેવા દ્વારા પ્રોસેસ થાય છે. Haq Bolo તેને સેવ કરતું નથી.',
+    panicTitle: 'તાત્કાલિક મદદ (Emergency)',
+    panicCall: '📞 અત્યારે જ 112 પર કૉલ કરો',
+    panicScript: [
+      'અત્યારે જ 112 પર કૉલ કરો. શાંત રહો.',
+      'તમારું ચોક્ಕસ સરનામું કે લોકેશન જણાવો.',
+      'વાંચ્યા વગર કોઈ કોરા કાગળ પર સહી ન કરો.'
+    ],
+    micDeniedNotice: 'માઇકની મંજૂરી મળી નથી. નીચે લખો અથવા કાર્ડ પસંદ કરો.',
+    micUnsupportedNotice: 'આ બ્રાઉઝરમાં વૉઇસ ઇનપુટ નથી. નીચે લખો અથવા કાર્ડ પસંદ કરો.',
+    voiceMissingNotice: 'તમારા ફોનમાં આ ભાષાનો અવાજ નથી. લખાણ સ્ક્રીન પર બતાવ્યું છે.',
   }
 };
 
@@ -313,6 +438,12 @@ export class ConversationFlow {
     if (detectDanger(clean)) {
       this.triggerPanic();
       return;
+    }
+
+    const detectedLang = detectInputLanguage(clean);
+    if (detectedLang && detectedLang !== this.state.lang) {
+      this.voice.setLanguage(detectedLang);
+      this.setState({ lang: detectedLang });
     }
 
     this.setState({ transcript: clean, interim: '', noiseFailures: 0 });
@@ -446,6 +577,9 @@ export class ConversationFlow {
     const part3 = `${this.t('nextTitle')}. ${entry.nextStep}`;
 
     await this.voice.speak(`${part1} ${part2} ${part3}`, { lang: this.state.lang });
+    if (this.state.handsFree && this.state.screen === 'answer') {
+      this.voice.startListening({ lang: this.state.lang });
+    }
   }
 
   async handleVoiceCommand(cmd) {
@@ -458,6 +592,10 @@ export class ConversationFlow {
       await this.presentAnswer(true);
     } else if (cmd === 'restart') {
       await this.startHome();
+    } else if (cmd === 'language') {
+      const order = ['hi', 'en', 'mr', 'ta', 'te', 'bn', 'kn', 'gu'];
+      const next = order[(order.indexOf(this.state.lang) + 1) % order.length];
+      this.setLanguage(next);
     } else if (cmd === 'call') {
       const entry = this.getEntry();
       if (entry?.helpline?.number) {

@@ -20,7 +20,7 @@ Every day, millions of daily-wage labourers, construction and domestic workers, 
 | Criterion (Weight) | How Haq Bolo Delivers |
 |---|---|
 | **Voice-first experience (30%)** | Hands-free Web Speech API (`SpeechRecognition` + chunked `speechSynthesis` safe for Android Chrome), live waveform & captions, 1-line confirmation before answering, voice commands (`repeat / phir se`, `slowly / dheere`, `call`, `share`, `start again / naya`). |
-| **India relevance (25%)** | 5 languages (`हिन्दी`, `मराठी`, `தமிழ்`, `తెలుగు`, `English`) + Hinglish code-switching (*"malik ne salary hold kar di"*); 5 real-life situations (wages, police, landlord, UPI/consumer fraud, harassment/DV); official Indian helplines (`112`, `181`, `1930`, `1915`, `15100`, `1098`). |
+| **India relevance (25%)** | 8 languages (`हिन्दी`, `मराठी`, `தமிழ்`, `తెలుగు`, `বাংলা`, `ಕನ್ನಡ`, `ગુજરાતી`, `English`) + Hinglish code-switching (*"malik ne salary hold kar di"*); 5 real-life situations (wages, police, landlord, UPI/consumer fraud, harassment/DV); official Indian helplines (`112`, `181`, `1930`, `1915`, `15100`, `1098`). |
 | **Working product (25%)** | Zero-backend static ES-module PWA; deterministic local classifier (no external AI calls); full failure handling (5s silence, noise retry → cards, mic-denied fallback); works offline via Service Worker. |
 | **Originality (20%)** | **1. Say It For Me:** Plays a polite, firm statement at full volume with large screen text so the phone speaks for the user. **2. Panic Mode (`112`):** Instant calm 3-line script + huge call button. **3. WhatsApp Share:** One-tap pre-filled `wa.me` summary for family. |
 

@@ -70,6 +70,23 @@ async function init() {
     onVoiceMissing: () => {
       flow.setState({ notice: flow.t('voiceMissingNotice') });
     },
+    onAudioLevel: (bars) => {
+      const waveEl = document.querySelector('.waveform');
+      if (!waveEl) return;
+      const barEls = waveEl.querySelectorAll('.wave-bar');
+      if (Array.isArray(bars) && barEls.length === bars.length) {
+        waveEl.classList.remove('active');
+        barEls.forEach((el, idx) => {
+          el.style.height = `${Math.round(8 + bars[idx] * 28)}px`;
+          el.style.background = bars[idx] > 0.08 ? 'var(--positive-deep)' : 'var(--border-subtle)';
+        });
+      } else {
+        barEls.forEach((el) => {
+          el.style.height = '';
+          el.style.background = '';
+        });
+      }
+    },
   });
 
   const flow = new ConversationFlow({
@@ -194,14 +211,14 @@ async function init() {
       </section>
 
       <section class="stage-card">
-        <h3 class="stage-title">🛡️ ${escapeHtml(flow.t('rightsTitle'))}</h3>
+        <h3 class="stage-title">⚖️ ${escapeHtml(flow.t('rightsTitle'))}</h3>
         <ul class="rights-list">
           ${entry.rights.map((r) => `<li>${escapeHtml(r)}</li>`).join('')}
         </ul>
       </section>
 
       <section class="stage-card">
-        <h3 class="stage-title">🗣️ ${escapeHtml(flow.t('sayTitle'))}</h3>
+        <h3 class="stage-title">💬 ${escapeHtml(flow.t('sayTitle'))}</h3>
         <div class="quote-box">“${escapeHtml(entry.whatToSay)}”</div>
         <button id="sayItForMeBtn" class="big-action-btn primary-btn" type="button">
           🔊 ${escapeHtml(flow.t('sayItBtn'))}
@@ -209,10 +226,10 @@ async function init() {
       </section>
 
       <section class="stage-card">
-        <h3 class="stage-title">➡️ ${escapeHtml(flow.t('nextTitle'))}</h3>
+        <h3 class="stage-title">📞 ${escapeHtml(flow.t('nextTitle'))}</h3>
         <p style="margin:0;color:var(--body);">${escapeHtml(entry.nextStep)}</p>
         <a class="big-action-btn call-btn" href="tel:${escapeHtml(entry.helpline.number)}">
-          📞 ${escapeHtml(entry.helpline.label)}
+          📞 ${escapeHtml(flow.t('talkToPersonBtn'))} — ${escapeHtml(entry.helpline.label)}
         </a>
         ${
           entry.secondaryHelpline
@@ -227,9 +244,10 @@ async function init() {
         <div class="menu-grid">
           <button id="repeatBtn" class="big-action-btn secondary-btn" type="button">🔁 ${escapeHtml(flow.t('repeatBtn'))}</button>
           <button id="slowBtn" class="big-action-btn secondary-btn" type="button">🐢 ${escapeHtml(flow.t('slowBtn'))}</button>
+          <button id="changeLangBtn" class="big-action-btn secondary-btn" type="button">🌐 ${escapeHtml(flow.t('changeLangBtn'))}</button>
           <button id="shareBtn" class="big-action-btn whatsapp-btn" type="button">📲 ${escapeHtml(flow.t('shareBtn'))}</button>
-          <button id="restartBtn" class="big-action-btn secondary-btn" type="button">🎙️ ${escapeHtml(flow.t('restartBtn'))}</button>
         </div>
+        <button id="restartBtn" class="big-action-btn secondary-btn" type="button">🎙️ ${escapeHtml(flow.t('restartBtn'))}</button>
       </section>
     `;
 
@@ -238,6 +256,7 @@ async function init() {
     });
     document.getElementById('repeatBtn').addEventListener('click', () => flow.handleVoiceCommand('repeat'));
     document.getElementById('slowBtn').addEventListener('click', () => flow.handleVoiceCommand('slow'));
+    document.getElementById('changeLangBtn').addEventListener('click', () => flow.handleVoiceCommand('language'));
     document.getElementById('shareBtn').addEventListener('click', () => flow.openWhatsAppShare());
     document.getElementById('restartBtn').addEventListener('click', () => flow.startHome());
   }
