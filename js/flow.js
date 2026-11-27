@@ -13,7 +13,7 @@ import {
 
 export const UI_STRINGS = {
   hi: {
-    greeting: 'नमस्ते। बताइए क्या हुआ? बस बोलिए।',
+    greeting: 'नमस्ते। बताइए क्या हुआ?',
     micLabel: 'बोलने के लिए दबाएँ',
     listeningLabel: 'सुन रहा हूँ...',
     transcriptPlaceholder: 'आप जो बोलेंगे, यहाँ दिखेगा...',
@@ -53,7 +53,7 @@ export const UI_STRINGS = {
     voiceMissingNotice: 'आपके फ़ोन में इस भाषा की आवाज़ (TTS) नहीं है, इसलिए टेक्स्ट दिखाया जा रहा है।',
   },
   en: {
-    greeting: 'Namaste. Tell me what happened. Just speak.',
+    greeting: 'Namaste. Tell me what happened.',
     micLabel: 'Tap to Speak',
     listeningLabel: 'Listening...',
     transcriptPlaceholder: 'Your spoken words will appear here...',
@@ -93,7 +93,7 @@ export const UI_STRINGS = {
     voiceMissingNotice: 'Your device has no voice installed for this language. Text is shown on screen.',
   },
   mr: {
-    greeting: 'नमस्कार। काय झाले ते सांगा। फक्त बोला.',
+    greeting: 'नमस्कार। काय झाले ते सांगा.',
     micLabel: 'बोलण्यासाठी दाबा',
     listeningLabel: 'ऐकत आहे...',
     transcriptPlaceholder: 'तुम्ही जे बोलाल ते येथे दिसेल...',
@@ -131,7 +131,7 @@ export const UI_STRINGS = {
     voiceMissingNotice: 'तुमच्या फोनमध्ये या भाषेचा आवाज (TTS) नाही, त्यामुळे मजकूर दाखवला आहे.',
   },
   ta: {
-    greeting: 'வணக்கம். என்ன நடந்தது என்று சொல்லுங்கள். பேசுங்கள்.',
+    greeting: 'வணக்கம். என்ன நடந்தது என்று சொல்லுங்கள்.',
     micLabel: 'பேச அழுத்தவும்',
     listeningLabel: 'கேட்கிறேன்...',
     transcriptPlaceholder: 'நீங்கள் பேசுவது இங்கே தெரியும்...',
@@ -169,7 +169,7 @@ export const UI_STRINGS = {
     voiceMissingNotice: 'இந்த மொழிக்கான குரல் உங்கள் சாதனத்தில் இல்லை. உரை திரையில் காட்டப்படுகிறது.',
   },
   te: {
-    greeting: 'నమస్కారం. ఏం జరిగిందో చెప్పండి. మాట్లాడండి.',
+    greeting: 'నమస్కారం. ఏం జరిగిందో చెప్పండి.',
     micLabel: 'మాట్లాడటానికి నొక్కండి',
     listeningLabel: 'వింటున్నాను...',
     transcriptPlaceholder: 'మీరు మాట్లాడేది ఇక్కడ కనిపిస్తుంది...',
@@ -207,7 +207,7 @@ export const UI_STRINGS = {
     voiceMissingNotice: 'ఈ భాషకు మీ ఫోన్‌లో వాయిస్ లేదు. టెక్స్ట్ స్క్రీన్‌పై చూపబడుతోంది.',
   },
   bn: {
-    greeting: 'নমস্কার। কী হয়েছে বলুন। শুধু বলুন।',
+    greeting: 'নমস্কার। কী হয়েছে বলুন।',
     micLabel: 'বলতে চাপ দিন',
     listeningLabel: 'শুনছি...',
     transcriptPlaceholder: 'আপনি যা বলবেন এখানে দেখা যাবে...',
@@ -247,7 +247,7 @@ export const UI_STRINGS = {
     voiceMissingNotice: 'আপনার ফোনে এই ভাষার ভয়েস নেই। স্ক্রিনে লেখা দেখানো হচ্ছে।',
   },
   kn: {
-    greeting: 'ನಮಸ್ಕಾರ. ಏನಾಯಿತು ಹೇಳಿ. ಮಾತನಾಡಿ.',
+    greeting: 'ನಮಸ್ಕಾರ. ಏನಾಯಿತು ಹೇಳಿ.',
     micLabel: 'ಮಾತನಾಡಲು ಒತ್ತಿರಿ',
     listeningLabel: 'ಕೇಳುತ್ತಿದ್ದೇನೆ...',
     transcriptPlaceholder: 'ನೀವು ಹೇಳುವುದು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ...',
@@ -287,7 +287,7 @@ export const UI_STRINGS = {
     voiceMissingNotice: 'ಈ ಭಾಷೆಯ ಧ್ವನಿ ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲಿಲ್ಲ. ಪಠ್ಯವನ್ನು ತೋರಿಸಲಾಗಿದೆ.',
   },
   gu: {
-    greeting: 'નમસ્તે. શું થયું તે કહો. બસ બોલો.',
+    greeting: 'નમસ્તે. શું થયું તે કહો.',
     micLabel: 'બોલવા માટે દબાવો',
     listeningLabel: 'સાંભળું છું...',
     transcriptPlaceholder: 'તમે જે બોલશો તે અહીં દેખાશે...',
