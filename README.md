@@ -53,7 +53,7 @@ Every day, millions of daily-wage labourers, construction and domestic workers, 
 - **Fallback:** Firefox, Safari, or denied-mic environments automatically show a friendly notice with typed input and tappable situation cards.
 
 ## Live Link
-- **Live URL:** `https://<your-username>.github.io/haq-bolo/` *(placeholder — update after enabling GitHub Pages on `main` / `root`)*
+- **Live URL:** `https://joshi2727.github.io/haq-bolo/` *(enable GitHub Pages on `main` / `root`)*
 
 ## Known Limitations
 - **Topic-level granularity:** All **28 specific sub-topics** are complete in **Hindi (`hi`), English (`en`), and Marathi (`mr`)**. **Tamil (`ta`), Telugu (`te`), Bengali (`bn`), Kannada (`kn`), and Gujarati (`gu`)** are complete for all **5 general situations** (including pre-generated neural MP3s) and fall back to their general situation entry for sub-topics.
