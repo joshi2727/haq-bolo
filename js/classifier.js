@@ -233,3 +233,114 @@ export function detectInputLanguage(text) {
   if (/[\u0A80-\u0AFF]/.test(raw)) return 'gu';
   return null;
 }
+
+const WHO_PATTERNS = [
+  { who: 'employer', words: ['thekedaar', 'thekedar', 'contractor', 'malik', 'maalik', 'boss', 'employer', 'company', 'ठेकेदार', 'मालिक', 'बॉस'] },
+  { who: 'landlord', words: ['landlord', 'makan malik', 'gharmalak', 'owner', 'मकान मालिक', 'घरमालक'] },
+  { who: 'police', words: ['police', 'thana', 'daroga', 'constable', 'inspector', 'पुलिस', 'थाना', 'पोलीस'] },
+  { who: 'bank', words: ['bank', 'upi', 'paytm', 'gpay', 'phonepe', 'बैंक', 'यूपीआई'] },
+];
+
+const QUESTION_TYPE_PATTERNS = [
+  { type: 'documents', words: ['document', 'documents', 'proof', 'saboot', 'kagaz', 'kaagaz', 'kagaj', 'evidence', 'receipt', 'papers', 'कागज़', 'कागज', 'सबूत', 'पुरावा', 'कागदपत्रे'] },
+  { type: 'cost', words: ['cost', 'fee', 'fees', 'free', 'muft', 'kharcha', 'charge', 'paise lagenge', 'paisa lagega', 'kitna paisa', 'फ्री', 'मुफ़्त', 'खर्च', 'पैसे लगेंगे', 'मोफत'] },
+  { type: 'time', words: ['how long', 'kitna time', 'kitne din', 'kab tak', 'deadline', 'samay', 'time limit', 'कितना समय', 'कितने दिन', 'कब तक', 'किती वेळ'] },
+  { type: 'who', words: ['who to call', 'kisko call', 'kahan jaun', 'kahan jaye', 'which number', 'helpline', 'kis se baat', 'किसको कॉल', 'कहाँ जाएं', 'कुठे'] },
+  { type: 'say', words: ['what to say', 'kya bolu', 'kya bolna', 'kya bole', 'bolna hai', 'क्या बोलें', 'क्या बोलूं', 'काय बोलावे'] },
+  { type: 'next', words: ['what to do', 'what should i do', 'now what', 'next step', 'aage kya', 'ab kya', 'kya karu', 'kya kare', 'आगे क्या', 'अब क्या', 'क्या करूं', 'पुढे काय'] },
+  { type: 'rights', words: ['rights', 'haq', 'adhikar', 'kanoon', 'नियम', 'हक', 'अधिकार', 'हक्क'] },
+];
+
+export function detectQuestionType(text) {
+  const norm = normalizeText(text);
+  if (!norm) return null;
+  for (const { type, words } of QUESTION_TYPE_PATTERNS) {
+    if (words.some((w) => norm.includes(w))) {
+      return type;
+    }
+  }
+  return null;
+}
+
+export function extractSlots(text) {
+  const norm = normalizeText(text);
+  const { duration, amount } = extractDurationOrAmount(norm);
+  let who = null;
+  for (const item of WHO_PATTERNS) {
+    if (item.words.some((w) => norm.includes(w))) {
+      who = item.who;
+      break;
+    }
+  }
+  return { duration, amount, who };
+}
+
+export function classifyTopic(text, topics = []) {
+  const norm = normalizeText(text);
+  if (!norm) {
+    return { situation: null, topic: null, ambiguousTopics: null, score: 0, danger: false, slots: { duration: null, amount: null, who: null } };
+  }
+
+  const base = classifyText(norm);
+  const slots = extractSlots(norm);
+  const tokens = norm.split(' ').filter((t) => t.length >= 2);
+
+  const scoredTopics = topics.map((topic) => {
+    let score = 0;
+    for (const [kw, weight] of Object.entries(topic.keywords || {})) {
+      if (norm.includes(kw)) {
+        score += weight;
+        continue;
+      }
+      if (kw.length >= 4 && !kw.includes(' ')) {
+        for (const tok of tokens) {
+          if (tok.length < 4) continue;
+          const maxDist = kw.length >= 7 ? 2 : 1;
+          if (Math.abs(tok.length - kw.length) <= maxDist && levenshtein(tok, kw) <= maxDist) {
+            score += Math.max(1, weight * 0.6);
+            break;
+          }
+        }
+      }
+    }
+    // Slight boost if topic matches base situation
+    if (base.situation && topic.situation === base.situation && score > 0) {
+      score += 1;
+    }
+    return { topic, score };
+  });
+
+  scoredTopics.sort((a, b) => b.score - a.score);
+  const top1 = scoredTopics[0];
+  const top2 = scoredTopics[1];
+
+  let situation = base.situation;
+  let chosenTopic = null;
+  let ambiguousTopics = null;
+
+  if (top1 && top1.score >= 3) {
+    chosenTopic = top1.topic;
+    if (!situation || top1.score >= 5) {
+      situation = top1.topic.situation;
+    }
+    // Check if top 2 topics in the same situation are very close
+    if (
+      top2 &&
+      top2.score >= 3 &&
+      top2.topic.situation === top1.topic.situation &&
+      top1.score - top2.score <= 1.2 &&
+      top1.score < 7
+    ) {
+      ambiguousTopics = [top1.topic, top2.topic];
+    }
+  }
+
+  return {
+    situation,
+    topic: chosenTopic,
+    ambiguousTopics,
+    score: Math.max(base.score, top1 ? top1.score : 0),
+    danger: base.danger,
+    slots,
+  };
+}

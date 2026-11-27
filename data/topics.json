@@ -1,0 +1,1903 @@
+{
+  "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+  "topics": [
+    {
+      "id": "wages.unpaid",
+      "situation": "wages",
+      "helpline": {
+        "number": "15100",
+        "label": "15100 — Free Legal Aid (NALSA)"
+      },
+      "keywords": {
+        "nahi mili": 4,
+        "nahi mila": 4,
+        "unpaid": 4,
+        "not paid": 4,
+        "roki": 3,
+        "rok": 3,
+        "hold": 3,
+        "pending": 3,
+        "baki": 3,
+        "baaki": 3,
+        "pagaar": 2,
+        "salary": 2,
+        "tankhwah": 2,
+        "mazdoori": 2,
+        "पगार": 2,
+        "नहीं मिली": 4,
+        "थकलेला": 3
+      },
+      "locales": {
+        "hi": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "पगार बिल्कुल नहीं मिली",
+          "confirm": "आप कह रहे हैं कि काम करने के बाद भी आपकी पगार बिल्कुल नहीं मिली है। क्या यह सही है?",
+          "rights": [
+            "काम पूरा करने पर तय समय के अंदर पूरी मज़दूरी पाना आपका हक है।",
+            "मालिक या ठेकेदार बिना किसी सही कानूनी वजह के आपकी कमाई नहीं रोक सकता।",
+            "मुफ़्त मदद के लिए आप लेबर ऑफिस में शिकायत कर सकते हैं या 15100 पर कॉल कर सकते हैं।"
+          ],
+          "whatToSay": "सर, मैंने अपना काम पूरा किया है। कृपया मेरी बकाया पगार जल्द दें और भुगतान की तारीख मैसेज में लिखकर बताएं।",
+          "nextStep": "पहले मालिक या ठेकेदार को WhatsApp/SMS से लिखकर पैसे मांगें। न मिलने पर नजदीकी लेबर ऑफिस जाएं या 15100 पर कॉल करें।",
+          "documents": "हाज़िरी रजिस्टर या साइट की फोटो, WhatsApp चैट, कॉल रिकॉर्ड, और पिछली पगार की बैंक/UPI रसीद।",
+          "cost": "लेबर ऑफिस में शिकायत और 15100 (NALSA) से कानूनी मदद बिल्कुल मुफ़्त है।",
+          "timeNote": "जितनी जल्दी हो सके लिखित मांग भेजें। सही समय-सीमा जानने के लिए लेबर ऑफिस या 15100 पर पूछें।"
+        },
+        "en": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "Wages not paid at all",
+          "confirm": "You are saying you have not been paid at all for your work. Is that right?",
+          "rights": [
+            "You have the right to receive your full earned wages on time.",
+            "An employer or contractor cannot withhold your wages without a valid legal reason.",
+            "You can complain at the local Labour Office or get free legal aid via 15100."
+          ],
+          "whatToSay": "Sir, I have completed my work. Please pay my pending wages and confirm the payment date on message.",
+          "nextStep": "Send a written message asking for your pending wages. If unpaid, approach the local Labour Office or call 15100.",
+          "documents": "Attendance photos, work site selfies, WhatsApp chats, call logs, and past UPI/bank payment records.",
+          "cost": "Filing a Labour Office complaint and calling 15100 (NALSA) for legal aid is free.",
+          "timeNote": "Send your written request right away. Ask at the Labour Office or call 15100 for exact filing timelines."
+        },
+        "mr": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "पगार अजिबात मिळाला नाही",
+          "confirm": "तुम्ही म्हणताय की काम करूनही तुम्हाला पगार अजिबात मिळाला नाही. हे बरोबर आहे का?",
+          "rights": [
+            "काम पूर्ण केल्यावर ठरलेल्या वेळेत पूर्ण पगार मिळणे हा तुमचा हक्क आहे.",
+            "मालक किंवा ठेकेदार योग्य कारणाशिवाय तुमची कमाई अडवू शकत नाही.",
+            "कामगार कार्यालयात (Labour Office) तक्रार किंवा 15100 वर मोफत कायदेशीर मदत मिळते."
+          ],
+          "whatToSay": "सर, माझे काम पूर्ण झाले आहे. कृपया माझा थकलेला पगार लवकर द्या आणि तारीख मेसेजवर कळवा.",
+          "nextStep": "आधी WhatsApp किंवा लेखी पगाराची मागणी करा. न दिल्यास कामगार कार्यालयात जा किंवा 15100 वर कॉल करा.",
+          "documents": "हजेरीचा फोटो, कामाच्या ठिकाणचे फोटो, WhatsApp मेसेज आणि मागील बँक/UPI नोंदी.",
+          "cost": "कामगार कार्यालय तक्रार आणि 15100 वरील कायदेशीर मदत पूर्णपणे मोफत आहे.",
+          "timeNote": "शक्य तितक्या लवकर लेखी मागणी करा. अचूक मुदतीसाठी 15100 वर विचारा."
+        }
+      }
+    },
+    {
+      "id": "wages.less",
+      "situation": "wages",
+      "helpline": {
+        "number": "15100",
+        "label": "15100 — Free Legal Aid (NALSA)"
+      },
+      "keywords": {
+        "kam": 3,
+        "less": 4,
+        "kat": 3,
+        "kaat": 3,
+        "cut": 4,
+        "deduct": 4,
+        "minimum wage": 4,
+        "aadha": 3,
+        "half": 3,
+        "कम": 3,
+        "काट": 3,
+        "आधा": 3,
+        "कमी": 3
+      },
+      "locales": {
+        "hi": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "तय पगार से कम पैसे मिले",
+          "confirm": "आप कह रहे हैं कि आपको तय रकम से कम पगार मिली है या पैसे काटे गए हैं। क्या यह सही है?",
+          "rights": [
+            "आपको तय की गई पूरी रकम और राज्य के न्यूनतम वेतन (Minimum Wage) से कम नहीं मिलना चाहिए।",
+            "बिना बताए या बिना सही वजह के पगार में कटौती नहीं की जा सकती।",
+            "बाकी बचे पैसों के लिए आप लेबर ऑफिस या 15100 से मदद ले सकते हैं।"
+          ],
+          "whatToSay": "सर, हमारी बात पूरी पगार की हुई थी। कृपया काटे गए पैसे का हिसाब बताएं और बाकी रकम भी दें।",
+          "nextStep": "जितने पैसे मिले हैं उसका स्क्रीनशॉट/रसीद रखें और बाकी रकम के लिए WhatsApp पर लिखकर मांगें। न दें तो लेबर ऑफिस या 15100 पर संपर्क करें।",
+          "documents": "तय पगार का मैसेज/ऑफर, मिले हुए पैसों का बैंक/UPI प्रूफ, और हाज़िरी का रिकॉर्ड।",
+          "cost": "15100 (NALSA) और लेबर ऑफिस में सहायता मुफ़्त है।",
+          "timeNote": "अधूरी पगार मिलते ही लिखकर आपत्ति दर्ज करें। सही समय-सीमा के लिए लेबर ऑफिस या 15100 पर पूछें।"
+        },
+        "en": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "Paid less than agreed",
+          "confirm": "You are saying you were paid less than agreed or your wages were cut. Is that right?",
+          "rights": [
+            "Wages cannot be below the state minimum wage or less than what was agreed for your work.",
+            "Unexplained or arbitrary deductions from earned pay are not allowed.",
+            "You can seek the remaining balance through the Labour Office or free legal aid at 15100."
+          ],
+          "whatToSay": "Sir, we agreed on a higher amount for this work. Please share the calculation for the deduction and pay the remaining balance.",
+          "nextStep": "Save proof of the partial payment received, send a written message for the balance, and contact the Labour Office or 15100 if refused.",
+          "documents": "Messages showing agreed rate, bank/UPI proof of partial pay, and attendance records.",
+          "cost": "Help from the Labour Office and NALSA 15100 is free.",
+          "timeNote": "Raise a written objection as soon as you receive less pay. Ask at the Labour Office or 15100 for timelines."
+        },
+        "mr": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "ठरलेल्यापेक्षा कमी पगार दिला",
+          "confirm": "तुम्ही म्हणताय की तुम्हाला ठरलेल्यापेक्षा कमी पगार दिला किंवा पैसे कापले आहेत. हे बरोबर आहे का?",
+          "rights": [
+            "ठरलेली रक्कम आणि किमान वेतनापेक्षा कमी पगार देता येत नाही.",
+            "योग्य कारणाशिवाय किंवा न सांगता पगारातून कपात करता येत नाही.",
+            "उर्वरित रकमेसाठी कामगार कार्यालय किंवा 15100 वर मोफत मदत मिळते."
+          ],
+          "whatToSay": "सर, आपले ठरलेले पैसे जास्त होते. कृपया कपातीचा हिशोब द्या आणि बाकीचे पैसे लवकर द्या.",
+          "nextStep": "मिळालेल्या पैशांची नोंद ठेवा, बाकी रकमेसाठी मेसेज करा आणि न दिल्यास कामगार कार्यालय किंवा 15100 वर संपर्क साधा.",
+          "documents": "ठरलेल्या पगाराचा मेसेज, मिळालेल्या पैशांचा बँक/UPI पुरावा, हजेरी नोंद.",
+          "cost": "कामगार कार्यालय आणि 15100 मदत मोफत आहे.",
+          "timeNote": "कमी पगार मिळताच लेखी कळवा. अचूक मुदतीसाठी 15100 वर विचारा."
+        }
+      }
+    },
+    {
+      "id": "wages.fired",
+      "situation": "wages",
+      "helpline": {
+        "number": "15100",
+        "label": "15100 — Free Legal Aid (NALSA)"
+      },
+      "keywords": {
+        "nikal": 4,
+        "nikaal": 4,
+        "fired": 4,
+        "terminated": 4,
+        "hata": 4,
+        "notice": 3,
+        "thrown out": 4,
+        "kaam se": 3,
+        "निकाल": 4,
+        "हटा": 4,
+        "काढून": 4
+      },
+      "locales": {
+        "hi": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "बिना पगार या नोटिस काम से निकाला",
+          "confirm": "आप कह रहे हैं कि आपको बिना पगार या बिना नोटिस के काम से निकाल दिया गया है। क्या यह सही है?",
+          "rights": [
+            "काम से निकाले जाने पर भी, आपने जितने दिन काम किया है उसकी पूरी पगार आपको मिलनी ही चाहिए।",
+            "अचानक निकालने के नियमों के बारे में लेबर कानून में संरक्षण होता है (नियम काम के प्रकार पर निर्भर करते हैं)।",
+            "आप लेबर ऑफिस या 15100 पर मुफ़्त कानूनी सलाह लेकर अपने बकाया पैसे मांग सकते हैं।"
+          ],
+          "whatToSay": "सर, अगर काम बंद हो रहा है तो भी मेरे किए हुए काम की पूरी पगार और हिसाब मुझे तुरंत मिलना चाहिए।",
+          "nextStep": "निकाले जाने और बकाया पगार की बात WhatsApp/SMS में लिखकर रिकॉर्ड बनाएं, फिर लेबर ऑफिस या 15100 पर संपर्क करें।",
+          "documents": "ID कार्ड/नियुक्ति मैसेज, काम छोड़ने से पहले की हाज़िरी और आखिरी पगार का प्रूफ।",
+          "cost": "15100 (NALSA) से सलाह और लेबर ऑफिस शिकायत नि:शुल्क है।",
+          "timeNote": "तुरंत लिखित में बकाया मांगें। सही समय-सीमा के लिए लेबर ऑफिस या 15100 पर पूछें।"
+        },
+        "en": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "Thrown out without pay or notice",
+          "confirm": "You are saying you were removed from work without pay or notice. Is that right?",
+          "rights": [
+            "Even if you are removed from work, you must be paid in full for every day you already worked.",
+            "Sudden termination without notice may violate labour rules depending on your job type.",
+            "You can ask at the Labour Office or call 15100 for free legal aid."
+          ],
+          "whatToSay": "Sir, even if my work is ending, please clear my full pending wages for the days I worked.",
+          "nextStep": "Send a message recording that you were told not to come and asking for your pending pay, then contact the Labour Office or 15100.",
+          "documents": "Job ID or chat showing hiring, attendance records, and last payment proof.",
+          "cost": "Labour Office guidance and NALSA 15100 are free.",
+          "timeNote": "Ask in writing right away. Check exact deadlines at the Labour Office or 15100."
+        },
+        "mr": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "पगार किंवा नोटीसशिवाय कामावरून काढले",
+          "confirm": "तुम्ही म्हणताय की तुम्हाला पगार किंवा नोटीसशिवाय कामावरून काढून टाकले आहे. हे बरोबर आहे का?",
+          "rights": [
+            "कामावरून काढले तरीही तुम्ही केलेल्या दिवसांचा पूर्ण पगार मिळणे हा तुमचा हक्क आहे.",
+            "अचानक काढून टाकण्याबाबत कामगार कायद्यात नियम आहेत.",
+            "तुम्ही कामगार कार्यालय किंवा 15100 वर मोफत मदत घेऊ शकता."
+          ],
+          "whatToSay": "सर, काम बंद केले तरीही मी केलेल्या दिवसांचा पूर्ण पगार मला मिळायला हवा.",
+          "nextStep": "तुम्हाला कामावरून काढल्याचा आणि थकीत पगाराचा मेसेज पाठवून पुरावा ठेवा, नंतर 15100 किंवा कामगार कार्यालयात संपर्क साधा.",
+          "documents": "ओळखपत्र/कामाचा मेसेज, हजेरी नोंद आणि मागील पगाराचा पुरावा.",
+          "cost": "15100 वरून कायदेशीर सल्ला मोफत आहे.",
+          "timeNote": "लगेच लेखी मागणी करा. अचूक मुदतीसाठी 15100 वर विचारा."
+        }
+      }
+    },
+    {
+      "id": "wages.overtime",
+      "situation": "wages",
+      "helpline": {
+        "number": "15100",
+        "label": "15100 — Free Legal Aid (NALSA)"
+      },
+      "keywords": {
+        "overtime": 5,
+        "extra": 3,
+        "ghante": 3,
+        "hours": 3,
+        "zyada kaam": 3,
+        "ओवरटाइम": 5,
+        "ज़्यादा काम": 3,
+        "जास्त काम": 3
+      },
+      "locales": {
+        "hi": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "ओवरटाइम के पैसे नहीं मिले",
+          "confirm": "आप कह रहे हैं कि आपसे तय समय से ज़्यादा काम कराया गया लेकिन ओवरटाइम के पैसे नहीं मिले। क्या यह सही है?",
+          "rights": [
+            "तय ड्यूटी के घंटों से ज़्यादा काम कराने पर अतिरिक्त (Overtime) भुगतान मिलना चाहिए।",
+            "तारीख और अतिरिक्त घंटों का खुद का रिकॉर्ड (नोटबुक या मैसेज) बहुत काम आता है।",
+            "आप लेबर ऑफिस या 15100 पर पूछकर अपने ओवरटाइम का दावा कर सकते हैं।"
+          ],
+          "whatToSay": "सर, मैंने तय समय के अलावा अतिरिक्त घंटे काम किया है। कृपया मेरे ओवरटाइम के पैसे भी जोड़कर दें।",
+          "nextStep": "हर दिन के अतिरिक्त घंटों की तारीख लिखें, WhatsApp पर मांग भेजें, और न मिलने पर लेबर ऑफिस या 15100 पर बात करें।",
+          "documents": "शिफ्ट टाइमिंग, पंच/गेट पास फोटो, और अतिरिक्त घंटों के मैसेज या नोट्स।",
+          "cost": "लेबर ऑफिस और 15100 (NALSA) मदद मुफ़्त है।",
+          "timeNote": "हर हफ्ते/महीने का रिकॉर्ड साथ रखें। नियम और समय-सीमा के लिए 15100 पर पूछें।"
+        },
+        "en": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "Overtime not paid",
+          "confirm": "You are saying you worked extra hours but were not paid for overtime. Is that right?",
+          "rights": [
+            "Working beyond normal shift hours entitles you to overtime pay under labour rules.",
+            "Your own daily log of dates and extra hours helps prove your claim.",
+            "You can ask at the Labour Office or call 15100 for free legal aid."
+          ],
+          "whatToSay": "Sir, I worked extra hours beyond my regular shift. Please include my overtime pay in my wages.",
+          "nextStep": "Note down the dates and extra hours worked, ask in writing, and approach the Labour Office or 15100 if unpaid.",
+          "documents": "Shift schedule, gate/punch photos, and messages asking you to stay late.",
+          "cost": "Help from the Labour Office and 15100 is free.",
+          "timeNote": "Keep a weekly log. Ask at the Labour Office or 15100 for exact claim timelines."
+        },
+        "mr": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "ओव्हरटाइमचे पैसे मिळाले नाहीत",
+          "confirm": "तुम्ही म्हणताय की तुम्ही जास्त तास काम केले पण ओव्हरटाइमचे पैसे मिळाले नाहीत. हे बरोबर आहे का?",
+          "rights": [
+            "ठरलेल्या वेळेपेक्षा जास्त काम केल्यास अतिरिक्त (Overtime) मोबदला मिळायला हवा.",
+            "जास्त कामाच्या वेळेची तारीखवार नोंद पुरावा म्हणून उपयोगी पडते.",
+            "कामगार कार्यालय किंवा 15100 वर मोफत मदत मिळते."
+          ],
+          "whatToSay": "सर, मी नियमित वेळेपेक्षा जास्त तास काम केले आहे. कृपया माझे ओव्हरटाइमचे पैसे द्या.",
+          "nextStep": "जास्त कामाच्या तासांची नोंद ठेवा, मेसेजवर मागणी करा आणि 15100 किंवा कामगार कार्यालयात संपर्क साधा.",
+          "documents": "शिफ्टची वेळ, पंच/गेट फोटो, आणि जास्त वेळ थांबायला सांगितल्याचे मेसेज.",
+          "cost": "कामगार कार्यालय आणि 15100 मदत मोफत आहे.",
+          "timeNote": "रोजची नोंद ठेवा. अचूक मुदतीसाठी 15100 वर विचारा."
+        }
+      }
+    },
+    {
+      "id": "wages.contractor",
+      "situation": "wages",
+      "helpline": {
+        "number": "15100",
+        "label": "15100 — Free Legal Aid (NALSA)"
+      },
+      "keywords": {
+        "thekedaar": 5,
+        "thekedar": 5,
+        "contractor": 5,
+        "phone nahi utha": 4,
+        "bhaag": 3,
+        "missing": 3,
+        "principal": 3,
+        "ठेकेदार": 5,
+        "फोन नहीं": 4,
+        "कंत्राटदार": 5
+      },
+      "locales": {
+        "hi": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "ठेकेदार फ़ोन नहीं उठा रहा / गायब है",
+          "confirm": "आप कह रहे हैं कि ठेकेदार फ़ोन नहीं उठा रहा या पैसे दिए बिना गायब है। क्या यह सही है?",
+          "rights": [
+            "अगर ठेकेदार पैसे न दे, तो मुख्य मालिक या कंपनी (Principal Employer) की भी जिम्मेदारी बनती है।",
+            "आप सीधे उस प्रोजेक्ट के मुख्य मालिक या साइट ऑफिस से संपर्क कर सकते हैं।",
+            "लेबर ऑफिस और 15100 पर आपको मुख्य मालिक के खिलाफ भी मदद मिल सकती है।"
+          ],
+          "whatToSay": "सर, आपके ठेकेदार ने मेरे काम के पैसे नहीं दिए हैं और फ़ोन बंद है। मुख्य नियोक्ता के नाते कृपया मेरा भुगतान करवाएं।",
+          "nextStep": "ठेकेदार का नाम, साइट का पता और मुख्य कंपनी का नाम लिखकर मुख्य मालिक को दें, और लेबर ऑफिस या 15100 पर शिकायत करें।",
+          "documents": "ठेकेदार का फ़ोन नंबर, साइट का नाम/फोटो, और काम करने का सबूत।",
+          "cost": "लेबर ऑफिस और 15100 (NALSA) मदद नि:शुल्क है।",
+          "timeNote": "साइट बंद होने से पहले तुरंत मुख्य मालिक और लेबर ऑफिस को बताएं।"
+        },
+        "en": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "Contractor unreachable or missing",
+          "confirm": "You are saying your contractor is unreachable or not answering calls about your pay. Is that right?",
+          "rights": [
+            "If a contractor fails to pay wages, the principal employer (main company or site owner) can also be held responsible.",
+            "You can directly approach the main site office or principal employer.",
+            "The Labour Office and 15100 can help you claim wages from the principal employer."
+          ],
+          "whatToSay": "Sir, the contractor who hired me for your site has not paid my wages and is unreachable. As the principal employer, please help clear my dues.",
+          "nextStep": "Note the contractor's name and site address, inform the principal employer in writing, and complain at the Labour Office or 15100.",
+          "documents": "Contractor's phone number, site photos/address, and proof of work done there.",
+          "cost": "Labour Office and 15100 (NALSA) assistance is free.",
+          "timeNote": "Report immediately before the project or site wraps up."
+        },
+        "mr": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "ठेकेदार फोन उचलत नाही / गायब आहे",
+          "confirm": "तुम्ही म्हणताय की ठेकेदार फोन उचलत नाही किंवा पैसे न देता गायब झाला आहे. हे बरोबर आहे का?",
+          "rights": [
+            "ठेकेदाराने पगार न दिल्यास मूळ मालक किंवा कंपनी (Principal Employer) सुद्धा जबाबदार असते.",
+            "तुम्ही थेट मुख्य कंपनी किंवा साइट ऑफिसशी संपर्क साधू शकता.",
+            "कामगार कार्यालय आणि 15100 वरून याबाबत मोफत मदत मिळते."
+          ],
+          "whatToSay": "सर, तुमच्या साइटवरील ठेकेदाराने माझा पगार दिलेला नाही आणि तो फोन उचलत नाही. मुख्य मालक म्हणून कृपया माझे पैसे द्यावेत.",
+          "nextStep": "ठेकेदाराचे नाव, नंबर आणि साइटचा पत्ता घेऊन मुख्य मालकाला भेटा आणि कामगार कार्यालय किंवा 15100 वर तक्रार करा.",
+          "documents": "ठेकेदाराचा नंबर, कामाच्या ठिकाणाचे फोटो आणि कामाचा पुरावा.",
+          "cost": "कामगार कार्यालय आणि 15100 मदत मोफत आहे.",
+          "timeNote": "काम बंद होण्यापूर्वीच लगेच तक्रार नोंदवा."
+        }
+      }
+    },
+    {
+      "id": "wages.gig",
+      "situation": "wages",
+      "helpline": {
+        "number": "15100",
+        "label": "15100 — Free Legal Aid (NALSA)"
+      },
+      "keywords": {
+        "swiggy": 5,
+        "zomato": 5,
+        "uber": 5,
+        "ola": 5,
+        "zepto": 5,
+        "blinkit": 5,
+        "delivery": 4,
+        "gig": 4,
+        "rider": 4,
+        "domestic": 4,
+        "maid": 4,
+        "cook": 4,
+        "driver": 3,
+        "app": 3,
+        "id block": 4,
+        "घरेलू": 4,
+        "डिलीवरी": 4
+      },
+      "locales": {
+        "hi": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "घरेलू कामगार या गिग/डिलीवरी पेमेंट",
+          "confirm": "आप कह रहे हैं कि घरेलू काम या डिलीवरी/ऐप (Gig) काम के पैसे रुके हुए हैं। क्या यह सही है?",
+          "rights": [
+            "चाहे काम घर में हो या ऐप के ज़रिए, किए हुए काम की कमाई पर आपका पूरा हक है।",
+            "ऐप में ID ब्लॉक होने पर भी पहले कमाया हुआ पैसा रोका नहीं जाना चाहिए।",
+            "घरेलू कामगार और गिग वर्कर 15100 पर मुफ़्त कानूनी मदद या लेबर ऑफिस में शिकायत कर सकते हैं।"
+          ],
+          "whatToSay": "मैंने जो काम/डिलीवरी पूरी की है, उसका पेआउट कृपया जारी करें। मेरा बकाया पैसा मुझे मिलना चाहिए।",
+          "nextStep": "ऐप सपोर्ट में टिकट नंबर लें (या घर के मालिक को मैसेज करें), पेआउट स्क्रीनशॉट रखें, और न मिलने पर लेबर ऑफिस या 15100 पर कॉल करें।",
+          "documents": "ऐप अर्निंग्स डैशबोर्ड स्क्रीनशॉट, टिकट ID, या घर मालिक के साथ चैट व UPI हिस्ट्री।",
+          "cost": "15100 (NALSA) पर कानूनी मदद बिल्कुल मुफ़्त है।",
+          "timeNote": "ID ब्लॉक या पेआउट रुकने के तुरंत बाद स्क्रीनशॉट लेकर शिकायत करें।"
+        },
+        "en": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "Domestic or gig worker payment",
+          "confirm": "You are saying your domestic work or delivery/gig app payment is stuck. Is that right?",
+          "rights": [
+            "Whether you are a domestic worker or a delivery/cab partner, you have a right to earned pay.",
+            "Even if a platform ID is blocked, already-earned payouts should not be unfairly withheld.",
+            "You can seek free help via 15100 or the local Labour Office."
+          ],
+          "whatToSay": "Please release the payout for the work and trips I have already completed.",
+          "nextStep": "Raise an in-app support ticket (or message the household employer), save earnings screenshots, and call 15100 or visit the Labour Office if unpaid.",
+          "documents": "App earnings/trip screenshots, support ticket ID, or household chat and UPI records.",
+          "cost": "Calling 15100 (NALSA) and Labour Office help is free.",
+          "timeNote": "Save screenshots before an app logs you out or blocks access."
+        },
+        "mr": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "घरकाम किंवा डिलिव्हरी/गिग पेमेंट",
+          "confirm": "तुम्ही म्हणताय की घरकाम किंवा डिलिव्हरी/ॲपच्या कामाचे पैसे अडकले आहेत. हे बरोबर आहे का?",
+          "rights": [
+            "घरकाम असो वा डिलिव्हरी, केलेल्या कामाचा मोबदला मिळणे हा तुमचा हक्क आहे.",
+            "ॲप ID ब्लॉक झाली तरी आधी कमावलेले पैसे रोखता येत नाहीत.",
+            "15100 किंवा कामगार कार्यालयातून मोफत मदत मिळते."
+          ],
+          "whatToSay": "मी पूर्ण केलेल्या कामाचे आणि डिलिव्हरीचे पैसे कृपया लवकर द्यावेत.",
+          "nextStep": "ॲपमध्ये तक्रार नोंदवून स्क्रीनशॉट जपून ठेवा (किंवा घरमालकाला मेसेज करा), आणि 15100 वर कॉल करा.",
+          "documents": "ॲप कमाईचा स्क्रीनशॉट, तिकीट नंबर किंवा घरमालकासोबतचे मेसेज व UPI नोंदी.",
+          "cost": "15100 वरील कायदेशीर मदत मोफत आहे.",
+          "timeNote": "अकाउंट बंद होण्यापूर्वीच स्क्रीनशॉट काढून ठेवा."
+        }
+      }
+    },
+    {
+      "id": "police.stopped",
+      "situation": "police",
+      "helpline": {
+        "number": "15100",
+        "label": "15100 — Free Legal Aid (NALSA)"
+      },
+      "keywords": {
+        "roka": 4,
+        "stopped": 4,
+        "question": 3,
+        "puch": 3,
+        "pooch": 3,
+        "checking": 3,
+        "रोका": 4,
+        "पूछताछ": 4,
+        "थांबवले": 4
+      },
+      "locales": {
+        "hi": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "पुलिस ने रास्ते में रोककर पूछताछ की",
+          "confirm": "आप कह रहे हैं कि पुलिस ने आपको रोककर पूछताछ की है। क्या यह सही है?",
+          "rights": [
+            "आपको शांत और विनम्र रहकर यह पूछने का अधिकार है कि किस वजह से रोका गया है।",
+            "अगर हिरासत में नहीं लिया गया है, तो बिना सही कारण के आपको रोका नहीं जा सकता।",
+            "किसी भी खाली कागज़ पर साइन न करें और ज़रूरत हो तो घरवालों या 15100 को बताएं।"
+          ],
+          "whatToSay": "सर, मैं पूरा सहयोग कर रहा हूँ। कृपया बताएं कि मुझे किस वजह से रोका गया है?",
+          "nextStep": "शांत रहें, बहस न करें, अपना ID दिखाएं, और अगर थाने ले जाएं तो तुरंत परिवार और 15100 को खबर करें।",
+          "documents": "अपना आधार/पहचान पत्र और गाड़ी के कागज़ (अगर गाड़ी चला रहे हों) साथ रखें।",
+          "cost": "15100 पर मुफ़्त कानूनी सलाह उपलब्ध है।",
+          "timeNote": "बिना वजह ज़्यादा देर रोकें तो परिवार को लोकेशन भेज दें।"
+        },
+        "en": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "Stopped and questioned by police",
+          "confirm": "You are saying the police stopped you for questioning. Is that right?",
+          "rights": [
+            "You have the right to politely ask the reason you are being stopped.",
+            "If you are not under arrest or detention, you cannot be held without valid reason.",
+            "Do not sign any blank paper; inform your family or call 15100 if needed."
+          ],
+          "whatToSay": "Sir, I am cooperating. Could you please tell me the reason I am being stopped?",
+          "nextStep": "Stay calm, show valid ID if asked, and if taken to the station, inform a family member and call 15100.",
+          "documents": "Keep your ID card and vehicle papers (if driving) handy.",
+          "cost": "Legal aid on 15100 is free.",
+          "timeNote": "If held unnecessarily, share your live location with family right away."
+        },
+        "mr": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "पोलिसांनी रस्त्यात अडवून चौकशी केली",
+          "confirm": "तुम्ही म्हणताय की पोलिसांनी तुम्हाला अडवून चौकशी केली आहे. हे बरोबर आहे का?",
+          "rights": [
+            "मला का थांबवले आहे हे शांतपणे विचारण्याचा तुम्हाला अधिकार आहे.",
+            "अटक नसताना योग्य कारणाशिवाय तुम्हाला ताब्यात ठेवता येत नाही.",
+            "कोऱ्या कागदावर सही करू नका; गरज भासल्यास कुटुंबाला किंवा 15100 ला कळवा."
+          ],
+          "whatToSay": "सर, मी सहकार्य करत आहे. मला कोणत्या कारणासाठी थांबवले आहे ते कृपया सांगा.",
+          "nextStep": "शांत राहा, ओळखपत्र दाखवा आणि पोलीस ठाण्यात नेल्यास घरच्यांना व 15100 ला कळवा.",
+          "documents": "ओळखपत्र आणि वाहन चालवत असल्यास गाडीची कागदपत्रे जवळ ठेवा.",
+          "cost": "15100 वर कायदेशीर मदत मोफत आहे.",
+          "timeNote": "उगाच जास्त वेळ थांबवल्यास घरच्यांना लोकेशन पाठवा."
+        }
+      }
+    },
+    {
+      "id": "police.arrested",
+      "situation": "police",
+      "helpline": {
+        "number": "15100",
+        "label": "15100 — Free Legal Aid (NALSA)"
+      },
+      "keywords": {
+        "arrest": 5,
+        "giraftar": 5,
+        "giraftaar": 5,
+        "hirasat": 4,
+        "detain": 4,
+        "lockup": 4,
+        "thana": 3,
+        "गिरफ्तार": 5,
+        "हिरासत": 5,
+        "अटक": 5
+      },
+      "locales": {
+        "hi": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "गिरफ्तारी या हिरासत",
+          "confirm": "आप कह रहे हैं कि पुलिस ने गिरफ्तारी या हिरासत में लिया है। क्या यह सही है?",
+          "rights": [
+            "पुलिस को गिरफ्तारी का कारण बताना ज़रूरी है और परिवार या दोस्त को खबर करने का आपका हक है।",
+            "गिरफ्तारी के 24 घंटे के अंदर मजिस्ट्रेट के सामने पेश करना कानूनन ज़रूरी है।",
+            "आपको वकील का अधिकार है — पैसे न हों तो 15100 से मुफ़्त सरकारी वकील मिलता है।"
+          ],
+          "whatToSay": "सर, कृपया मुझे गिरफ्तारी का कारण बताएं। मुझे अपने परिवार को खबर देने और वकील से बात करने का अधिकार है।",
+          "nextStep": "किसी खाली कागज़ पर साइन न करें। तुरंत परिवार को थाने का नाम बताएं और 15100 पर कॉल कर मुफ़्त वकील मांगें।",
+          "documents": "अरेस्ट मेमो (जिस पर समय व गवाह के साइन हों) और मेडिकल जांच की कॉपी।",
+          "cost": "15100 (NALSA) के ज़रिए मुफ़्त वकील मिलता है।",
+          "timeNote": "24 घंटे के भीतर मजिस्ट्रेट के सामने पेश किया जाना अनिवार्य है (यात्रा समय छोड़कर)।"
+        },
+        "en": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "Arrested or detained",
+          "confirm": "You are saying someone has been arrested or detained by police. Is that right?",
+          "rights": [
+            "Police must state the reason for arrest and allow informing a family member or friend.",
+            "An arrested person must be produced before a magistrate within 24 hours.",
+            "You have the right to a lawyer; free legal aid is available via 15100."
+          ],
+          "whatToSay": "Sir, please tell us the reason for the arrest. We have the right to inform family and consult a lawyer.",
+          "nextStep": "Do not sign blank papers. Tell your family the police station name and call 15100 for a free legal-aid lawyer.",
+          "documents": "Ask for a copy of the arrest memo and medical checkup record.",
+          "cost": "Free legal-aid lawyers are provided via 15100 (NALSA).",
+          "timeNote": "Must be produced before a magistrate within 24 hours (excluding travel time)."
+        },
+        "mr": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "अटक किंवा ताब्यात घेणे",
+          "confirm": "तुम्ही म्हणताय की पोलिसांनी अटक केली आहे किंवा ताब्यात घेतले आहे. हे बरोबर आहे का?",
+          "rights": [
+            "अटकेचे कारण सांगणे आणि कुटुंबाला कळवण्याची परवानगी देणे पोलिसांवर बंधनकारक आहे.",
+            "अटकेनंतर 24 तासांच्या आत मॅजिस्ट्रेटसमोर हजर करणे आवश्यक आहे.",
+            "वकिलाचा अधिकार आहे; मोफत वकिलासाठी 15100 वर कॉल करा."
+          ],
+          "whatToSay": "सर, कृपया अटकेचे कारण सांगा. मला माझ्या घरच्यांना कळवण्याचा आणि वकिलाची मदत घेण्याचा अधिकार आहे.",
+          "nextStep": "कोऱ्या कागदावर सही करू नका. पोलीस ठाण्याचे नाव घरच्यांना कळवा आणि 15100 वर कॉल करा.",
+          "documents": "अटक मेमो (Arrest Memo) आणि वैद्यकीय तपासणीची प्रत.",
+          "cost": "15100 वरून मोफत सरकारी वकील मिळतो.",
+          "timeNote": "24 तासांत मॅजिस्ट्रेटसमोर हजर करणे कायद्याने बंधनकारक आहे."
+        }
+      }
+    },
+    {
+      "id": "police.fir",
+      "situation": "police",
+      "helpline": {
+        "number": "15100",
+        "label": "15100 — Free Legal Aid (NALSA)"
+      },
+      "keywords": {
+        "fir": 5,
+        "complaint": 3,
+        "likh nahi": 4,
+        "mana": 3,
+        "register": 3,
+        "रिपोर्ट": 3,
+        "दर्ज नहीं": 4,
+        "एफआईआर": 5,
+        "तक्रार": 3
+      },
+      "locales": {
+        "hi": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "पुलिस FIR नहीं लिख रही",
+          "confirm": "आप कह रहे हैं कि पुलिस आपकी शिकायत या FIR दर्ज नहीं कर रही है। क्या यह सही है?",
+          "rights": [
+            "गंभीर अपराध (Cognizable Offence) की जानकारी मिलने पर पुलिस को FIR दर्ज करनी होती है।",
+            "अगर थाना FIR न लिखे, तो आप ज़िले के SP/DCP को लिखित शिकायत भेज सकते हैं।",
+            "आपको अपनी FIR की एक मुफ़्त कॉपी पाने का अधिकार है; मदद के लिए 15100 पर कॉल करें।"
+          ],
+          "whatToSay": "सर, यह गंभीर मामला है। कृपया मेरी लिखित शिकायत लेकर FIR दर्ज करें और मुझे इसकी रिसीविंग दें।",
+          "nextStep": "अपनी शिकायत कागज़ पर लिखकर दें और रिसीविंग स्टैंप मांगें। मना करने पर SP/DCP को भेजें या 15100 पर मदद लें।",
+          "documents": "लिखित शिकायत की दो कॉपी, घटना के सबूत/फोटो, और रिसीविंग रसीद।",
+          "cost": "FIR दर्ज कराना और उसकी पहली कॉपी पाना बिल्कुल मुफ़्त है।",
+          "timeNote": "जितनी जल्दी हो सके लिखित शिकायत देकर तारीख दर्ज करवाएं।"
+        },
+        "en": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "FIR not being registered",
+          "confirm": "You are saying the police station is refusing to register your FIR. Is that right?",
+          "rights": [
+            "For a serious (cognizable) offence, police are required to register an FIR.",
+            "If the station refuses, you can send your written complaint to the SP/DCP or approach a magistrate.",
+            "You have the right to a free copy of the registered FIR; call 15100 for help."
+          ],
+          "whatToSay": "Sir, please accept my written complaint, register the FIR, and give me a receiving acknowledgment.",
+          "nextStep": "Submit a signed written complaint and ask for a stamp/receipt. If refused, escalate to the SP/DCP or call 15100.",
+          "documents": "Two copies of your written complaint, any photos/evidence, and the stamped receiving copy.",
+          "cost": "Registering an FIR and getting the first copy is completely free.",
+          "timeNote": "Submit the written complaint immediately so the date is on record."
+        },
+        "mr": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "पोलीस FIR नोंदवत नाहीत",
+          "confirm": "तुम्ही म्हणताय की पोलीस तुमची तक्रार किंवा FIR नोंदवत नाहीत. हे बरोबर आहे का?",
+          "rights": [
+            "दखलपात्र गुन्ह्याची (Cognizable Offence) तक्रार आल्यास FIR नोंदवणे आवश्यक असते.",
+            "ठाण्याने नकार दिल्यास तुम्ही SP/DCP कडे लेखी तक्रार पाठवू शकता.",
+            "FIR ची पहिली प्रत मोफत मिळणे हा तुमचा हक्क आहे; मदतीसाठी 15100 वर कॉल करा."
+          ],
+          "whatToSay": "सर, कृपया माझी लेखी तक्रार घेऊन FIR नोंदवा आणि मला पोचपावती द्या.",
+          "nextStep": "लेखी तक्रार देऊन पोचपावती घ्या. नकार दिल्यास SP/DCP कडे पाठवा किंवा 15100 वर कॉल करा.",
+          "documents": "लेखी तक्रारीच्या दोन प्रती, पुरावे आणि पोचपावती.",
+          "cost": "FIR नोंदवणे आणि पहिली प्रत मिळणे मोफत आहे.",
+          "timeNote": "लवकर लेखी तक्रार देऊन तारीख नोंदीवर आणा."
+        }
+      }
+    },
+    {
+      "id": "police.bribe",
+      "situation": "police",
+      "helpline": {
+        "number": "112",
+        "label": "112 — Emergency / Helpline (Legal Aid: 15100)"
+      },
+      "keywords": {
+        "bribe": 5,
+        "rishwat": 5,
+        "paise mang": 4,
+        "hafta": 4,
+        "maara": 4,
+        "thappad": 4,
+        "ill-treat": 4,
+        "रिश्वत": 5,
+        "पैसे मांग": 4,
+        "लाच": 5
+      },
+      "locales": {
+        "hi": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "रिश्वत मांगना या दुर्व्यवहार",
+          "confirm": "आप कह रहे हैं कि आपसे रिश्वत मांगी गई है या गलत व्यवहार किया गया है। क्या यह सही है?",
+          "rights": [
+            "किसी भी सरकारी काम या जांच के लिए रिश्वत मांगना गैर-कानूनी है।",
+            "पुलिस या किसी भी अधिकारी को मारपीट करने या गाली देने का अधिकार नहीं है।",
+            "आप राज्य की एंटी-करप्शन हेल्पलाइन, वरिष्ठ अधिकारी या 15100 पर शिकायत कर सकते हैं।"
+          ],
+          "whatToSay": "सर, मैं कानूनी प्रक्रिया से ही चलूंगा। कृपया मुझे रसीद या आधिकारिक नोटिस दें।",
+          "nextStep": "तुरंत सुरक्षित जगह पर जाकर तारीख, समय, अधिकारी का नाम/बिल्ला नंबर लिख लें। खतरे में 112 या कानूनी मदद के लिए 15100 पर कॉल करें।",
+          "documents": "अधिकारी का नाम/बैज नंबर, समय, स्थान, गवाह का नाम और कोई भी वीडियो/ऑडियो या रसीद।",
+          "cost": "शिकायत दर्ज करना और 15100 पर मदद मुफ़्त है।",
+          "timeNote": "चोट लगी हो तो तुरंत सरकारी अस्पताल में मेडिकल रिपोर्ट (MLC) बनवाएं।"
+        },
+        "en": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "Asked for a bribe or ill-treated",
+          "confirm": "You are saying someone demanded a bribe or mistreated you. Is that right?",
+          "rights": [
+            "Demanding a bribe for any official duty is illegal.",
+            "Police officers do not have the right to assault or abuse anyone.",
+            "You can complain to senior officers, state anti-corruption helpline, or call 15100."
+          ],
+          "whatToSay": "Sir, I will follow the legal process only. Please give me an official receipt or written notice.",
+          "nextStep": "Move to a safe place, note the officer's name/badge number, time and place, and call 112 (if unsafe) or 15100 for legal aid.",
+          "documents": "Officer's name/badge number, witness details, and medical report if injured.",
+          "cost": "Filing a complaint and calling 15100 is free.",
+          "timeNote": "If physically hurt, get a medical examination done right away."
+        },
+        "mr": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "लाच मागितली किंवा गैरवर्तन केले",
+          "confirm": "तुम्ही म्हणताय की तुमच्याकडे लाच मागितली आहे किंवा गैरवर्तन केले आहे. हे बरोबर आहे का?",
+          "rights": [
+            "कोणत्याही सरकारी कामासाठी लाच मागणे बेकायदेशीर आहे.",
+            "कोणत्याही अधिकाऱ्याला मारहाण किंवा शिवीगाळ करण्याचा अधिकार नाही.",
+            "तुम्ही वरिष्ठ अधिकारी, अँटी-करप्शन विभाग किंवा 15100 वर तक्रार करू शकता."
+          ],
+          "whatToSay": "सर, मी कायदेशीर मार्गानेच पुढे जाईन. कृपया मला अधिकृत पावती किंवा नोटीस द्या.",
+          "nextStep": "सुरक्षित ठिकाणी जाऊन अधिकाऱ्याचे नाव/बॅज नंबर, वेळ लिहून ठेवा आणि 112 किंवा 15100 वर कॉल करा.",
+          "documents": "अधिकाऱ्याचे नाव/बॅज नंबर, साक्षीदार, आणि दुखापत असल्यास वैद्यकीय अहवाल.",
+          "cost": "तक्रार आणि 15100 मदत मोफत आहे.",
+          "timeNote": "मारहाण झाली असल्यास लगेच सरकारी रुग्णालयात तपासणी करून घ्या."
+        }
+      }
+    },
+    {
+      "id": "police.family",
+      "situation": "police",
+      "helpline": {
+        "number": "15100",
+        "label": "15100 — Free Legal Aid (NALSA)"
+      },
+      "keywords": {
+        "bhai": 3,
+        "beta": 3,
+        "family": 4,
+        "parivar": 4,
+        "relative": 3,
+        "utha le": 4,
+        "pakad": 3,
+        "परिवार": 4,
+        "भाई": 3,
+        "बेटा": 3,
+        "ले गए": 4
+      },
+      "locales": {
+        "hi": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "परिवार के किसी सदस्य को हिरासत में लिया",
+          "confirm": "आप कह रहे हैं कि पुलिस ने आपके परिवार के किसी सदस्य को हिरासत में लिया है। क्या यह सही है?",
+          "rights": [
+            "परिवार को यह जानने का पूरा अधिकार है कि व्यक्ति को किस थाने में और किस कारण से रखा गया है।",
+            "24 घंटे के अंदर उन्हें मजिस्ट्रेट के सामने पेश करना ज़रूरी है।",
+            "आप तुरंत 15100 पर कॉल करके मुफ़्त वकील की मदद मांग सकते हैं।"
+          ],
+          "whatToSay": "सर, मेरे परिवार के सदस्य को किस मामले में और किस थाने में रखा गया है? कृपया हमें मिलने और वकील से बात करने दें।",
+          "nextStep": "नजदीकी थाने में जाकर पता करें, अरेस्ट मेमो की जानकारी मांगें, और अभी 15100 पर कॉल कर मुफ़्त कानूनी मदद लें।",
+          "documents": "हिरासत में लिए गए व्यक्ति का आधार/ID और कोई भी मेडिकल दवाई अगर उन्हें ज़रूरी हो।",
+          "cost": "15100 (NALSA) पर मुफ़्त वकील की मदद मिलती है।",
+          "timeNote": "तुरंत थाने जाकर समय नोट करें — 24 घंटे का नियम लागू होता है।"
+        },
+        "en": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "Family member detained by police",
+          "confirm": "You are saying a family member has been detained by the police. Is that right?",
+          "rights": [
+            "The family has the right to know which police station the person is kept in and why.",
+            "They must be produced before a magistrate within 24 hours of arrest.",
+            "You can immediately call 15100 for a free legal-aid lawyer."
+          ],
+          "whatToSay": "Sir, please tell us which case my family member is held in and allow us to meet them and arrange a lawyer.",
+          "nextStep": "Visit the police station to confirm their presence, note the time, and call 15100 for free legal aid.",
+          "documents": "Detained person's ID copy and essential medical prescriptions if any.",
+          "cost": "Legal aid through 15100 (NALSA) is free.",
+          "timeNote": "Act immediately; 24-hour magistrate production rule applies."
+        },
+        "mr": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "कुटुंबातील सदस्याला ताब्यात घेतले आहे",
+          "confirm": "तुम्ही म्हणताय की पोलिसांनी तुमच्या कुटुंबातील सदस्याला ताब्यात घेतले आहे. हे बरोबर आहे का?",
+          "rights": [
+            "व्यक्तीला कोणत्या पोलीस ठाण्यात आणि का ठेवले आहे हे जाणून घेण्याचा कुटुंबाला हक्क आहे.",
+            "24 तासांत मॅजिस्ट्रेटसमोर हजर करणे आवश्यक आहे.",
+            "मोफत वकिलासाठी तुम्ही लगेच 15100 वर कॉल करू शकता."
+          ],
+          "whatToSay": "सर, माझ्या कुटुंबातील सदस्याला कोणत्या कारणासाठी आणि कोणत्या ठाण्यात ठेवले आहे ते कृपया सांगा.",
+          "nextStep": "पोलीस ठाण्यात जाऊन खात्री करा, वेळ नोंदवा आणि 15100 वर मोफत वकिलाची मदत घ्या.",
+          "documents": "ताब्यात घेतलेल्या व्यक्तीचे ओळखपत्र आणि आवश्यक औषधे.",
+          "cost": "15100 वरून मोफत कायदेशीर मदत मिळते.",
+          "timeNote": "लगेच पावले उचला; 24 तासांचा नियम लागू असतो."
+        }
+      }
+    },
+    {
+      "id": "police.search",
+      "situation": "police",
+      "helpline": {
+        "number": "15100",
+        "label": "15100 — Free Legal Aid (NALSA)"
+      },
+      "keywords": {
+        "phone": 3,
+        "mobile": 4,
+        "check": 3,
+        "search": 5,
+        "talashi": 5,
+        "warrant": 4,
+        "तलाशी": 5,
+        "फ़ोन चेक": 4,
+        "मोबाइल": 3
+      },
+      "locales": {
+        "hi": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "फ़ोन या घर की तलाशी",
+          "confirm": "आप कह रहे हैं कि पुलिस आपका फ़ोन या घर की तलाशी लेना चाहती है। क्या यह सही है?",
+          "rights": [
+            "घर की तलाशी के लिए आमतौर पर वारंट या कानून के तहत ठोस वजह और दो स्वतंत्र गवाह ज़रूरी होते हैं।",
+            "अगर कोई सामान ज़ब्त किया जाए, तो उसकी लिखित सूची (Seizure Memo) जिस पर साइन हों, आपको मिलनी चाहिए।",
+            "बिना पढ़े किसी कागज़ पर साइन न करें और मदद के लिए 15100 पर कॉल करें।"
+          ],
+          "whatToSay": "सर, कृपया तलाशी का कारण या वारंट दिखाएं, और कोई भी सामान लेने पर उसकी लिखित सूची (रसीद) दें।",
+          "nextStep": "शांत रहें, तलाशी में दो पड़ोसी गवाह मौजूद रहें तो बेहतर है, रसीद लें, और किसी भी दबाव में 15100 पर कॉल करें।",
+          "documents": "ज़ब्त किए गए सामान या फ़ोन की रसीद (Seizure Memo) की कॉपी।",
+          "cost": "15100 पर कानूनी सलाह मुफ़्त है।",
+          "timeNote": "ज़ब्ती के तुरंत बाद रसीद मांग लें।"
+        },
+        "en": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "Phone or house search",
+          "confirm": "You are saying the police want to search your phone or house. Is that right?",
+          "rights": [
+            "House searches generally require a warrant or valid legal grounds and independent witnesses.",
+            "If anything (like a phone) is seized, you must be given a signed list (Seizure Memo).",
+            "Do not sign blank papers; call 15100 for legal guidance."
+          ],
+          "whatToSay": "Sir, please show the search warrant or legal reason, and provide a signed seizure receipt if anything is taken.",
+          "nextStep": "Stay calm, request independent witnesses during a house search, take a seizure receipt, and call 15100 if needed.",
+          "documents": "Signed copy of the Seizure Memo listing any items taken.",
+          "cost": "Legal guidance on 15100 is free.",
+          "timeNote": "Always ask for the seizure receipt before items are taken away."
+        },
+        "mr": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "फोन किंवा घराची झडती",
+          "confirm": "तुम्ही म्हणताय की पोलीस तुमच्या फोनची किंवा घराची झडती घेत आहेत. हे बरोबर आहे का?",
+          "rights": [
+            "घराच्या झडतीसाठी सहसा वॉरंट किंवा कायदेशीर कारण व दोन साक्षीदार लागतात.",
+            "कोणतीही वस्तू किंवा फोन जप्त केल्यास त्याची लेखी यादी (जप्ती पंचनामा) मिळणे गरजेचे आहे.",
+            "कोऱ्या कागदावर सही करू नका; 15100 वर मदत मिळते."
+          ],
+          "whatToSay": "सर, कृपया झडतीचे कारण किंवा वॉरंट दाखवा आणि काही जप्त केल्यास त्याची लेखी पावती द्या.",
+          "nextStep": "शांत राहा, जप्तीची पावती घ्या आणि गरज पडल्यास 15100 वर कॉल करा.",
+          "documents": "जप्त केलेल्या वस्तूंची स्वाक्षरी केलेली पावती (Seizure Memo).",
+          "cost": "15100 वर कायदेशीर मदत मोफत आहे.",
+          "timeNote": "वस्तू नेण्यापूर्वीच पावती मागून घ्या."
+        }
+      }
+    },
+    {
+      "id": "landlord.deposit",
+      "situation": "landlord",
+      "helpline": {
+        "number": "15100",
+        "label": "15100 — Free Legal Aid (NALSA)"
+      },
+      "keywords": {
+        "deposit": 5,
+        "security": 4,
+        "advance": 4,
+        "wapas": 3,
+        "return": 4,
+        "diposit": 5,
+        "डिपॉजिट": 5,
+        "डिपॉज़िट": 5,
+        "एडवांस": 4,
+        "डिपॉझिट": 5
+      },
+      "locales": {
+        "hi": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "सिक्योरिटी डिपॉज़िट वापस नहीं दे रहा",
+          "confirm": "आप कह रहे हैं कि मकान मालिक घर खाली करने पर आपका डिपॉज़िट वापस नहीं दे रहा है। क्या यह सही है?",
+          "rights": [
+            "किराया और बिजली-पानी का हिसाब पूरा होने पर मकान मालिक आपका डिपॉज़िट नहीं रोक सकता।",
+            "कटौती सिर्फ़ एग्रीमेंट में लिखी बातों या असली नुकसान के लिए ही हो सकती है, मनमर्जी से नहीं।",
+            "अगर पैसे न लौटाए जाएं, तो आप लिखित नोटिस देकर 15100 से कानूनी मदद ले सकते हैं।"
+          ],
+          "whatToSay": "सर, मैंने घर सही हालत में खाली कर दिया है और सारा किराया भर दिया है। कृपया मेरा डिपॉज़िट जल्द वापस करें।",
+          "nextStep": "चाबी देते समय खाली घर का वीडियो बनाएं और WhatsApp पर डिपॉज़िट वापस करने का मैसेज भेजें। न दें तो 15100 पर कॉल करें।",
+          "documents": "रेंट एग्रीमेंट, डिपॉज़िट देने की UPI/बैंक रसीद, और खाली करते समय घर की फोटो/वीडियो।",
+          "cost": "15100 (NALSA) पर कानूनी सलाह और नोटिस की मदद मुफ़्त है।",
+          "timeNote": "घर छोड़ते ही लिखित में डिपॉज़िट मांगें।"
+        },
+        "en": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "Deposit not returned",
+          "confirm": "You are saying your landlord is not returning your security deposit. Is that right?",
+          "rights": [
+            "Once rent and utility bills are cleared, the landlord cannot withhold your security deposit.",
+            "Deductions can only be for genuine damage or terms written in your agreement.",
+            "You can send a written demand and get free legal aid via 15100."
+          ],
+          "whatToSay": "Sir, I have vacated the house in good condition and cleared all dues. Please return my security deposit.",
+          "nextStep": "Take a video of the empty room while handing over keys, send a written message for your deposit, and call 15100 if refused.",
+          "documents": "Rent agreement, UPI/bank proof of deposit paid, and move-out photos/video.",
+          "cost": "Free legal aid is available via 15100 (NALSA).",
+          "timeNote": "Send your written request on the day you hand over the keys."
+        },
+        "mr": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "डिपॉझिट परत मिळत नाही",
+          "confirm": "तुम्ही म्हणताय की घरमालक तुमचे सिक्युरिटी डिपॉझिट परत देत नाहीये. हे बरोबर आहे का?",
+          "rights": [
+            "भाडे आणि बिल भरल्यानंतर घरमालक तुमचे डिपॉझिट अडवून ठेवू शकत नाही.",
+            "केवळ करारात ठरलेल्या किंवा खऱ्या नुकसानीपुरतीच कपात करता येते.",
+            "पैसे न दिल्यास लेखी मागणी करा आणि 15100 वर मोफत कायदेशीर मदत घ्या."
+          ],
+          "whatToSay": "सर, मी घर व्यवस्थित स्थितीत रिकामे केले आहे आणि सर्व भाडे भरले आहे. कृपया माझे डिपॉझिट परत करा.",
+          "nextStep": "चावी देताना घराचा व्हिडिओ काढा, मेसेजवर डिपॉझिट मागा आणि न दिल्यास 15100 वर कॉल करा.",
+          "documents": "भाडे करार, डिपॉझिट भरल्याची UPI/बँक पावती, घर सोडतानाचे फोटो.",
+          "cost": "15100 वर कायदेशीर मदत मोफत आहे.",
+          "timeNote": "घर सोडतानाच लेखी मागणी करा."
+        }
+      }
+    },
+    {
+      "id": "landlord.eviction",
+      "situation": "landlord",
+      "helpline": {
+        "number": "15100",
+        "label": "15100 — Free Legal Aid (NALSA)"
+      },
+      "keywords": {
+        "khali": 4,
+        "khaali": 4,
+        "evict": 5,
+        "nikal": 4,
+        "bahar": 3,
+        "tala": 4,
+        "lock": 4,
+        "saman": 3,
+        "खाली": 4,
+        "बाहर": 3,
+        "ताला": 4,
+        "रिकामे": 4
+      },
+      "locales": {
+        "hi": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "ज़बरदस्ती घर खाली कराना",
+          "confirm": "आप कह रहे हैं कि मकान मालिक बिना सही नोटिस के ज़बरदस्ती घर खाली करा रहा है। क्या यह सही है?",
+          "rights": [
+            "कोई भी मकान मालिक बिना कानूनी प्रक्रिया और सही नोटिस के आपका सामान बाहर नहीं फेंक सकता और न ताला लगा सकता है।",
+            "नोटिस की अवधि आपके रेंट एग्रीमेंट और राज्य के किराया कानून के हिसाब से होती है।",
+            "अगर कोई ज़बरदस्ती या धमकी दे तो 112 पर, और कानूनी मदद के लिए 15100 पर कॉल करें।"
+          ],
+          "whatToSay": "कृपया बिना सही लिखित नोटिस और कानूनी प्रक्रिया के घर खाली करने का दबाव न डालें। मुझे नियमानुसार समय दें।",
+          "nextStep": "एग्रीमेंट और किराए की रसीदें संभालें। अगर ताला लगाएं या सामान फेंकें तो तुरंत 112 पर कॉल करें; कानूनी मदद के लिए 15100 पर बात करें।",
+          "documents": "रेंट एग्रीमेंट, किराए की रसीदें/UPI प्रूफ, और धमकी या ताले का वीडियो।",
+          "cost": "112 और 15100 पर मदद बिल्कुल मुफ़्त है।",
+          "timeNote": "ज़बरदस्ती होने पर इंतज़ार न करें — तुरंत 112 पर कॉल करें।"
+        },
+        "en": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "Forced eviction",
+          "confirm": "You are saying your landlord is forcing you out without proper notice. Is that right?",
+          "rights": [
+            "A landlord cannot throw out your belongings or lock the house without legal process.",
+            "Notice period depends on your rent agreement and state rent laws.",
+            "Call 112 immediately if threatened or locked out, and 15100 for legal aid."
+          ],
+          "whatToSay": "Please do not force eviction without proper written notice and legal process. Give me the agreed notice time.",
+          "nextStep": "Keep your rent proof safe. If they lock the door or threaten you, call 112 right away, and call 15100 for legal aid.",
+          "documents": "Rent agreement, rent payment screenshots, and video of any illegal lockout.",
+          "cost": "112 and 15100 services are free.",
+          "timeNote": "Do not wait if locked out — call 112 immediately."
+        },
+        "mr": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "जबरदस्ती घर रिकामे करायला लावणे",
+          "confirm": "तुम्ही म्हणताय की घरमालक योग्य नोटीसशिवाय जबरदस्ती घर खाली करायला सांगतोय. हे बरोबर आहे का?",
+          "rights": [
+            "कायदेशीर प्रक्रियेशिवाय घरमालक तुमचे सामान बाहेर काढू शकत नाही किंवा कुलूप लावू शकत नाही.",
+            "नोटीस कालावधी तुमच्या भाडे करारानुसार आणि राज्य कायद्यानुसार असतो.",
+            "धमकी किंवा कुलूप लावल्यास 112 वर आणि कायदेशीर मदतीसाठी 15100 वर कॉल करा."
+          ],
+          "whatToSay": "कृपया योग्य लेखी नोटीस आणि कायदेशीर प्रक्रियेशिवाय घर सोडण्याची जबरदस्ती करू नका.",
+          "nextStep": "भाड्याच्या पावत्या जपून ठेवा. कुलूप लावल्यास लगेच 112 वर आणि मदतीसाठी 15100 वर कॉल करा.",
+          "documents": "भाडे करार, भाडे भरल्याचा UPI/बँक पुरावा, आणि कुलूप लावल्याचा व्हिडिओ.",
+          "cost": "112 आणि 15100 मदत मोफत आहे.",
+          "timeNote": "जबरदस्ती झाल्यास लगेच 112 वर कॉल करा."
+        }
+      }
+    },
+    {
+      "id": "landlord.utilities",
+      "situation": "landlord",
+      "helpline": {
+        "number": "15100",
+        "label": "15100 — Free Legal Aid (NALSA)"
+      },
+      "keywords": {
+        "bijli": 5,
+        "paani": 5,
+        "pani": 5,
+        "electricity": 5,
+        "water": 5,
+        "kaat": 4,
+        "band": 3,
+        "light": 4,
+        "बिजली": 5,
+        "पानी": 5,
+        "वीज": 5,
+        "पाणी": 5
+      },
+      "locales": {
+        "hi": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "बिजली या पानी काट दिया",
+          "confirm": "आप कह रहे हैं कि मकान मालिक ने आपके घर की बिजली या पानी काट दिया है। क्या यह सही है?",
+          "rights": [
+            "किरायेदार को बाहर निकालने के लिए मकान मालिक बिजली या पानी जैसी ज़रूरी सुविधाएँ नहीं काट सकता।",
+            "अगर आप किराया दे रहे हैं, तो ज़रूरी सेवाएँ बंद करना गैर-कानूनी दबाव माना जाता है।",
+            "आप 112 (पुलिस मदद) या 15100 पर कॉल करके तुरंत सहायता ले सकते हैं।"
+          ],
+          "whatToSay": "सर, बिजली और पानी ज़रूरी सुविधाएँ हैं। कृपया कनेक्शन तुरंत चालू करें, किराए का मामला अलग से बात करके सुलझाते हैं।",
+          "nextStep": "कटे हुए मीटर/नल का वीडियो बनाएं, WhatsApp पर चालू करने को कहें, और न मानने पर 112 या 15100 पर संपर्क करें।",
+          "documents": "कटे हुए बिजली/पानी की फोटो या वीडियो, पिछला भरा हुआ बिल और किराए की रसीद।",
+          "cost": "112 और 15100 पर सहायता मुफ़्त है।",
+          "timeNote": "जरूरी सेवा कटने पर तुरंत रिकॉर्ड बनाकर मदद लें।"
+        },
+        "en": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "Electricity or water cut",
+          "confirm": "You are saying your landlord has cut off electricity or water. Is that right?",
+          "rights": [
+            "A landlord cannot cut essential services like electricity or water to force a tenant out.",
+            "Withholding essential utilities is an unlawful pressure tactic under rent laws.",
+            "You can seek immediate help from local police (112) or legal aid (15100)."
+          ],
+          "whatToSay": "Sir, electricity and water are essential services. Please restore the connection immediately.",
+          "nextStep": "Record a video of the disconnected meter/tap, message the landlord to restore it, and call 112 or 15100 if refused.",
+          "documents": "Video/photo of disconnected meter or tap, paid utility bills, and rent proof.",
+          "cost": "Calling 112 and 15100 is free.",
+          "timeNote": "Act immediately when essential utilities are cut."
+        },
+        "mr": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "वीज किंवा पाणी बंद केले",
+          "confirm": "तुम्ही म्हणताय की घरमालकाने तुमच्या घराची वीज किंवा पाणी बंद केले आहे. हे बरोबर आहे का?",
+          "rights": [
+            "भाडेकरूला बाहेर काढण्यासाठी घरमालक वीज किंवा पाणी यांसारख्या अत्यावश्यक सुविधा बंद करू शकत नाही.",
+            "ही बेकायदेशीर जबरदस्ती मानली जाते.",
+            "तुम्ही 112 वर किंवा 15100 वर मोफत मदत घेऊ शकता."
+          ],
+          "whatToSay": "सर, वीज आणि पाणी अत्यावश्यक सुविधा आहेत. कृपया कनेक्शन लगेच सुरू करा.",
+          "nextStep": "बंद केलेल्या मीटर/नळाचा व्हिडिओ काढा, मेसेज पाठवा आणि सुरू न केल्यास 112 किंवा 15100 वर कॉल करा.",
+          "documents": "बंद मीटर/नळाचा व्हिडिओ, भरलेले बिल आणि भाड्याची पावती.",
+          "cost": "112 आणि 15100 मदत मोफत आहे.",
+          "timeNote": "अत्यावश्यक सेवा बंद केल्यास लगेच तक्रार करा."
+        }
+      }
+    },
+    {
+      "id": "landlord.rent_hike",
+      "situation": "landlord",
+      "helpline": {
+        "number": "15100",
+        "label": "15100 — Free Legal Aid (NALSA)"
+      },
+      "keywords": {
+        "badha": 4,
+        "badhaya": 4,
+        "increase": 5,
+        "hike": 5,
+        "zyada kiraya": 4,
+        "double": 3,
+        "बढ़ा": 4,
+        "ज़्यादा किराया": 4,
+        "वाढवले": 4
+      },
+      "locales": {
+        "hi": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "अचानक किराया बहुत बढ़ा दिया",
+          "confirm": "आप कह रहे हैं कि मकान मालिक ने अचानक बहुत ज़्यादा किराया बढ़ा दिया है। क्या यह सही है?",
+          "rights": [
+            "किराया आपके रेंट एग्रीमेंट की शर्तों (आमतौर पर सालाना तय बढ़ोतरी) के अनुसार ही बढ़ सकता है।",
+            "एग्रीमेंट की अवधि के बीच में अचानक मनमाना किराया नहीं बढ़ाया जा सकता।",
+            "विवाद होने पर आप 15100 पर मुफ़्त कानूनी सलाह ले सकते हैं।"
+          ],
+          "whatToSay": "सर, हमारे एग्रीमेंट में तय किराया लिखा है। बीच में अचानक इतना किराया बढ़ाना सही नहीं है, कृपया तय शर्तों के हिसाब से ही लें।",
+          "nextStep": "अपना एग्रीमेंट चेक करें, और मकान मालिक को शालीनता से लिखकर एग्रीमेंट की शर्त दिखाएं। दबाव डालने पर 15100 पर बात करें।",
+          "documents": "रेंट एग्रीमेंट और पिछले महीनों के किराए के पेमेंट का रिकॉर्ड।",
+          "cost": "15100 पर कानूनी सलाह नि:शुल्क है।",
+          "timeNote": "बढ़े हुए किराए की मांग पर पहले लिखित में अपनी बात रखें।"
+        },
+        "en": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "Rent increased suddenly",
+          "confirm": "You are saying your landlord has suddenly increased the rent. Is that right?",
+          "rights": [
+            "Rent can only be increased according to your rent agreement or state rent rules.",
+            "Arbitrary mid-term rent hikes during an active agreement are generally not valid.",
+            "You can check your rights by calling 15100 for free legal aid."
+          ],
+          "whatToSay": "Sir, our agreement already specifies the rent terms. A sudden hike mid-term is not fair; please follow our agreement.",
+          "nextStep": "Check your agreement clause, reply politely in writing, and call 15100 if pressured.",
+          "documents": "Rent agreement and past rent payment history.",
+          "cost": "Legal aid on 15100 is free.",
+          "timeNote": "Respond in writing before paying any unagreed hike."
+        },
+        "mr": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "अचानक भाडे खूप वाढवले",
+          "confirm": "तुम्ही म्हणताय की घरमालकाने अचानक भाडे खूप वाढवले आहे. हे बरोबर आहे का?",
+          "rights": [
+            "भाडेवाढ तुमच्या भाडे करारातील अटींनुसारच करता येते.",
+            "करार सुरू असताना मध्येच मनमानी भाडेवाढ करता येत नाही.",
+            "वादाच्या वेळी 15100 वर मोफत कायदेशीर सल्ला मिळतो."
+          ],
+          "whatToSay": "सर, आपल्या करारात भाड्याच्या अटी ठरलेल्या आहेत. अचानक इतके भाडे वाढवणे योग्य नाही.",
+          "nextStep": "करार तपासा आणि मेसेजवर कराराप्रमाणे भाडे घेण्याची विनंती करा. गरज पडल्यास 15100 वर कॉल करा.",
+          "documents": "भाडे करार आणि मागील भाडे भरल्याचा पुरावा.",
+          "cost": "15100 वरून सल्ला मोफत आहे.",
+          "timeNote": "अवाजवी भाडे देण्यापूर्वी लेखी चर्चा करा."
+        }
+      }
+    },
+    {
+      "id": "landlord.no_receipt",
+      "situation": "landlord",
+      "helpline": {
+        "number": "15100",
+        "label": "15100 — Free Legal Aid (NALSA)"
+      },
+      "keywords": {
+        "receipt": 5,
+        "rasid": 5,
+        "raseed": 5,
+        "agreement": 5,
+        "paper": 3,
+        "cash": 3,
+        "रसीद": 5,
+        "एग्रीमेंट": 5,
+        "पावती": 5
+      },
+      "locales": {
+        "hi": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "किराए की रसीद या एग्रीमेंट नहीं है",
+          "confirm": "आप कह रहे हैं कि मकान मालिक किराए की रसीद या एग्रीमेंट नहीं दे रहा है। क्या यह सही है?",
+          "rights": [
+            "किराया देने पर उसकी रसीद मांगना आपका हक है ताकि भविष्य में कोई विवाद न हो।",
+            "अगर कागज़ी एग्रीमेंट न हो, तो बैंक/UPI पेमेंट और WhatsApp मैसेज भी किरायेदारी का मजबूत सबूत होते हैं।",
+            "सलाह के लिए आप 15100 पर मुफ़्त बात कर सकते हैं।"
+          ],
+          "whatToSay": "सर, प्लीज़ मुझे हर महीने के किराए की रसीद दे दिया करें, या मैं UPI/बैंक से भेज देता हूँ ताकि दोनों के पास रिकॉर्ड रहे।",
+          "nextStep": "कोशिश करें कि किराया और डिपॉज़िट नकद की जगह UPI/बैंक से दें, और हर पेमेंट के बाद WhatsApp पर 'किराया भेज दिया' लिख दें।",
+          "documents": "UPI/बैंक स्टेटमेंट, WhatsApp चैट, और घर के पते वाला कोई भी बिल या पार्सल।",
+          "cost": "15100 पर कानूनी सलाह मुफ़्त है।",
+          "timeNote": "अगले महीने के किराए से ही डिजिटल पेमेंट और मैसेज रिकॉर्ड शुरू करें।"
+        },
+        "en": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "No receipts or no agreement",
+          "confirm": "You are saying your landlord is not giving rent receipts or an agreement. Is that right?",
+          "rights": [
+            "You have the right to ask for a receipt for every rent payment.",
+            "Even without a written agreement, UPI/bank transfers and WhatsApp messages serve as proof of tenancy.",
+            "You can call 15100 for free guidance on protecting yourself."
+          ],
+          "whatToSay": "Sir, please share a rent receipt each month, or let me pay via UPI/bank so both of us have a clear record.",
+          "nextStep": "Pay rent via UPI/bank instead of cash whenever possible, and confirm each payment on WhatsApp.",
+          "documents": "UPI/bank transaction history, WhatsApp chats, and address proof.",
+          "cost": "Guidance on 15100 is free.",
+          "timeNote": "Start keeping digital payment records from this month."
+        },
+        "mr": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "भाड्याची पावती किंवा करार नाही",
+          "confirm": "तुम्ही म्हणताय की घरमालक भाड्याची पावती किंवा करार देत नाहीये. हे बरोबर आहे का?",
+          "rights": [
+            "भाडे दिल्यावर त्याची पावती मागणे हा तुमचा हक्क आहे.",
+            "करार नसला तरी UPI/बँक नोंदी आणि WhatsApp मेसेज पुरावा म्हणून चालतात.",
+            "15100 वर मोफत कायदेशीर सल्ला मिळतो."
+          ],
+          "whatToSay": "सर, कृपया दर महिन्याच्या भाड्याची पावती द्या, किंवा मी UPI ने पाठवतो जेणेकरून दोघांकडे नोंद राहील.",
+          "nextStep": "रोख रकमेऐवजी UPI/बँकेने भाडे द्या आणि मेसेजवर नोंद ठेवा.",
+          "documents": "UPI/बँक स्टेटमेंट आणि WhatsApp मेसेज.",
+          "cost": "15100 वर सल्ला मोफत आहे.",
+          "timeNote": "पुढच्या महिन्यापासूनच डिजिटल पेमेंट सुरू करा."
+        }
+      }
+    },
+    {
+      "id": "landlord.repairs",
+      "situation": "landlord",
+      "helpline": {
+        "number": "15100",
+        "label": "15100 — Free Legal Aid (NALSA)"
+      },
+      "keywords": {
+        "repair": 5,
+        "marammat": 5,
+        "leak": 4,
+        "toota": 4,
+        "tuta": 4,
+        "seepage": 4,
+        "nal": 3,
+        "chhat": 4,
+        "मरम्मत": 5,
+        "लीक": 4,
+        "दुरुस्ती": 5
+      },
+      "locales": {
+        "hi": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "घर की मरम्मत नहीं करवा रहा",
+          "confirm": "आप कह रहे हैं कि घर में टूट-फूट या लीकेज है और मकान मालिक मरम्मत नहीं करवा रहा। क्या यह सही है?",
+          "rights": [
+            "मकान को रहने लायक हालत में रखना (बड़ी टूट-फूट, छत या पाइप लीकेज ठीक कराना) मकान मालिक की जिम्मेदारी होती है।",
+            "आप एग्रीमेंट के मुताबिक लिखकर मरम्मत के लिए कह सकते हैं।",
+            "अगर खर्चा खुद करना पड़े तो पहले मकान मालिक की लिखित सहमति ज़रूर लें।"
+          ],
+          "whatToSay": "सर, घर में यह समस्या (लीकेज/टूट-फूट) है जिससे रहना मुश्किल हो रहा है। कृपया इसे ठीक करवा दें।",
+          "nextStep": "टूटी चीज़ की फोटो/वीडियो लेकर WhatsApp पर भेजें और ठीक कराने का अनुरोध करें। न सुनने पर 15100 पर सलाह लें।",
+          "documents": "खराब हिस्से की फोटो/वीडियो, WhatsApp अनुरोध, और अगर सहमति से ठीक कराया तो बिल।",
+          "cost": "15100 पर कानूनी सलाह मुफ़्त है।",
+          "timeNote": "समस्या दिखते ही फोटो भेजकर लिखित में सूचित करें।"
+        },
+        "en": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "Repairs ignored by landlord",
+          "confirm": "You are saying your landlord is ignoring urgent repairs in the house. Is that right?",
+          "rights": [
+            "The landlord is generally responsible for keeping the house habitable and fixing major structural or plumbing leaks.",
+            "Send a written request with photos so there is proof you reported it.",
+            "Take written permission before deducting any repair cost from rent."
+          ],
+          "whatToSay": "Sir, there is an urgent repair issue in the house. Please get it fixed soon, or confirm if I may fix it and adjust the bill.",
+          "nextStep": "Send photos/videos of the issue on WhatsApp. If ignored and unsafe, ask for guidance on 15100.",
+          "documents": "Photos/videos of the damage, WhatsApp messages, and repair bills if agreed.",
+          "cost": "Legal guidance on 15100 is free.",
+          "timeNote": "Report the issue with photos as soon as it starts."
+        },
+        "mr": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "घराची दुरुस्ती केली जात नाही",
+          "confirm": "तुम्ही म्हणताय की घरातील दुरुस्तीकडे घरमालक दुर्लक्ष करत आहे. हे बरोबर आहे का?",
+          "rights": [
+            "घर राहण्यायोग्य ठेवणे (मोठी गळती किंवा दुरुस्ती) ही घरमालकाची जबाबदारी असते.",
+            "फोटोसह लेखी कळवल्यास तुमच्याकडे पुरावा राहतो.",
+            "स्वत: खर्च करणार असाल तर आधी लेखी परवानगी घ्या."
+          ],
+          "whatToSay": "सर, घरात गळती/दुरुस्तीची समस्या आहे. कृपया ती लवकर दुरुस्त करून द्या.",
+          "nextStep": "फोटो/व्हिडिओ काढून WhatsApp वर पाठवा. दुर्लक्ष झाल्यास 15100 वर सल्ला घ्या.",
+          "documents": "समस्येचे फोटो, मेसेज आणि दुरुस्तीची बिले.",
+          "cost": "15100 वर सल्ला मोफत आहे.",
+          "timeNote": "समस्या दिसताच लगेच कळवा."
+        }
+      }
+    },
+    {
+      "id": "fraud.upi",
+      "situation": "fraud",
+      "helpline": {
+        "number": "1930",
+        "label": "1930 — Cyber Fraud Helpline"
+      },
+      "keywords": {
+        "upi": 5,
+        "gpay": 5,
+        "phonepe": 5,
+        "paytm": 5,
+        "kat gaye": 5,
+        "kat gaya": 5,
+        "deducted": 5,
+        "debit": 4,
+        "यूपीआई": 5,
+        "पैसे कट": 5,
+        "पैसे कापले": 5
+      },
+      "locales": {
+        "hi": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "UPI से पैसे कट गए",
+          "confirm": "आप कह रहे हैं कि आपके खाते से UPI के ज़रिए गलत तरीके से पैसे कट गए हैं। क्या यह सही है?",
+          "rights": [
+            "जितनी जल्दी आप 1930 पर रिपोर्ट करेंगे, ठगे गए पैसे बैंक में फ्रीज़ होकर वापस मिलने की संभावना उतनी ज़्यादा होती है।",
+            "आप cybercrime.gov.in पर भी ऑनलाइन शिकायत दर्ज कर सकते हैं।",
+            "तुरंत बैंक को सूचित करने पर अनधिकृत ट्रांज़ैक्शन से सुरक्षा मिलती है।"
+          ],
+          "whatToSay": "मेरे खाते से बिना मेरी अनुमति के UPI से पैसे कटे हैं। कृपया तुरंत मेरा अकाउंट/UPI ब्लॉक करें और शिकायत दर्ज करें।",
+          "nextStep": "एक मिनट भी न गंवाएं — अभी 1930 पर कॉल करें, अपने बैंक को कॉल करके UPI/कार्ड ब्लॉक कराएं, और ट्रांज़ैक्शन ID संभालें।",
+          "documents": "बैंक SMS, UPI ट्रांज़ैक्शन ID, स्क्रीनशॉट और सामने वाले का नंबर/UPI ID।",
+          "cost": "1930 और cybercrime.gov.in पर शिकायत बिल्कुल मुफ़्त है।",
+          "timeNote": "तुरंत (पहले कुछ घंटों में) रिपोर्ट करना सबसे ज़रूरी है!"
+        },
+        "en": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "Money debited by UPI",
+          "confirm": "You are saying money was fraudulently debited via UPI. Is that right?",
+          "rights": [
+            "Reporting immediately on 1930 gives the best chance to freeze and recover stolen funds.",
+            "You can also file a complaint on cybercrime.gov.in.",
+            "Informing your bank immediately protects you under unauthorized-transaction rules."
+          ],
+          "whatToSay": "Money was debited from my account via UPI without my consent. Please freeze/block my account and register my fraud report.",
+          "nextStep": "Act right now — dial 1930 immediately, call your bank to block UPI/cards, and keep the transaction ID safe.",
+          "documents": "Bank debit SMS, UPI transaction ID/UTR, screenshots, and fraudster's UPI ID/number.",
+          "cost": "Reporting on 1930 and cybercrime.gov.in is free.",
+          "timeNote": "Every minute counts — report within the first few hours."
+        },
+        "mr": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "UPI मधून पैसे कापले गेले",
+          "confirm": "तुम्ही म्हणताय की तुमच्या खात्यातून UPI द्वारे फसवणुकीने पैसे कापले गेले आहेत. हे बरोबर आहे का?",
+          "rights": [
+            "जितक्या लवकर 1930 वर तक्रार कराल, तितकी पैसे गोठवून परत मिळण्याची शक्यता जास्त असते.",
+            "तुम्ही cybercrime.gov.in वरही तक्रार नोंदवू शकता.",
+            "बँकेला लगेच कळवणे अत्यंत गरजेचे आहे."
+          ],
+          "whatToSay": "माझ्या परवानगीशिवाय UPI मधून पैसे कापले आहेत. कृपया माझे खाते/UPI लगेच ब्लॉक करा आणि तक्रार नोंदवा.",
+          "nextStep": "वेळ न घालवता लगेच 1930 वर कॉल करा, बँकेला कळवा आणि ट्रान्झॅक्शन ID जपून ठेवा.",
+          "documents": "बँक SMS, UPI ट्रान्झॅक्शन ID, स्क्रीनशॉट.",
+          "cost": "1930 आणि cybercrime.gov.in तक्रार मोफत आहे.",
+          "timeNote": "पहिले काही तास अत्यंत महत्त्वाचे आहेत — लगेच कळवा!"
+        }
+      }
+    },
+    {
+      "id": "fraud.otp",
+      "situation": "fraud",
+      "helpline": {
+        "number": "1930",
+        "label": "1930 — Cyber Fraud Helpline"
+      },
+      "keywords": {
+        "otp": 5,
+        "link": 5,
+        "click": 4,
+        "kyc": 5,
+        "apk": 4,
+        "scam": 4,
+        "ओटीपी": 5,
+        "लिंक": 5,
+        "केवाईसी": 5
+      },
+      "locales": {
+        "hi": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "OTP या फर्जी लिंक से ठगी",
+          "confirm": "आप कह रहे हैं कि किसी फर्जी लिंक या OTP के ज़रिए आपके साथ ठगी हुई है। क्या यह सही है?",
+          "rights": [
+            "तुरंत 1930 पर कॉल करने से सामने वाले के खाते में पैसे फ्रीज़ किए जा सकते हैं।",
+            "अगर आपने कोई अनजान ऐप (APK) डाउनलोड किया है तो तुरंत इंटरनेट बंद करें और उसे डिलीट करें।",
+            "बैंक और cybercrime.gov.in दोनों जगह रिपोर्ट करना आपका अधिकार है।"
+          ],
+          "whatToSay": "मेरे साथ OTP/लिंक स्कैम हुआ है। कृपया तुरंत मेरा बैंक खाता और कार्ड ब्लॉक कर दें।",
+          "nextStep": "तुरंत मोबाइल डेटा/Wi-Fi बंद करें (अगर कोई ऐप डाला है), बैंक को कॉल कर खाता ब्लॉक कराएं, और अभी 1930 पर कॉल करें।",
+          "documents": "फर्जी लिंक वाला SMS/WhatsApp, कॉलर का नंबर, और बैंक कटौती का स्क्रीनशॉट।",
+          "cost": "1930 पर रिपोर्ट करना बिल्कुल मुफ़्त है।",
+          "timeNote": "जितनी जल्दी हो सके — तुरंत 1930 पर कॉल करें।"
+        },
+        "en": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "OTP or link scam",
+          "confirm": "You are saying you were scammed through an OTP or a fake link. Is that right?",
+          "rights": [
+            "Calling 1930 immediately helps police trace and freeze the fraudster's bank account.",
+            "If a scammer made you install an unknown app/APK, turn off internet and uninstall it at once.",
+            "You have the right to block your bank account and file a report at cybercrime.gov.in."
+          ],
+          "whatToSay": "I was tricked by an OTP or fake link scam. Please block my bank account and cards immediately.",
+          "nextStep": "Turn off internet if you installed any unknown app, call your bank to freeze your account, and dial 1930 immediately.",
+          "documents": "Fake SMS/link screenshot, caller's phone number, and transaction details.",
+          "cost": "Reporting on 1930 and cybercrime.gov.in is free.",
+          "timeNote": "Report immediately — speed is critical to freeze the funds."
+        },
+        "mr": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "OTP किंवा बनावट लिंकद्वारे फसवणूक",
+          "confirm": "तुम्ही म्हणताय की OTP किंवा बनावट लिंकमुळे तुमची फसवणूक झाली आहे. हे बरोबर आहे का?",
+          "rights": [
+            "लगेच 1930 वर कॉल केल्यास फसवणूक करणाऱ्याचे खाते गोठवता येते.",
+            "कोणतेही अनोळखी ॲप डाउनलोड केले असल्यास लगेच इंटरनेट बंद करून ते काढून टाका.",
+            "बँक आणि cybercrime.gov.in वर तक्रार नोंदवता येते."
+          ],
+          "whatToSay": "माझ्यासोबत OTP/लिंक फसवणूक झाली आहे. कृपया माझे बँक खाते आणि कार्ड लगेच ब्लॉक करा.",
+          "nextStep": "त्वरित बँकेला कॉल करून खाते ब्लॉक करा आणि 1930 वर कॉल करा.",
+          "documents": "बनावट मेसेज/लिंकचा स्क्रीनशॉट, कॉलरचा नंबर आणि बँक तपशील.",
+          "cost": "1930 वरील तक्रार मोफत आहे.",
+          "timeNote": "लगेच तक्रार करणे अत्यंत गरजेचे आहे."
+        }
+      }
+    },
+    {
+      "id": "fraud.job_loan",
+      "situation": "fraud",
+      "helpline": {
+        "number": "1930",
+        "label": "1930 — Cyber Fraud Helpline"
+      },
+      "keywords": {
+        "job": 4,
+        "naukri": 4,
+        "loan": 5,
+        "app": 3,
+        "processing fee": 4,
+        "registration": 3,
+        "नौकरी": 4,
+        "लोन": 5,
+        "कर्ज": 5
+      },
+      "locales": {
+        "hi": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "फर्जी नौकरी या लोन ऐप ठगी",
+          "confirm": "आप कह रहे हैं कि किसी फर्जी नौकरी के नाम पर या लोन ऐप से आपके साथ ठगी/ब्लैकमेल हुआ है। क्या यह सही है?",
+          "rights": [
+            "कोई भी असली नौकरी देने के लिए पहले पैसे नहीं मांगती; ऐसा करना साइबर ठगी है।",
+            "फर्जी लोन ऐप द्वारा कॉन्टैक्ट्स को कॉल करके धमकाना गैर-कानूनी है; आप 1930 पर रिपोर्ट कर सकते हैं।",
+            "अगर पैसे भेजे हैं या धमकी मिल रही है, तो cybercrime.gov.in और 1930 पर तुरंत शिकायत करें।"
+          ],
+          "whatToSay": "मुझसे फर्जी नौकरी/लोन ऐप के नाम पर पैसे ठगे गए हैं या धमकी दी जा रही है। कृपया मेरी साइबर शिकायत दर्ज करें।",
+          "nextStep": "और कोई पैसा न भेजें। चैट, UPI रसीद और ऐप के नाम का स्क्रीनशॉट लेकर अभी 1930 पर कॉल करें।",
+          "documents": "ऐप का नाम, चैट स्क्रीनशॉट, धमकी वाले कॉल/मैसेज और पेमेंट की रसीद।",
+          "cost": "1930 और cybercrime.gov.in पर शिकायत मुफ़्त है।",
+          "timeNote": "तुरंत रिपोर्ट करें और दोस्तों/परिवार को बता दें कि फर्जी लोन ऐप की धमकियों पर भरोसा न करें।"
+        },
+        "en": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "Fake job or loan app scam",
+          "confirm": "You are saying you faced a fake job offer or loan app scam/harassment. Is that right?",
+          "rights": [
+            "Genuine jobs do not ask for upfront registration or security money.",
+            "Harassment or blackmail by illegal loan apps is a cybercrime.",
+            "You can report both financial loss and blackmail on 1930 and cybercrime.gov.in."
+          ],
+          "whatToSay": "I am being cheated or threatened by a fake job offer or loan app. Please register my cybercrime complaint.",
+          "nextStep": "Stop paying any more money. Save app screenshots, chats, and payment IDs, and dial 1930 right away.",
+          "documents": "App name, job offer/chat screenshots, threat messages, and payment UTRs.",
+          "cost": "Reporting on 1930 is free.",
+          "timeNote": "Report immediately so authorities can block the fraudulent numbers/accounts."
+        },
+        "mr": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "बनावट नोकरी किंवा लोन ॲप फसवणूक",
+          "confirm": "तुम्ही म्हणताय की बनावट नोकरी किंवा लोन ॲपद्वारे तुमची फसवणूक होत आहे. हे बरोबर आहे का?",
+          "rights": [
+            "खरी नोकरी मिळण्यासाठी आधी पैसे भरावे लागत नाहीत.",
+            "बनावट लोन ॲपद्वारे धमक्या देणे हा सायबर गुन्हा आहे.",
+            "1930 आणि cybercrime.gov.in वर तातडीने तक्रार करता येते."
+          ],
+          "whatToSay": "बनावट नोकरी किंवा लोन ॲपच्या नावाखाली माझी फसवणूक/छळ होत आहे. कृपया तक्रार नोंदवा.",
+          "nextStep": "आणखी पैसे देऊ नका. स्क्रीनशॉट आणि पेमेंट पुरावे घेऊन 1930 वर कॉल करा.",
+          "documents": "ॲपचे नाव, चॅट स्क्रीनशॉट, धमकीचे मेसेज आणि पेमेंट पावती.",
+          "cost": "1930 तक्रार मोफत आहे.",
+          "timeNote": "लवकर तक्रार नोंदवा."
+        }
+      }
+    },
+    {
+      "id": "fraud.consumer",
+      "situation": "fraud",
+      "helpline": {
+        "number": "1915",
+        "label": "1915 — National Consumer Helpline"
+      },
+      "keywords": {
+        "refund": 5,
+        "defective": 5,
+        "faulty": 5,
+        "kharab": 4,
+        "nakli": 4,
+        "shopping": 5,
+        "order": 4,
+        "deliver": 3,
+        "consumer": 5,
+        "खराब": 4,
+        "नकली": 4,
+        "रिफंड": 5
+      },
+      "locales": {
+        "hi": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "खराब सामान या रिफंड की समस्या",
+          "confirm": "आप कह रहे हैं कि आपको खराब सामान मिला है या कंपनी रिफंड नहीं दे रही है। क्या यह सही है?",
+          "rights": [
+            "खराब, नकली सामान या अधूरी सेवा मिलने पर पैसे वापस (Refund) या बदली पाने का आपका उपभोक्ता अधिकार है।",
+            "आप 1915 (National Consumer Helpline) या consumerhelpline.gov.in पर शिकायत कर सकते हैं।",
+            "अगर सुनवाई न हो तो आप ऑनलाइन e-Daakhil पोर्टल पर उपभोक्ता केस भी कर सकते हैं।"
+          ],
+          "whatToSay": "मैंने जो सामान/सेवा खरीदी थी वह खराब है। कृपया नियमानुसार मेरा पूरा रिफंड वापस दें।",
+          "nextStep": "बिल, ऑर्डर ID और खराब सामान की फोटो रखें, और अभी 1915 पर कॉल करके उपभोक्ता शिकायत दर्ज कराएं।",
+          "documents": "खरीदारी का बिल/रसीद, ऑर्डर नंबर, खराब सामान की फोटो और कंपनी से चैट।",
+          "cost": "1915 पर शिकायत दर्ज करना बिल्कुल मुफ़्त है।",
+          "timeNote": "सामान मिलने के तुरंत बाद तस्वीर लेकर कंपनी को लिखें और 1915 पर शिकायत करें।"
+        },
+        "en": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "Shopping or refund problem",
+          "confirm": "You are saying you received a faulty product or are not getting a refund. Is that right?",
+          "rights": [
+            "As a consumer, you have the right to a refund or replacement for defective goods or failed services.",
+            "You can file a complaint on 1915 (National Consumer Helpline) or consumerhelpline.gov.in.",
+            "For unresolved disputes, you can file online on the e-Daakhil consumer portal."
+          ],
+          "whatToSay": "The product or service I paid for is defective/undelivered. Please process my full refund.",
+          "nextStep": "Keep your invoice, order ID, and photos ready, and call 1915 to register a consumer complaint.",
+          "documents": "Invoice/bill, order ID, photos of the defective item, and support emails/chats.",
+          "cost": "Calling 1915 (National Consumer Helpline) is free.",
+          "timeNote": "Report immediately while the return/refund window is fresh."
+        },
+        "mr": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "खराब वस्तू किंवा रिफंडची समस्या",
+          "confirm": "तुम्ही म्हणताय की तुम्हाला खराब वस्तू मिळाली आहे किंवा रिफंड मिळत नाहीये. हे बरोबर आहे का?",
+          "rights": [
+            "खराब वस्तू किंवा चुकीच्या सेवेबद्दल रिफंड किंवा बदलून मिळवणे हा तुमचा ग्राहक हक्क आहे.",
+            "1915 (राष्ट्रीय ग्राहक हेल्पलाइन) वर तुम्ही तक्रार करू शकता.",
+            "प्रश्न न सुटल्यास e-Daakhil पोर्टलवर ऑनलाइन तक्रार करता येते."
+          ],
+          "whatToSay": "मी विकत घेतलेली वस्तू खराब आहे. कृपया नियमानुसार माझा पूर्ण रिफंड परत द्या.",
+          "nextStep": "बिल आणि वस्तूचे फोटो जपून ठेवा आणि 1915 वर कॉल करून तक्रार नोंदवा.",
+          "documents": "खरेदीचे बिल, ऑर्डर नंबर, खराब वस्तूचा फोटो.",
+          "cost": "1915 वरील तक्रार मोफत आहे.",
+          "timeNote": "वस्तू मिळताच लगेच फोटो काढून तक्रार करा."
+        }
+      }
+    },
+    {
+      "id": "fraud.sim_hack",
+      "situation": "fraud",
+      "helpline": {
+        "number": "1930",
+        "label": "1930 — Cyber Fraud Helpline"
+      },
+      "keywords": {
+        "hack": 5,
+        "sim": 5,
+        "whatsapp hack": 5,
+        "account hack": 5,
+        "band ho gaya": 3,
+        "clone": 4,
+        "हैक": 5,
+        "सिम": 5,
+        "हॅक": 5
+      },
+      "locales": {
+        "hi": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "अकाउंट हैक या SIM का गलत इस्तेमाल",
+          "confirm": "आप कह रहे हैं कि आपका अकाउंट हैक हो गया है या आपके SIM/नंबर का गलत इस्तेमाल हो रहा है। क्या यह सही है?",
+          "rights": [
+            "अगर SIM अचानक बंद हो जाए या कोई आपके नाम से पैसे मांगे, तो यह SIM स्वैप या हैकिंग हो सकती है।",
+            "आप तुरंत अपने मोबाइल ऑपरेटर से SIM लॉक करा सकते हैं और बैंक खाता फ्रीज़ करा सकते हैं।",
+            "किसी भी वित्तीय नुकसान या ब्लैकमेल की रिपोर्ट 1930 और cybercrime.gov.in पर तुरंत करें।"
+          ],
+          "whatToSay": "मेरा नंबर/अकाउंट हैक हो गया है। कृपया तुरंत मेरा बैंक खाता फ्रीज़ करें और मेरी साइबर शिकायत दर्ज करें।",
+          "nextStep": "तुरंत मोबाइल कंपनी को कॉल कर SIM लॉक कराएं, बैंक खाता ब्लॉक कराएं, दोस्तों को सतर्क करें और 1930 पर कॉल करें।",
+          "documents": "मोबाइल नंबर, हैक हुए अकाउंट का नाम, और अगर पैसे कटे हैं तो बैंक स्टेटमेंट।",
+          "cost": "1930 और cybercrime.gov.in पर रिपोर्ट मुफ़्त है।",
+          "timeNote": "तुरंत कार्रवाई करें ताकि हैकर आपके नंबर से OTP न ले सके।"
+        },
+        "en": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "Account hacked or SIM misuse",
+          "confirm": "You are saying your account was hacked or your SIM/number is being misused. Is that right?",
+          "rights": [
+            "If your SIM suddenly loses signal or someone messages contacts from your account, act immediately.",
+            "You can ask your telecom operator to block the SIM and your bank to freeze accounts.",
+            "Report financial fraud or identity misuse on 1930 and cybercrime.gov.in."
+          ],
+          "whatToSay": "My account or SIM has been compromised. Please freeze my bank account and block unauthorized access immediately.",
+          "nextStep": "Call your mobile operator to lock the SIM, call your bank to freeze accounts, warn your contacts, and call 1930.",
+          "documents": "Affected phone number, screenshots of suspicious activity, and bank alerts.",
+          "cost": "Reporting on 1930 is free.",
+          "timeNote": "Act immediately so OTPs cannot be misused."
+        },
+        "mr": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "अकाउंट हॅक किंवा SIM चा गैरवापर",
+          "confirm": "तुम्ही म्हणताय की तुमचे अकाउंट हॅक झाले आहे किंवा SIM चा गैरवापर होत आहे. हे बरोबर आहे का?",
+          "rights": [
+            "अचानक SIM बंद पडल्यास किंवा तुमच्या नावाने पैसे मागितल्यास त्वरित पावले उचला.",
+            "मोबाइल कंपनीकडून SIM ब्लॉक करून बँक खाते गोठवता येते.",
+            "1930 आणि cybercrime.gov.in वर तातडीने तक्रार करा."
+          ],
+          "whatToSay": "माझे नंबर/अकाउंट हॅक झाले आहे. कृपया माझे बँक खाते लगेच सुरक्षित करा आणि तक्रार नोंदवा.",
+          "nextStep": "मोबाइल कंपनी आणि बँकेला लगेच कळवा आणि 1930 वर कॉल करा.",
+          "documents": "मोबाइल नंबर, संशयास्पद मेसेजचे स्क्रीनशॉट.",
+          "cost": "1930 तक्रार मोफत आहे.",
+          "timeNote": "OTP चा गैरवापर टाळण्यासाठी लगेच कृती करा."
+        }
+      }
+    },
+    {
+      "id": "harassment.domestic",
+      "situation": "harassment",
+      "helpline": {
+        "number": "181",
+        "label": "181 — Women Helpline (Danger: 112)"
+      },
+      "keywords": {
+        "maarpeet": 5,
+        "marpeet": 5,
+        "ghar mein": 4,
+        "domestic": 5,
+        "husband": 4,
+        "pati": 4,
+        "sasural": 4,
+        "dahej": 4,
+        "मारपीट": 5,
+        "घरेलू": 5,
+        "पति": 4,
+        "मारहाण": 5
+      },
+      "locales": {
+        "hi": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "घरेलू हिंसा (घर में मारपीट)",
+          "confirm": "आप कह रहे हैं कि घर में आपके साथ मारपीट या घरेलू हिंसा हो रही है। क्या यह सही है?",
+          "rights": [
+            "घरेलू हिंसा कानून (Domestic Violence Act) के तहत आपको सुरक्षित रहने, घर में रहने और सुरक्षा पाने का अधिकार है।",
+            "अगर अभी खतरा है तो 112 पर कॉल करें; महिलाओं की मदद के लिए 181 हेल्पलाइन 24 घंटे खुली है।",
+            "आप प्रोटेक्शन ऑफिसर (Protection Officer) या वन-स्टॉप सेंटर (Sakhi) से मुफ़्त मदद ले सकती हैं।"
+          ],
+          "whatToSay": "मैं घर में सुरक्षित नहीं हूँ और मेरे साथ हिंसा हो रही है। कृपया मेरी शिकायत दर्ज करें और मुझे सुरक्षा व मदद दें।",
+          "nextStep": "किसी सुरक्षित जगह जाएं, चोट या मैसेज का सबूत संभालें, और अभी 181 (या तुरंत खतरे में 112) पर कॉल करें।",
+          "documents": "चोट की फोटो, डॉक्टर की पर्ची, धमकी के मैसेज और शादी/पहचान के कागज़ (अगर संभव हो)।",
+          "cost": "181, 112 और प्रोटेक्शन ऑफिसर से मदद बिल्कुल मुफ़्त है।",
+          "timeNote": "अगर अभी खतरा है तो बिल्कुल इंतज़ार न करें — तुरंत 112 या 181 पर कॉल करें।"
+        },
+        "en": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "Domestic violence",
+          "confirm": "You are saying you are facing violence or abuse at home. Is that right?",
+          "rights": [
+            "Under the Domestic Violence Act, you have the right to safety, shelter, and protection orders.",
+            "Call 112 if in immediate danger; the 181 Women Helpline operates 24/7.",
+            "You can get free support from a Protection Officer or One Stop Centre."
+          ],
+          "whatToSay": "I am not safe at home and I am facing domestic violence. Please register my complaint and connect me to protection support.",
+          "nextStep": "Move to a safe place, keep photos or medical records safely, and call 181 now (or 112 in immediate danger).",
+          "documents": "Photos of injuries, medical slips, threatening messages, and ID.",
+          "cost": "181, 112, and Protection Officer support are completely free.",
+          "timeNote": "Do not wait if in danger — call 112 or 181 immediately."
+        },
+        "mr": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "घरगुती हिंसाचार",
+          "confirm": "तुम्ही म्हणताय की घरात तुमच्यासोबत मारहाण किंवा घरगुती हिंसाचार होत आहे. हे बरोबर आहे का?",
+          "rights": [
+            "घरगुती हिंसाचार कायद्यांतर्गत तुम्हाला सुरक्षिततेचा आणि संरक्षणाचा पूर्ण अधिकार आहे.",
+            "धोक्यात असल्यास 112 वर कॉल करा; महिलांसाठी 181 हेल्पलाइन 24 तास उपलब्ध आहे.",
+            "संरक्षण अधिकारी (Protection Officer) कडून मोफत मदत मिळते."
+          ],
+          "whatToSay": "मी घरात सुरक्षित नाही आणि माझ्यासोबत हिंसाचार होत आहे. कृपया माझी तक्रार नोंदवून मला संरक्षण द्या.",
+          "nextStep": "सुरक्षित ठिकाणी जा, पुरावे जपा आणि आत्ताच 181 (किंवा 112) वर कॉल करा.",
+          "documents": "दुखापतीचे फोटो, डॉक्टरांची चिठ्ठी, मेसेज.",
+          "cost": "181 आणि 112 मदत मोफत आहे.",
+          "timeNote": "धोका असल्यास लगेच 112 किंवा 181 वर कॉल करा."
+        }
+      }
+    },
+    {
+      "id": "harassment.workplace",
+      "situation": "harassment",
+      "helpline": {
+        "number": "181",
+        "label": "181 — Women Helpline (Legal Aid: 15100)"
+      },
+      "keywords": {
+        "workplace": 5,
+        "office": 4,
+        "boss": 5,
+        "manager": 4,
+        "supervisor": 4,
+        "sexual": 5,
+        "kaam ki jagah": 4,
+        "कार्यस्थल": 5,
+        "ऑफिस": 4,
+        "बॉस": 4,
+        "कामाच्या ठिकाणी": 5
+      },
+      "locales": {
+        "hi": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "काम की जगह पर उत्पीड़न",
+          "confirm": "आप कह रहे हैं कि काम की जगह पर आपके साथ उत्पीड़न या गलत व्यवहार हो रहा है। क्या यह सही है?",
+          "rights": [
+            "POSH कानून के तहत हर कार्यस्थल पर सुरक्षित माहौल आपका हक है और कंपनी में Internal Committee (ICC) होती है।",
+            "अगर ऑफिस में कमेटी नहीं है, तो आप ज़िले की Local Committee या 181 / SHe-Box पोर्टल पर शिकायत कर सकती हैं।",
+            "शिकायत करने पर आपको काम से नहीं निकाला जा सकता और आपकी पहचान गोपनीय रखी जाती है।"
+          ],
+          "whatToSay": "काम की जगह पर मेरे साथ गलत व्यवहार हो रहा है। कृपया मेरी शिकायत Internal Committee में दर्ज करें और गोपनीयता रखें।",
+          "nextStep": "तारीख, समय और मैसेज/चैट का स्क्रीनशॉट संभालें, और ICC में लिखित शिकायत दें या 181 / 15100 पर कॉल करें।",
+          "documents": "गलत मैसेज/ईमेल के स्क्रीनशॉट, तारीख-समय की डायरी और किसी गवाह का नाम।",
+          "cost": "ICC, Local Committee और 181 पर सहायता मुफ़्त है।",
+          "timeNote": "जितनी जल्दी हो सके लिखित शिकायत दर्ज करें।"
+        },
+        "en": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "Workplace sexual harassment",
+          "confirm": "You are saying you are facing harassment at your workplace. Is that right?",
+          "rights": [
+            "You have the right to a safe workplace; organizations must have an Internal Committee (ICC) under the POSH law.",
+            "If there is no ICC (or for small workplaces/domestic workers), you can complain to the district Local Committee or call 181.",
+            "Your identity must be kept confidential and you cannot be retaliated against."
+          ],
+          "whatToSay": "I am facing harassment at work. Please register my confidential complaint with the Internal Committee.",
+          "nextStep": "Save screenshots of messages and note dates/times. Submit a written complaint to the ICC/Local Committee or call 181.",
+          "documents": "Screenshots of messages/emails, log of incidents, and witness names.",
+          "cost": "Complaining to ICC/Local Committee and calling 181 is free.",
+          "timeNote": "Report as soon as possible; ask 181 or 15100 for guidance."
+        },
+        "mr": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "कामाच्या ठिकाणी छळ",
+          "confirm": "तुम्ही म्हणताय की कामाच्या ठिकाणी तुमचा छळ होत आहे. हे बरोबर आहे का?",
+          "rights": [
+            "कामाच्या ठिकाणी सुरक्षित वातावरण असणे हा तुमचा हक्क आहे; संस्थेत Internal Committee (ICC) असते.",
+            "समिती नसल्यास जिल्हा Local Committee किंवा 181 वर तक्रार करता येते.",
+            "तुमची ओळख गोपनीय ठेवली जाते."
+          ],
+          "whatToSay": "कामाच्या ठिकाणी माझ्यासोबत गैरवर्तन होत आहे. कृपया माझी गोपनीय तक्रार नोंदवा.",
+          "nextStep": "मेसेजचे स्क्रीनशॉट आणि तारखा जपून ठेवा, आणि ICC किंवा 181 वर संपर्क साधा.",
+          "documents": "मेसेज/ईमेल स्क्रीनशॉट, घटनांच्या तारखा.",
+          "cost": "ICC आणि 181 मदत मोफत आहे.",
+          "timeNote": "शक्य तितक्या लवकर लेखी तक्रार द्या."
+        }
+      }
+    },
+    {
+      "id": "harassment.stalking",
+      "situation": "harassment",
+      "helpline": {
+        "number": "112",
+        "label": "112 — Emergency Police (Women: 181)"
+      },
+      "keywords": {
+        "stalk": 5,
+        "picha": 5,
+        "peecha": 5,
+        "follow": 4,
+        "chedchad": 5,
+        "chhedchhad": 5,
+        "raste": 3,
+        "पीछा": 5,
+        "छेड़छाड़": 5,
+        "पाठलाग": 5
+      },
+      "locales": {
+        "hi": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "पीछा करना या रास्ते में छेड़छाड़",
+          "confirm": "आप कह रहे हैं कि कोई आपका पीछा कर रहा है या रास्ते में छेड़छाड़ कर रहा है। क्या यह सही है?",
+          "rights": [
+            "किसी का पीछा करना (Stalking) — चाहे रास्ते में हो या फ़ोन/सोशल मीडिया पर — एक दंडनीय अपराध है।",
+            "अगर कोई अभी पीछा कर रहा है तो तुरंत किसी भीड़ वाली जगह या दुकान में जाएं और 112 पर कॉल करें।",
+            "आप 181 (महिला हेल्पलाइन) पर भी तुरंत मदद मांग सकती हैं।"
+          ],
+          "whatToSay": "कोई व्यक्ति मेरा पीछा कर रहा है और मुझे परेशान कर रहा है। कृपया मेरी लोकेशन पर तुरंत मदद भेजें।",
+          "nextStep": "सुनसान जगह से तुरंत भीड़ या सुरक्षित दुकान में जाएं, 112 पर कॉल कर लोकेशन बताएं, और परिवार को फोन करें।",
+          "documents": "व्यक्ति का हुलिया/गाड़ी नंबर, कॉल या मैसेज के स्क्रीनशॉट, और जगह का CCTV समय।",
+          "cost": "112 और 181 पर मदद बिल्कुल मुफ़्त है।",
+          "timeNote": "खतरा महसूस होते ही तुरंत 112 पर कॉल करें।"
+        },
+        "en": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "Stalking or street harassment",
+          "confirm": "You are saying someone is stalking or harassing you in public or online. Is that right?",
+          "rights": [
+            "Stalking (in person or online) and street harassment are punishable offences.",
+            "Move into a crowded, well-lit shop or public place and call 112 immediately.",
+            "Women can also call 181 anytime for police and counselling support."
+          ],
+          "whatToSay": "Someone is following and harassing me right now. Please send help to my location immediately.",
+          "nextStep": "Go to a safe crowded place, call 112 with your location, and alert a family member.",
+          "documents": "Vehicle number/description, harassing call/message screenshots, and time/place.",
+          "cost": "112 and 181 are free.",
+          "timeNote": "Call 112 immediately if someone is following you."
+        },
+        "mr": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "पाठलाग किंवा छेडछाड",
+          "confirm": "तुम्ही म्हणताय की कोणीतरी तुमचा पाठलाग करत आहे किंवा छेडछाड करत आहे. हे बरोबर आहे का?",
+          "rights": [
+            "प्रत्यक्ष किंवा ऑनलाइन पाठलाग करणे हा कायद्याने गुन्हा आहे.",
+            "लगेच गर्दीच्या किंवा सुरक्षित ठिकाणी जाऊन 112 वर कॉल करा.",
+            "महिलांसाठी 181 हेल्पलाइन 24 तास उपलब्ध आहे."
+          ],
+          "whatToSay": "कोणीतरी माझा पाठलाग करून मला त्रास देत आहे. कृपया माझ्या लोकेशनवर तातडीने मदत पाठवा.",
+          "nextStep": "सुरक्षित ठिकाणी जाऊन 112 वर कॉल करा आणि घरच्यांना कळवा.",
+          "documents": "गाडीचा नंबर, मेसेज/कॉल स्क्रीनशॉट, ठिकाण व वेळ.",
+          "cost": "112 आणि 181 मोफत आहे.",
+          "timeNote": "धोका वाटताच लगेच 112 वर कॉल करा."
+        }
+      }
+    },
+    {
+      "id": "harassment.threats",
+      "situation": "harassment",
+      "helpline": {
+        "number": "112",
+        "label": "112 — Emergency Police (Legal Aid: 15100)"
+      },
+      "keywords": {
+        "dhamki": 5,
+        "threat": 5,
+        "dara": 4,
+        "jaan": 4,
+        "blackmail": 5,
+        "photo": 3,
+        "धमकी": 5,
+        "ब्लैकमेल": 5,
+        "धमका": 5
+      },
+      "locales": {
+        "hi": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "जान से मारने की धमकी या ब्लैकमेल",
+          "confirm": "आप कह रहे हैं कि आपको धमकी दी जा रही है या ब्लैकमेल किया जा रहा है। क्या यह सही है?",
+          "rights": [
+            "किसी को डराना, जान की धमकी देना या फोटो/वीडियो से ब्लैकमेल करना गंभीर अपराध है।",
+            "ब्लैकमेल करने वाले को पैसे देने से वह नहीं रुकता — पुलिस और 112/1930 की मदद लें।",
+            "अगर ऑनलाइन ब्लैकमेल है तो 1930 पर, और तुरंत खतरे में 112 पर कॉल करें।"
+          ],
+          "whatToSay": "मुझे गंभीर धमकियां मिल रही हैं और मेरी सुरक्षा को खतरा है। कृपया मेरी शिकायत दर्ज कर सुरक्षा दें।",
+          "nextStep": "धमकी के मैसेज/कॉल रिकॉर्ड डिलीट न करें। तुरंत 112 पर कॉल करें या नज़दीकी थाने में लिखित शिकायत दें।",
+          "documents": "धमकी वाले SMS/WhatsApp स्क्रीनशॉट, कॉलर नंबर और कॉल रिकॉर्ड।",
+          "cost": "112 और 15100 पर मदद मुफ़्त है।",
+          "timeNote": "तुरंत रिपोर्ट करें; धमकियों को नज़रअंदाज़ न करें।"
+        },
+        "en": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "Threats or blackmail",
+          "confirm": "You are saying someone is threatening or blackmailing you. Is that right?",
+          "rights": [
+            "Criminal intimidation, death threats, and blackmail are serious offences.",
+            "Never pay a blackmailer; report to police immediately.",
+            "Call 112 in immediate danger, or 1930 if it involves online/photo blackmail."
+          ],
+          "whatToSay": "I am receiving serious threats and my safety is at risk. Please register my complaint and protect me.",
+          "nextStep": "Do not delete threat messages. Save screenshots, call 112 if unsafe, and file a written police complaint.",
+          "documents": "Threatening messages, caller numbers, and call recordings if any.",
+          "cost": "112, 1930, and 15100 are free.",
+          "timeNote": "Report immediately — do not ignore threats."
+        },
+        "mr": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "धमकी किंवा ब्लॅकमेल",
+          "confirm": "तुम्ही म्हणताय की तुम्हाला धमक्या दिल्या जात आहेत किंवा ब्लॅकमेल केले जात आहे. हे बरोबर आहे का?",
+          "rights": [
+            "जीवे मारण्याची धमकी देणे किंवा ब्लॅकमेल करणे हा गंभीर गुन्हा आहे.",
+            "ब्लॅकमेल करणाऱ्याला पैसे देऊ नका; पोलिसांची मदत घ्या.",
+            "धोक्यात असल्यास 112 वर (ऑनलाइन असल्यास 1930 वर) कॉल करा."
+          ],
+          "whatToSay": "मला गंभीर धमक्या येत आहेत आणि माझ्या जीवाला धोका आहे. कृपया तक्रार नोंदवून संरक्षण द्या.",
+          "nextStep": "धमकीचे मेसेज जपून ठेवा आणि लगेच 112 वर कॉल करा.",
+          "documents": "धमकीचे मेसेज, नंबर आणि कॉल नोंदी.",
+          "cost": "112 आणि 15100 मोफत आहे.",
+          "timeNote": "धमक्यांकडे दुर्लक्ष करू नका — लगेच कळवा."
+        }
+      }
+    },
+    {
+      "id": "harassment.child",
+      "situation": "harassment",
+      "helpline": {
+        "number": "1098",
+        "label": "1098 — Childline (Emergency: 112)"
+      },
+      "keywords": {
+        "1098": 5,
+        "child": 5,
+        "bacha": 5,
+        "bachha": 5,
+        "baccha": 5,
+        "kid": 5,
+        "minor": 4,
+        "bal": 4,
+        "बच्चा": 5,
+        "बच्चे": 5,
+        "बाल": 4,
+        "मुलगा": 4,
+        "मुलगी": 4
+      },
+      "locales": {
+        "hi": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "बच्चा खतरे में या बाल श्रम/हिंसा",
+          "confirm": "आप कह रहे हैं कि कोई बच्चा खतरे में है या उसके साथ हिंसा/बाल श्रम हो रहा है। क्या यह सही है?",
+          "rights": [
+            "हर बच्चे को सुरक्षा, शिक्षा और हिंसा व बाल श्रम से बचाव का पूरा कानूनी हक है।",
+            "1098 (Childline) बच्चों की मदद के लिए 24 घंटे चलने वाली मुफ़्त आपातकालीन सेवा है।",
+            "तुरंत खतरे में 112 पर भी कॉल कर सकते हैं।"
+          ],
+          "whatToSay": "एक बच्चा खतरे में है और उसे तुरंत सुरक्षा व मदद की ज़रूरत है। कृपया यहाँ सहायता भेजें।",
+          "nextStep": "बच्चे की सही लोकेशन नोट करें और अभी 1098 (Childline) या 112 पर कॉल करें।",
+          "documents": "जगह का सही पता/पहचान और बच्चे की स्थिति की जानकारी।",
+          "cost": "1098 और 112 पर मदद बिल्कुल मुफ़्त है।",
+          "timeNote": "तुरंत कॉल करें — एक कॉल बच्चे को सुरक्षित बचा सकती है।"
+        },
+        "en": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "Child in danger (1098)",
+          "confirm": "You are saying a child is in danger or facing abuse/child labour. Is that right?",
+          "rights": [
+            "Every child has the legal right to safety and protection from abuse, neglect, and child labour.",
+            "1098 (Childline) is a 24/7 free emergency helpline for children in distress.",
+            "You can also call 112 if the child is in immediate physical danger."
+          ],
+          "whatToSay": "A child is in danger at this location and needs immediate protection and help.",
+          "nextStep": "Note the exact address or landmark and call 1098 (or 112 in immediate danger) right now.",
+          "documents": "Exact location/landmark and details of the child's situation.",
+          "cost": "1098 and 112 are completely free.",
+          "timeNote": "Call immediately — 1098 responds 24/7."
+        },
+        "mr": {
+          "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+          "title": "मुलगा/मुलगी धोक्यात (1098)",
+          "confirm": "तुम्ही म्हणताय की एखादे मूल धोक्यात आहे किंवा त्याच्यावर अत्याचार/बालमजुरी होत आहे. हे बरोबर आहे का?",
+          "rights": [
+            "प्रत्येक मुलाला सुरक्षिततेचा आणि अत्याचारापासून संरक्षणाचा कायदेशीर हक्क आहे.",
+            "1098 (चाइल्डलाइन) ही 24 तास चालणारी मोफत हेल्पलाइन आहे.",
+            "तातडीच्या धोक्यात 112 वरही कॉल करता येतो."
+          ],
+          "whatToSay": "येथे एक मूल धोक्यात आहे आणि त्याला तात्काळ मदतीची गरज आहे.",
+          "nextStep": "अचूक पत्ता नोंदवा आणि आत्ताच 1098 किंवा 112 वर कॉल करा.",
+          "documents": "ठिकाणाचा अचूक पत्ता आणि परिस्थितीची माहिती.",
+          "cost": "1098 आणि 112 मोफत आहे.",
+          "timeNote": "लगेच कॉल करा."
+        }
+      }
+    }
+  ]
+}

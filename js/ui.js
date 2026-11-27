@@ -28,12 +28,14 @@ const DEMO_PHRASES = [
 ];
 
 async function init() {
-  const [kbRes, strRes] = await Promise.all([
+  const [kbRes, strRes, topRes] = await Promise.all([
     fetch('./data/knowledge.json'),
     fetch('./data/strings.json'),
+    fetch('./data/topics.json'),
   ]);
   const knowledge = await kbRes.json();
   const strings = await strRes.json();
+  const topicsData = await topRes.json();
 
   const els = {
     mainStage: document.getElementById('mainStage'),
@@ -180,6 +182,7 @@ async function init() {
     audio,
     listener,
     knowledge,
+    topics: topicsData.topics || [],
     onStateChange: (state) => render(state),
   });
 
@@ -205,6 +208,8 @@ async function init() {
     // Render active screen
     if (state.screen === 'panic') {
       renderPanic();
+    } else if (state.screen === 'clarify') {
+      renderClarify(state);
     } else if (state.screen === 'confirm') {
       renderConfirm(state);
     } else if (state.screen === 'answer') {
@@ -295,6 +300,32 @@ async function init() {
     });
   }
 
+  function renderClarify(state) {
+    const pair = state.clarifyPair || [];
+    const [t1, t2] = pair;
+    const title1 = (t1?.locales?.[state.lang] || t1?.locales?.en)?.title || t1?.id || '';
+    const title2 = (t2?.locales?.[state.lang] || t2?.locales?.en)?.title || t2?.id || '';
+    const heading = state.lang === 'en' ? 'Which one matches better?' : 'इनमें से कौन-सी बात सही है?';
+
+    els.mainStage.innerHTML = `
+      <section class="stage-card">
+        <h2 class="stage-title">❓ ${escapeHtml(heading)}</h2>
+        <div class="situation-grid">
+          <button class="situation-card-btn" data-topic="${escapeHtml(t1?.id || '')}" type="button">
+            <span>1️⃣ ${escapeHtml(title1)}</span>
+          </button>
+          <button class="situation-card-btn" data-topic="${escapeHtml(t2?.id || '')}" type="button">
+            <span>2️⃣ ${escapeHtml(title2)}</span>
+          </button>
+        </div>
+      </section>
+    `;
+
+    document.querySelectorAll('[data-topic]').forEach((btn) => {
+      btn.addEventListener('click', () => flow.selectClarifiedTopic(btn.dataset.topic));
+    });
+  }
+
   function renderConfirm(state) {
     const entry = flow.getEntry();
     const icon = SITUATION_ICONS[state.situation] || '⚖️';
@@ -317,11 +348,40 @@ async function init() {
     const entry = flow.getEntry();
     if (!entry) return;
     const icon = SITUATION_ICONS[state.situation] || '⚖️';
+    const askedLabel = state.lang === 'en' ? 'You asked about' : 'आपका विषय';
+    const docsTitle = state.lang === 'en' ? 'Documents / Proof to Keep' : 'कौन-से कागज़ / सबूत रखें';
+    const costTitle = state.lang === 'en' ? 'Cost' : 'खर्च / फीस';
+    const timeTitle = state.lang === 'en' ? 'Timing' : 'समय';
+    const askAnotherLabel = state.lang === 'en' ? 'Ask another question' : 'एक और सवाल पूछें';
+    const newProblemLabel = state.lang === 'en' ? 'New problem' : 'नई समस्या';
+    const followPlaceholder = state.lang === 'en'
+      ? 'Ask a follow-up (e.g. documents? free?) or a new problem...'
+      : 'अगला सवाल पूछें (जैसे: कौन से कागज़? फ्री है?) या नई समस्या लिखें...';
+
+    const focusedCard = state.focusedField === 'documents' && entry.documents
+      ? `<section class="stage-card" style="border:2px solid var(--primary);">
+           <h3 class="stage-title">📄 ${escapeHtml(docsTitle)}</h3>
+           <p style="margin:0;color:var(--ink);font-weight:500;">${escapeHtml(entry.documents)}</p>
+         </section>`
+      : state.focusedField === 'cost' && entry.cost
+        ? `<section class="stage-card" style="border:2px solid var(--primary);">
+             <h3 class="stage-title">💰 ${escapeHtml(costTitle)}</h3>
+             <p style="margin:0;color:var(--ink);font-weight:500;">${escapeHtml(entry.cost)}</p>
+           </section>`
+        : state.focusedField === 'time' && entry.timeNote
+          ? `<section class="stage-card" style="border:2px solid var(--primary);">
+               <h3 class="stage-title">⏱️ ${escapeHtml(timeTitle)}</h3>
+               <p style="margin:0;color:var(--ink);font-weight:500;">${escapeHtml(entry.timeNote)}</p>
+             </section>`
+          : '';
 
     els.mainStage.innerHTML = `
       <section class="stage-card">
+        <span style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);">${escapeHtml(askedLabel)}</span>
         <h2 class="stage-title">${icon} ${escapeHtml(entry.label)}</h2>
       </section>
+
+      ${focusedCard}
 
       <section class="stage-card">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
@@ -359,28 +419,49 @@ async function init() {
         }
       </section>
 
+      ${
+        entry.documents || entry.cost || entry.timeNote
+          ? `<section class="stage-card">
+               ${entry.documents ? `<p style="margin:0;font-size:14px;color:var(--body);"><strong>📄 ${escapeHtml(docsTitle)}:</strong> ${escapeHtml(entry.documents)}</p>` : ''}
+               ${entry.cost ? `<p style="margin:0;font-size:14px;color:var(--body);"><strong>💰 ${escapeHtml(costTitle)}:</strong> ${escapeHtml(entry.cost)}</p>` : ''}
+               ${entry.timeNote ? `<p style="margin:0;font-size:14px;color:var(--body);"><strong>⏱️ ${escapeHtml(timeTitle)}:</strong> ${escapeHtml(entry.timeNote)}</p>` : ''}
+             </section>`
+          : ''
+      }
+
       <section class="stage-card">
+        <form id="answerTypedForm" class="typed-fallback">
+          <input id="answerTypedInput" class="typed-input" type="text" placeholder="${escapeHtml(followPlaceholder)}" autocomplete="off" />
+          <button class="typed-send-btn" type="submit">${escapeHtml(flow.t('send'))}</button>
+        </form>
         <div class="menu-grid">
+          <button id="askAnotherBtn" class="big-action-btn primary-btn" type="button">🎙️ ${escapeHtml(askAnotherLabel)}</button>
+          <button id="restartBtn" class="big-action-btn secondary-btn" type="button">🔄 ${escapeHtml(newProblemLabel)}</button>
           <button id="repeatBtn" class="big-action-btn secondary-btn" type="button">🔁 ${escapeHtml(flow.t('repeatBtn'))}</button>
           <button id="slowBtn" class="big-action-btn secondary-btn" type="button">🐢 ${escapeHtml(flow.t('slowBtn'))}</button>
           <button id="changeLangBtn" class="big-action-btn secondary-btn" type="button">🌐 ${escapeHtml(flow.t('changeLangBtn'))}</button>
           <button id="shareBtn" class="big-action-btn whatsapp-btn" type="button">📲 ${escapeHtml(flow.t('shareBtn'))}</button>
         </div>
-        <button id="restartBtn" class="big-action-btn secondary-btn" type="button">🎙️ ${escapeHtml(flow.t('restartBtn'))}</button>
       </section>
     `;
 
     document.getElementById('playRightsBtn').addEventListener('click', () => {
       audio.unlock();
-      audio.speak(`${state.situation}.rights`, { lang: state.lang });
+      flow.answerFocusedField('rights');
     });
     document.getElementById('playNextBtn').addEventListener('click', () => {
       audio.unlock();
-      audio.speak(`${state.situation}.next`, { lang: state.lang });
+      flow.answerFocusedField('next');
     });
     document.getElementById('sayItForMeBtn').addEventListener('click', () => {
       openSayItModal(entry.whatToSay);
     });
+    document.getElementById('answerTypedForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = document.getElementById('answerTypedInput').value.trim();
+      if (val) flow.handleUserInput(val, 1.0);
+    });
+    document.getElementById('askAnotherBtn').addEventListener('click', () => flow.startVoiceInteraction());
     document.getElementById('repeatBtn').addEventListener('click', () => flow.handleVoiceCommand('repeat'));
     document.getElementById('slowBtn').addEventListener('click', () => flow.handleVoiceCommand('slow'));
     document.getElementById('changeLangBtn').addEventListener('click', () => flow.handleVoiceCommand('language'));

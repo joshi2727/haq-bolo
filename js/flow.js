@@ -4,7 +4,8 @@
  */
 
 import {
-  classifyText,
+  classifyTopic,
+  detectQuestionType,
   parseConfirmation,
   parseVoiceCommand,
   detectDanger,
@@ -337,15 +338,19 @@ export const SITUATION_ICONS = {
 };
 
 export class ConversationFlow {
-  constructor({ voice, audio, listener, knowledge, onStateChange }) {
+  constructor({ voice, audio, listener, knowledge, topics = [], onStateChange }) {
     this.voice = voice;
     this.audio = audio;
     this.listener = listener;
     this.knowledge = knowledge;
+    this.topics = topics;
     this.onStateChange = onStateChange;
 
+    this.pendingTimers = new Set();
+
     this.state = {
-      screen: 'home', // home | listening | confirm | followup | answer | cards | panic
+      turnId: 0,
+      screen: 'home', // home | listening | clarify | confirm | followup | answer | cards | panic
       lang: 'hi',
       handsFree: false,
       isListening: false,
@@ -354,13 +359,64 @@ export class ConversationFlow {
       transcript: '',
       interim: '',
       situation: null,
+      topicId: null,
+      clarifyPair: null,
+      slots: { duration: null, amount: null, who: null },
+      focusedField: null,
       followupCount: 0,
       noiseFailures: 0,
       rejections: 0,
       slowMode: false,
-      lastDuration: null,
       notice: '',
     };
+  }
+
+  /**
+   * Unified turn reset — runs at the start of every new question (mic, typed, demo, or Start Again).
+   */
+  startTurn({ keepContext = false } = {}) {
+    this.listener?.abort();
+    this.voice.stopListening();
+    this.audio?.stop(true);
+    for (const id of this.pendingTimers) clearTimeout(id);
+    this.pendingTimers.clear();
+
+    const nextTurn = this.state.turnId + 1;
+    const baseReset = {
+      turnId: nextTurn,
+      isListening: false,
+      isSpeakingNow: false,
+      transcript: '',
+      interim: '',
+      noiseFailures: 0,
+      rejections: 0,
+      followupCount: 0,
+      notice: '',
+    };
+
+    if (keepContext) {
+      this.setState(baseReset);
+    } else {
+      this.setState({
+        ...baseReset,
+        situation: null,
+        topicId: null,
+        clarifyPair: null,
+        slots: { duration: null, amount: null, who: null },
+        focusedField: null,
+      });
+    }
+    return nextTurn;
+  }
+
+  waitTurn(ms, turnId) {
+    return new Promise((resolve) => {
+      const id = setTimeout(() => {
+        this.pendingTimers.delete(id);
+        resolve(this.state.turnId === turnId);
+      }, ms);
+      this.pendingTimers.add(id);
+    });
   }
 
   speakId(id, opts = {}) {
@@ -375,7 +431,27 @@ export class ConversationFlow {
     return pack[key] ?? UI_STRINGS.en[key] ?? '';
   }
 
-  getEntry(situation = this.state.situation, lang = this.state.lang) {
+  getTopic(topicId = this.state.topicId) {
+    if (!topicId) return null;
+    return this.topics.find((t) => t.id === topicId) || null;
+  }
+
+  getEntry(situation = this.state.situation, lang = this.state.lang, topicId = this.state.topicId) {
+    if (topicId) {
+      const t = this.getTopic(topicId);
+      if (t) {
+        const loc = t.locales?.[lang] || t.locales?.hi || t.locales?.en;
+        if (loc) {
+          return {
+            ...loc,
+            label: loc.title,
+            confirmPrompt: loc.confirm,
+            helpline: t.helpline,
+            secondaryHelpline: t.secondaryHelpline || null,
+          };
+        }
+      }
+    }
     const sit = this.knowledge[situation];
     if (!sit) return null;
     return sit[lang] || sit.hi || sit.en || null;
@@ -387,55 +463,37 @@ export class ConversationFlow {
   }
 
   setLanguage(lang) {
-    this.listener?.abort();
-    this.voice.stopListening();
-    this.audio?.stop();
+    const turn = this.startTurn({ keepContext: this.state.screen === 'answer' });
     this.voice.setLanguage(lang);
-    this.setState({
-      lang,
-      isListening: false,
-      notice: '',
-    });
+    this.setState({ lang });
     if (this.state.screen === 'home') {
       this.speakId('ui.greet', { lang });
-    } else if (this.state.screen === 'answer' && this.state.situation) {
-      this.presentAnswer(true);
+    } else if (this.state.screen === 'answer' && this.state.situation && turn === this.state.turnId) {
+      this.presentAnswer(true, turn);
     }
   }
 
   async startHome() {
-    this.listener?.abort();
-    this.voice.stopListening();
-    this.audio?.stop();
-    this.setState({
-      screen: 'home',
-      isListening: false,
-      isSpeakingNow: false,
-      transcript: '',
-      interim: '',
-      situation: null,
-      followupCount: 0,
-      noiseFailures: 0,
-      rejections: 0,
-      lastDuration: null,
-      handsFree: false,
-    });
+    this.startTurn({ keepContext: false });
+    this.setState({ screen: 'home', handsFree: false });
   }
 
   async startVoiceInteraction() {
     this.audio?.unlock();
     await this.listener?.unlockAudioContext();
-    this.setState({ handsFree: true, notice: '' });
+    const turn = this.startTurn({ keepContext: this.state.screen === 'answer' });
+    this.setState({ handsFree: true });
     if (this.state.screen === 'home') {
       await this.speakId('ui.greet');
+      if (turn !== this.state.turnId) return;
     }
-    this.beginListening('story');
+    this.beginListening('story', turn);
   }
 
-  async beginListening(mode = null) {
+  async beginListening(mode = null, turnId = this.state.turnId) {
     const listenMode = mode || (this.state.screen === 'confirm' || this.state.screen === 'followup' ? 'yesno' : 'story');
-    // Wait 300ms after audio ends so we never listen to ourselves
-    await new Promise((r) => setTimeout(r, 300));
+    const stillValid = await this.waitTurn(300, turnId);
+    if (!stillValid) return;
     if (!this.state.handsFree && this.state.screen === 'home') return;
 
     this.setState({
@@ -446,38 +504,28 @@ export class ConversationFlow {
     });
 
     const result = await this.listener.listen({ mode: listenMode, lang: this.state.lang });
+    if (turnId !== this.state.turnId) return;
     this.setState({ isListening: false, isSpeakingNow: false });
 
     if (result.reason === 'error') {
       if (result.errorType === 'aborted') return;
-      this.handleRecognitionFailure(result.errorType || 'no-speech');
+      this.handleRecognitionFailure(result.errorType || 'no-speech', turnId);
       return;
     }
 
     if (result.reason === 'silence') {
-      this.handleSilence();
+      this.handleSilence(turnId);
       return;
     }
 
-    await this.handleUserInput(result.text, result.confidence);
+    await this.handleUserInput(result.text, result.confidence, { fromListener: true });
   }
 
-  async handleUserInput(text, confidence = 1.0) {
+  async handleUserInput(text, confidence = 1.0, { fromListener = false } = {}) {
     const clean = String(text || '').trim();
     if (!clean) {
       this.handleRecognitionFailure('no-speech');
       return;
-    }
-
-    // Low confidence check: only reject if NO keywords/confirmation/command matched
-    if (confidence > 0 && confidence < 0.3) {
-      const quickClassify = classifyText(clean);
-      const quickConf = parseConfirmation(clean);
-      const quickCmd = parseVoiceCommand(clean);
-      if (!quickClassify.situation && quickConf === 'unclear' && !quickCmd) {
-        this.handleRecognitionFailure('low-confidence');
-        return;
-      }
     }
 
     // Danger words immediately trigger Panic Mode
@@ -486,44 +534,86 @@ export class ConversationFlow {
       return;
     }
 
+    // Confirmation screen yes/no
+    if (this.state.screen === 'confirm') {
+      const ans = parseConfirmation(clean);
+      if (ans === 'yes') {
+        await this.confirmYes();
+        return;
+      }
+      if (ans === 'no') {
+        await this.confirmNo();
+        return;
+      }
+    }
+
+    const qType = detectQuestionType(clean);
+    const result = classifyTopic(clean, this.topics);
+
+    // Voice commands ("naya", "repeat", "slow", "call", "share", "language")
+    // Only trigger "call"/"share"/etc. if it's not a full new problem description
+    const cmd = parseVoiceCommand(clean);
+    const wordCount = clean.split(/\s+/).length;
+    if (cmd && (cmd === 'restart' || (this.state.screen === 'answer' && wordCount <= 4 && result.score < 5))) {
+      await this.handleVoiceCommand(cmd);
+      return;
+    }
+
+    // Follow-up in same session: user is on answer screen and asks for a specific field
+    // (documents, cost, time, who, say, next, rights) without switching to a new situation
+    const isSwitchingSituation =
+      result.situation &&
+      this.state.situation &&
+      result.situation !== this.state.situation &&
+      result.score >= 3;
+
+    const isSwitchingTopic =
+      result.topic &&
+      this.state.topicId &&
+      result.topic.id !== this.state.topicId &&
+      result.score >= 4;
+
+    if (
+      this.state.screen === 'answer' &&
+      this.state.situation &&
+      qType &&
+      !isSwitchingSituation &&
+      !isSwitchingTopic
+    ) {
+      const turn = this.startTurn({ keepContext: true });
+      this.setState({ transcript: clean, focusedField: qType });
+      await this.answerFocusedField(qType, turn);
+      return;
+    }
+
+    // Otherwise: this is a NEW question -> reset previous turn completely
+    const turn = this.startTurn({ keepContext: false });
+
     const detectedLang = detectInputLanguage(clean);
     if (detectedLang && detectedLang !== this.state.lang) {
       this.voice.setLanguage(detectedLang);
       this.setState({ lang: detectedLang });
     }
 
-    this.setState({ transcript: clean, interim: '', noiseFailures: 0 });
-
-    // Handle confirmation screen voice response
-    if (this.state.screen === 'confirm') {
-      const ans = parseConfirmation(clean);
-      if (ans === 'yes') {
-        this.confirmYes();
-        return;
-      }
-      if (ans === 'no') {
-        this.confirmNo();
-        return;
-      }
+    // Low confidence check only if nothing matched
+    if (confidence > 0 && confidence < 0.3 && !result.situation && !qType) {
+      this.handleRecognitionFailure('low-confidence', turn);
+      return;
     }
 
-    // Handle answer screen voice commands
-    if (this.state.screen === 'answer') {
-      const cmd = parseVoiceCommand(clean);
-      if (cmd) {
-        this.handleVoiceCommand(cmd);
-        return;
-      }
-    }
+    this.setState({
+      transcript: clean,
+      slots: result.slots,
+      handsFree: fromListener ? this.state.handsFree : false,
+    });
 
-    // Classify situation
-    const result = classifyText(clean);
-    if (result.meta?.duration) {
-      this.setState({ lastDuration: result.meta.duration });
+    if (result.ambiguousTopics && result.ambiguousTopics.length === 2) {
+      await this.askClarifyingQuestion(result.ambiguousTopics, turn);
+      return;
     }
 
     if (result.situation) {
-      this.askConfirmation(result.situation);
+      await this.askConfirmation(result.situation, result.topic?.id || null, turn);
       return;
     }
 
@@ -533,30 +623,45 @@ export class ConversationFlow {
       const qId = nextCount === 1 ? 'ui.followup.1' : 'ui.followup.2';
       this.setState({ screen: 'followup', followupCount: nextCount });
       await this.speakId(qId);
-      if (this.state.handsFree) this.beginListening();
+      if (turn !== this.state.turnId) return;
+      if (this.state.handsFree) this.beginListening('yesno', turn);
       return;
     }
 
-    // Out of scope after follow-ups -> honest message + 15100 + cards
+    // Out of scope -> 15100 + cards
     this.setState({ screen: 'cards' });
     await this.speakId('ui.outofscope');
   }
 
-  async handleRecognitionFailure(reason) {
+  async askClarifyingQuestion(pair, turnId) {
+    this.setState({ screen: 'clarify', clarifyPair: pair });
+    const [t1, t2] = pair;
+    const l1 = (t1.locales?.[this.state.lang] || t1.locales?.en)?.title || t1.id;
+    const l2 = (t2.locales?.[this.state.lang] || t2.locales?.en)?.title || t2.id;
+    const q = this.state.lang === 'en'
+      ? `Is this about ${l1}, or ${l2}?`
+      : `क्या आपकी बात "${l1}" के बारे में है, या "${l2}" के बारे में?`;
+    await this.voice.speak(q, { lang: this.state.lang, rate: 0.9 });
+    if (turnId !== this.state.turnId) return;
+    if (this.state.handsFree) this.beginListening('yesno', turnId);
+  }
+
+  async selectClarifiedTopic(topicId) {
+    const topic = this.getTopic(topicId);
+    if (!topic) return;
+    const turn = this.state.turnId;
+    this.setState({ situation: topic.situation, topicId: topic.id, clarifyPair: null });
+    await this.presentAnswer(true, turn);
+  }
+
+  async handleRecognitionFailure(reason, turnId = this.state.turnId) {
+    if (turnId !== this.state.turnId) return;
     if (reason === 'permission-denied') {
-      this.setState({
-        handsFree: false,
-        notice: this.t('micDeniedNotice'),
-        screen: 'cards',
-      });
+      this.setState({ handsFree: false, notice: this.t('micDeniedNotice'), screen: 'cards' });
       return;
     }
     if (reason === 'unsupported' || reason === 'network') {
-      this.setState({
-        handsFree: false,
-        notice: this.t('micUnsupportedNotice'),
-        screen: 'cards',
-      });
+      this.setState({ handsFree: false, notice: this.t('micUnsupportedNotice'), screen: 'cards' });
       return;
     }
 
@@ -565,36 +670,46 @@ export class ConversationFlow {
 
     if (failures < 2) {
       await this.speakId('ui.noise');
-      if (this.state.handsFree) this.beginListening();
+      if (turnId !== this.state.turnId) return;
+      if (this.state.handsFree) this.beginListening('story', turnId);
     } else {
       this.setState({ screen: 'cards', handsFree: false });
       await this.speakId('ui.cards');
     }
   }
 
-  async handleSilence() {
+  async handleSilence(turnId = this.state.turnId) {
+    if (turnId !== this.state.turnId) return;
     if (this.state.screen !== 'listening' && this.state.screen !== 'confirm') return;
     this.voice.stopListening();
     await this.speakId('ui.silence');
-    if (this.state.handsFree) this.beginListening();
+    if (turnId !== this.state.turnId) return;
+    if (this.state.handsFree) this.beginListening('story', turnId);
   }
 
-  async askConfirmation(situation) {
-    const entry = this.getEntry(situation);
+  async askConfirmation(situation, topicId = null, turnId = this.state.turnId) {
+    const entry = this.getEntry(situation, this.state.lang, topicId);
     if (!entry) return;
-    this.setState({ screen: 'confirm', situation });
-    await this.speakId(`${situation}.confirm`);
-    if (this.state.handsFree) this.beginListening();
+    this.setState({ screen: 'confirm', situation, topicId });
+    if (topicId && entry.confirmPrompt) {
+      await this.voice.speak(entry.confirmPrompt, { lang: this.state.lang, rate: 0.9 });
+    } else {
+      await this.speakId(`${situation}.confirm`);
+    }
+    if (turnId !== this.state.turnId) return;
+    if (this.state.handsFree) this.beginListening('yesno', turnId);
   }
 
   async confirmYes() {
+    const turn = this.state.turnId;
     this.setState({ rejections: 0 });
-    await this.presentAnswer(true);
+    await this.presentAnswer(true, turn);
   }
 
   async confirmNo() {
+    const turn = this.state.turnId;
     const rejections = this.state.rejections + 1;
-    this.setState({ rejections, situation: null });
+    this.setState({ rejections, situation: null, topicId: null });
     if (rejections >= 2) {
       this.setState({ screen: 'cards', handsFree: false });
       await this.speakId('ui.cards');
@@ -602,64 +717,104 @@ export class ConversationFlow {
     }
     this.setState({ screen: 'listening' });
     await this.speakId('ui.retry');
-    if (this.state.handsFree) this.beginListening();
+    if (turn !== this.state.turnId) return;
+    if (this.state.handsFree) this.beginListening('story', turn);
   }
 
   async selectCard(situation) {
     this.audio?.unlock();
-    this.listener?.abort();
-    this.voice.stopListening();
-    this.audio?.stop();
-    this.setState({ situation, rejections: 0, noiseFailures: 0, isListening: false });
-    await this.presentAnswer(true);
+    const turn = this.startTurn({ keepContext: false });
+    this.setState({ situation, topicId: null });
+    await this.presentAnswer(true, turn);
   }
 
-  async presentAnswer(speakOut = true) {
+  buildPersonalizedOpening() {
+    const { duration, amount } = this.state.slots || {};
+    if (!duration && !amount) return null;
+    if (this.state.lang === 'en') {
+      const parts = [];
+      if (duration) parts.push(`for ${duration}`);
+      if (amount) parts.push(`involving ${amount} rupees`);
+      return `You mentioned ${parts.join(' ')}. Keep a record of this clearly.`;
+    }
+    const parts = [];
+    if (duration) parts.push(`${duration} से`);
+    if (amount) parts.push(`${amount} रुपये के बारे में`);
+    return `आपने ${parts.join(' ')} बताया। इसका रिकॉर्ड संभाल कर रखें।`;
+  }
+
+  async presentAnswer(speakOut = true, turnId = this.state.turnId) {
     const entry = this.getEntry();
     if (!entry) return;
     const sit = this.state.situation;
-    this.setState({ screen: 'answer' });
+    this.setState({ screen: 'answer', focusedField: null });
     if (!speakOut) return;
 
-    // Speak only Your Rights automatically; user can ask or tap for What to Say / What to Do Next
-    this.audio?.preload([`${sit}.say`, `${sit}.next`], this.state.lang);
-    await this.speakId(`${sit}.rights`);
+    // Speak personalized slot line if user mentioned duration/amount
+    const personalLine = this.buildPersonalizedOpening();
+    if (personalLine) {
+      await this.voice.speak(personalLine, { lang: this.state.lang, rate: 0.9 });
+      if (turnId !== this.state.turnId) return;
+    }
+
+    // Speak Your Rights for the specific topic (or pre-generated audio if general)
+    if (this.state.topicId && entry.rights?.length) {
+      await this.voice.speak(entry.rights.slice(0, 2).join(' '), { lang: this.state.lang, rate: 0.9 });
+    } else {
+      this.audio?.preload([`${sit}.say`, `${sit}.next`], this.state.lang);
+      await this.speakId(`${sit}.rights`);
+    }
+    if (turnId !== this.state.turnId) return;
+
     if (this.state.handsFree && this.state.screen === 'answer') {
-      this.beginListening('yesno');
+      this.beginListening('yesno', turnId);
+    }
+  }
+
+  async answerFocusedField(field, turnId = this.state.turnId) {
+    const entry = this.getEntry();
+    if (!entry) return;
+    let textToSpeak = '';
+    if (field === 'documents') textToSpeak = entry.documents || entry.nextStep;
+    else if (field === 'cost') textToSpeak = entry.cost || '15100 पर कानूनी मदद मुफ़्त है।';
+    else if (field === 'time') textToSpeak = entry.timeNote || entry.nextStep;
+    else if (field === 'who') textToSpeak = entry.helpline?.label || entry.nextStep;
+    else if (field === 'say') textToSpeak = entry.whatToSay;
+    else if (field === 'next') textToSpeak = entry.nextStep;
+    else textToSpeak = (entry.rights || []).slice(0, 2).join(' ');
+
+    await this.voice.speak(textToSpeak, { lang: this.state.lang, rate: 0.9 });
+    if (turnId !== this.state.turnId) return;
+    if (this.state.handsFree && this.state.screen === 'answer') {
+      this.beginListening('yesno', turnId);
     }
   }
 
   async handleVoiceCommand(cmd) {
-    const sit = this.state.situation;
-    if (cmd === 'say' && sit) {
-      await this.speakId(`${sit}.say`);
-      if (this.state.handsFree && this.state.screen === 'answer') {
-        this.beginListening('yesno');
-      }
-    } else if (cmd === 'next' && sit) {
-      await this.speakId(`${sit}.next`);
-      if (this.state.handsFree && this.state.screen === 'answer') {
-        this.beginListening('yesno');
-      }
+    const turn = this.state.turnId;
+    const entry = this.getEntry();
+    if (cmd === 'say' && entry) {
+      this.setState({ focusedField: 'say' });
+      await this.answerFocusedField('say', turn);
+    } else if (cmd === 'next' && entry) {
+      this.setState({ focusedField: 'next' });
+      await this.answerFocusedField('next', turn);
     } else if (cmd === 'repeat') {
-      await this.presentAnswer(true);
+      await this.presentAnswer(true, turn);
     } else if (cmd === 'slow') {
       const slow = !this.state.slowMode;
       this.audio?.setSlowMode(slow);
       this.voice.setSlowMode(slow);
       this.setState({ slowMode: slow });
-      await this.presentAnswer(true);
+      await this.presentAnswer(true, turn);
     } else if (cmd === 'restart') {
       await this.startHome();
     } else if (cmd === 'language') {
       const order = ['hi', 'en', 'mr', 'ta', 'te', 'bn', 'kn', 'gu'];
       const next = order[(order.indexOf(this.state.lang) + 1) % order.length];
       this.setLanguage(next);
-    } else if (cmd === 'call') {
-      const entry = this.getEntry();
-      if (entry?.helpline?.number) {
-        window.location.href = `tel:${entry.helpline.number}`;
-      }
+    } else if (cmd === 'call' && entry?.helpline?.number) {
+      window.location.href = `tel:${entry.helpline.number}`;
     } else if (cmd === 'share') {
       this.openWhatsAppShare();
     }
@@ -667,29 +822,33 @@ export class ConversationFlow {
 
   async triggerPanic() {
     this.audio?.unlock();
-    this.listener?.abort();
-    this.voice.stopListening();
-    this.audio?.stop();
-    this.setState({ screen: 'panic', handsFree: false, isListening: false });
+    this.startTurn({ keepContext: false });
+    this.setState({ screen: 'panic', handsFree: false });
     await this.speakId('ui.panic');
   }
 
   openWhatsAppShare() {
     const entry = this.getEntry();
     if (!entry) return;
+    const slotNote = [];
+    if (this.state.slots?.duration) slotNote.push(`⏱️ ${this.state.slots.duration}`);
+    if (this.state.slots?.amount) slotNote.push(`₹ ${this.state.slots.amount}`);
+
     const text = [
       `*Haq Bolo — ${entry.label}*`,
+      slotNote.length ? slotNote.join(' | ') : null,
       '',
       `*${this.t('rightsTitle')}:*`,
-      ...entry.rights.map((r) => `• ${r}`),
+      ...(entry.rights || []).map((r) => `• ${r}`),
       '',
       `*${this.t('sayTitle')}:* "${entry.whatToSay}"`,
       '',
       `*${this.t('nextTitle')}:* ${entry.nextStep}`,
+      entry.documents ? `📄 ${entry.documents}` : null,
       `📞 ${entry.helpline.label}`,
       '',
       this.t('disclaimer'),
-    ].join('\n');
+    ].filter((x) => x !== null).join('\n');
     const url = `https://wa.me/?text=${encodeURIComponent(text)}`;
     window.open(url, '_blank', 'noopener,noreferrer');
   }
