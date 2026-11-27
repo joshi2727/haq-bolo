@@ -96,8 +96,9 @@ async def synth_edge_tts(spoken: str, voice: str, out_mp3: Path, rate: str = EDG
 
 def synth_elevenlabs(spoken: str, out_mp3: Path) -> None:
     api_key = os.getenv("ELEVENLABS_API_KEY")
-    if not api_key:
-        raise RuntimeError("ELEVENLABS_API_KEY environment variable is not set.")
+    if not api_key or api_key == "your_key_here":
+        print("Error: ELEVENLABS_API_KEY is not set. Set it in your environment or use the default free 'edge-tts' provider.")
+        raise SystemExit(1)
 
     url = f"https://api.elevenlabs.io/v1/text-to-speech/{ELEVENLABS_VOICE_ID}"
     payload = json.dumps({

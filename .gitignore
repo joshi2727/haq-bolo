@@ -6,8 +6,19 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Logs & Temp
-*.log
-npm-debug.log*
+# Dependencies & Build
+node_modules/
+dist/
+build/
+
+# Secrets & Env
 .env
 .env.*
+!.env.example
+
+# Logs & Scratch
+*.log
+npm-debug.log*
+scratch/
+.agents/
+skills-lock.json
