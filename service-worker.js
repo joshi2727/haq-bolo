@@ -1,4 +1,4 @@
-const CACHE_NAME = 'haq-bolo-v4';
+const CACHE_NAME = 'haq-bolo-v5';
 const ASSETS = [
   './',
   './index.html',
