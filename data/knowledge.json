@@ -119,7 +119,11 @@
       "nextStep": "तुरंत अपने बैंक को कॉल करके अकाउंट/कार्ड ब्लॉक कराएं, स्क्रीनशॉट और ट्रांज़ैक्शन ID संभालें, और अभी 1930 पर कॉल करें।",
       "helpline": {
         "number": "1930",
-        "label": "1930 — साइबर फ्रॉड हेल्पलाइन (उपभोक्ता: 1915)"
+        "label": "1930 — साइबर फ्रॉड हेल्पलाइन"
+      },
+      "secondaryHelpline": {
+        "number": "1915",
+        "label": "1915 — राष्ट्रीय उपभोक्ता हेल्पलाइन"
       }
     },
     "en": {
@@ -135,7 +139,11 @@
       "nextStep": "Call your bank immediately to block your account, save screenshots and transaction IDs, and dial 1930 right away.",
       "helpline": {
         "number": "1930",
-        "label": "1930 — Cyber Fraud Helpline (Consumer: 1915)"
+        "label": "1930 — Cyber Fraud Helpline"
+      },
+      "secondaryHelpline": {
+        "number": "1915",
+        "label": "1915 — National Consumer Helpline"
       }
     }
   },
@@ -155,6 +163,10 @@
       "helpline": {
         "number": "181",
         "label": "181 — महिला हेल्पलाइन (खतरे में 112)"
+      },
+      "secondaryHelpline": {
+        "number": "1098",
+        "label": "1098 — चाइल्ड हेल्पलाइन"
       }
     },
     "en": {
@@ -172,6 +184,10 @@
       "helpline": {
         "number": "181",
         "label": "181 — Women Helpline (Emergency: 112)"
+      },
+      "secondaryHelpline": {
+        "number": "1098",
+        "label": "1098 — Child Helpline"
       }
     }
   }

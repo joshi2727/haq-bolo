@@ -212,6 +212,13 @@ async function init() {
         <a class="big-action-btn call-btn" href="tel:${escapeHtml(entry.helpline.number)}">
           📞 ${escapeHtml(entry.helpline.label)}
         </a>
+        ${
+          entry.secondaryHelpline
+            ? `<a class="big-action-btn secondary-btn" href="tel:${escapeHtml(entry.secondaryHelpline.number)}">
+                 📞 ${escapeHtml(entry.secondaryHelpline.label)}
+               </a>`
+            : ''
+        }
       </section>
 
       <section class="stage-card">
