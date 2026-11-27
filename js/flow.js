@@ -439,17 +439,15 @@ export class ConversationFlow {
   getEntry(situation = this.state.situation, lang = this.state.lang, topicId = this.state.topicId) {
     if (topicId) {
       const t = this.getTopic(topicId);
-      if (t) {
-        const loc = t.locales?.[lang] || t.locales?.hi || t.locales?.en;
-        if (loc) {
-          return {
-            ...loc,
-            label: loc.title,
-            confirmPrompt: loc.confirm,
-            helpline: t.helpline,
-            secondaryHelpline: t.secondaryHelpline || null,
-          };
-        }
+      const loc = t?.locales?.[lang];
+      if (t && loc) {
+        return {
+          ...loc,
+          label: loc.title,
+          confirmPrompt: loc.confirm,
+          helpline: t.helpline,
+          secondaryHelpline: t.secondaryHelpline || null,
+        };
       }
     }
     const sit = this.knowledge[situation];
@@ -638,9 +636,17 @@ export class ConversationFlow {
     const [t1, t2] = pair;
     const l1 = (t1.locales?.[this.state.lang] || t1.locales?.en)?.title || t1.id;
     const l2 = (t2.locales?.[this.state.lang] || t2.locales?.en)?.title || t2.id;
-    const q = this.state.lang === 'en'
-      ? `Is this about ${l1}, or ${l2}?`
-      : `क्या आपकी बात "${l1}" के बारे में है, या "${l2}" के बारे में?`;
+    const CLARIFY = {
+      en: `Is this about ${l1}, or ${l2}?`,
+      hi: `क्या आपकी बात "${l1}" के बारे में है, या "${l2}" के बारे में?`,
+      mr: `हे "${l1}" बद्दल आहे का, की "${l2}" बद्दल?`,
+      ta: `இது "${l1}" பற்றியதா, அல்லது "${l2}" பற்றியதா?`,
+      te: `ఇది "${l1}" గురించా, లేదా "${l2}" గురించా?`,
+      bn: `এটা কি "${l1}" নিয়ে, নাকি "${l2}" নিয়ে?`,
+      kn: `ಇದು "${l1}" ಬಗ್ಗೆನಾ, ಅಥವಾ "${l2}" ಬಗ್ಗೆನಾ?`,
+      gu: `આ વાત "${l1}" વિશે છે, કે "${l2}" વિશે?`,
+    };
+    const q = CLARIFY[this.state.lang] || CLARIFY.en;
     await this.voice.speak(q, { lang: this.state.lang, rate: 0.9 });
     if (turnId !== this.state.turnId) return;
     if (this.state.handsFree) this.beginListening('yesno', turnId);
@@ -728,19 +734,40 @@ export class ConversationFlow {
     await this.presentAnswer(true, turn);
   }
 
+  formatDuration(slots, lang) {
+    const p = slots?.durationParts;
+    if (!p) return slots?.duration || null;
+    const UNITS = {
+      en: { months: p.value === 1 ? 'month' : 'months', weeks: p.value === 1 ? 'week' : 'weeks', days: p.value === 1 ? 'day' : 'days', years: p.value === 1 ? 'year' : 'years' },
+      hi: { months: 'महीने', weeks: 'हफ्ते', days: 'दिन', years: 'साल' },
+      mr: { months: 'महिने', weeks: 'आठवडे', days: 'दिवस', years: 'वर्षे' },
+      ta: { months: 'மாதங்கள்', weeks: 'வாரங்கள்', days: 'நாட்கள்', years: 'ஆண்டுகள்' },
+      te: { months: 'నెలలు', weeks: 'వారాలు', days: 'రోజులు', years: 'సంవత్సరాలు' },
+      bn: { months: 'মাস', weeks: 'সপ্তাহ', days: 'দিন', years: 'বছর' },
+      kn: { months: 'ತಿಂಗಳು', weeks: 'ವಾರಗಳು', days: 'ದಿನಗಳು', years: 'ವರ್ಷಗಳು' },
+      gu: { months: 'મહિના', weeks: 'અઠવાડિયા', days: 'દિવસ', years: 'વર્ષ' },
+    };
+    const unitLabel = (UNITS[lang] || UNITS.en)[p.unit] || p.unit;
+    return `${p.value} ${unitLabel}`;
+  }
+
   buildPersonalizedOpening() {
-    const { duration, amount } = this.state.slots || {};
-    if (!duration && !amount) return null;
-    if (this.state.lang === 'en') {
-      const parts = [];
-      if (duration) parts.push(`for ${duration}`);
-      if (amount) parts.push(`involving ${amount} rupees`);
-      return `You mentioned ${parts.join(' ')}. Keep a record of this clearly.`;
-    }
-    const parts = [];
-    if (duration) parts.push(`${duration} से`);
-    if (amount) parts.push(`${amount} रुपये के बारे में`);
-    return `आपने ${parts.join(' ')} बताया। इसका रिकॉर्ड संभाल कर रखें।`;
+    const slots = this.state.slots || {};
+    const dur = this.formatDuration(slots, this.state.lang);
+    const amt = slots.amount;
+    if (!dur && !amt) return null;
+
+    const TEMPLATES = {
+      en: () => `You mentioned ${[dur ? `for ${dur}` : '', amt ? `involving ${amt} rupees` : ''].filter(Boolean).join(' ')}. Keep a record of this clearly.`,
+      hi: () => `आपने ${[dur ? `${dur} से` : '', amt ? `${amt} रुपये के बारे में` : ''].filter(Boolean).join(' ')} बताया। इसका रिकॉर्ड संभाल कर रखें।`,
+      mr: () => `तुम्ही ${[dur ? `${dur} पासून` : '', amt ? `${amt} रुपयांबाबत` : ''].filter(Boolean).join(' ')} सांगितले. याची नोंद जपून ठेवा.`,
+      ta: () => `நீங்கள் ${[dur ? `${dur} ஆக` : '', amt ? `${amt} ரூபாய் பற்றி` : ''].filter(Boolean).join(' ')} சொன்னீர்கள். இதற்கான ஆதாரத்தை சேமித்து வையுங்கள்.`,
+      te: () => `మీరు ${[dur ? `${dur} నుండి` : '', amt ? `${amt} రూపాయల గురించి` : ''].filter(Boolean).join(' ')} చెప్పారు. దీనికి సంబంధించిన ఆధారాలను భద్రపరచండి.`,
+      bn: () => `আপনি ${[dur ? `${dur} ধরে` : '', amt ? `${amt} টাকার বিষয়ে` : ''].filter(Boolean).join(' ')} বলেছেন। এর প্রমাণ সংরক্ষণ করুন।`,
+      kn: () => `ನೀವು ${[dur ? `${dur} ದಿಂದ` : '', amt ? `${amt} ರೂಪಾಯಿ ಬಗ್ಗೆ` : ''].filter(Boolean).join(' ')} ಹೇಳಿದ್ದೀರಿ. ಇದರ ದಾಖಲೆಯನ್ನು ಜೋಪಾನವಾಗಿಡಿ.`,
+      gu: () => `તમે ${[dur ? `${dur} થી` : '', amt ? `${amt} રૂપિયા વિશે` : ''].filter(Boolean).join(' ')} જણાવ્યું. આનો રેકોર્ડ સાચવી રાખો.`,
+    };
+    return (TEMPLATES[this.state.lang] || TEMPLATES.hi)();
   }
 
   async presentAnswer(speakOut = true, turnId = this.state.turnId) {
@@ -758,7 +785,8 @@ export class ConversationFlow {
     }
 
     // Speak Your Rights for the specific topic (or pre-generated audio if general)
-    if (this.state.topicId && entry.rights?.length) {
+    const hasTopicLocale = Boolean(this.state.topicId && this.getTopic(this.state.topicId)?.locales?.[this.state.lang]);
+    if (hasTopicLocale && entry.rights?.length) {
       await this.voice.speak(entry.rights.slice(0, 2).join(' '), { lang: this.state.lang, rate: 0.9 });
     } else {
       this.audio?.preload([`${sit}.say`, `${sit}.next`], this.state.lang);
@@ -831,7 +859,8 @@ export class ConversationFlow {
     const entry = this.getEntry();
     if (!entry) return;
     const slotNote = [];
-    if (this.state.slots?.duration) slotNote.push(`⏱️ ${this.state.slots.duration}`);
+    const fmtDur = this.formatDuration(this.state.slots, this.state.lang);
+    if (fmtDur) slotNote.push(`⏱️ ${fmtDur}`);
     if (this.state.slots?.amount) slotNote.push(`₹ ${this.state.slots.amount}`);
 
     const text = [

@@ -7,6 +7,17 @@ import { AudioPlayer } from './audio.js';
 import { VoiceListener } from './listener.js';
 import { ConversationFlow, SITUATION_ICONS } from './flow.js';
 
+const ANSWER_LABELS = {
+  hi: { asked: 'आपका विषय', docs: 'कौन-से कागज़ / सबूत रखें', cost: 'खर्च / फीस', time: 'समय', askAnother: 'एक और सवाल पूछें', newProblem: 'नई समस्या', followPh: 'अगला सवाल पूछें (जैसे: कौन से कागज़? फ्री है?) या नई समस्या लिखें...', clarify: 'इनमें से कौन-सी बात सही है?' },
+  en: { asked: 'You asked about', docs: 'Documents / Proof to Keep', cost: 'Cost', time: 'Timing', askAnother: 'Ask another question', newProblem: 'New problem', followPh: 'Ask a follow-up (e.g. documents? free?) or a new problem...', clarify: 'Which one matches better?' },
+  mr: { asked: 'तुमचा विषय', docs: 'कोणती कागदपत्रे / पुरावे ठेवावेत', cost: 'खर्च / फी', time: 'वेळ', askAnother: 'अजून एक प्रश्न विचारा', newProblem: 'नवीन समस्या', followPh: 'पुढील प्रश्न विचारा (उदा. कागदपत्रे? मोफत आहे का?)...', clarify: 'यापैकी कोणती गोष्ट बरोबर आहे?' },
+  ta: { asked: 'உங்கள் தலைப்பு', docs: 'வைத்திருக்க வேண்டிய ஆவணங்கள்', cost: 'செலவு / கட்டணம்', time: 'நேரம்', askAnother: 'மற்றொரு கேள்வி கேளுங்கள்', newProblem: 'புதிய பிரச்சனை', followPh: 'அடுத்த கேள்வி கேளுங்கள்...', clarify: 'இதில் எது சரியானது?' },
+  te: { asked: 'మీ అంశం', docs: 'ఉంచవలసిన పత్రాలు / ఆధారాలు', cost: 'ఖర్చు / ఫీజు', time: 'సమయం', askAnother: 'మరో ప్రశ్న అడగండి', newProblem: 'కొత్త సమస్య', followPh: 'తదుపరి ప్రశ్న అడగండి...', clarify: 'వీటిలో ఏది సరైనది?' },
+  bn: { asked: 'আপনার বিষয়', docs: 'কী কী কাগজ / প্রমাণ রাখবেন', cost: 'খরচ / ফি', time: 'সময়', askAnother: 'আরও একটি প্রশ্ন করুন', newProblem: 'নতুন সমস্যা', followPh: 'পরবর্তী প্রশ্ন লিখুন...', clarify: 'এর মধ্যে কোনটি ঠিক?' },
+  kn: { asked: 'ನಿಮ್ಮ ವಿಷಯ', docs: 'ಇಡಬೇಕಾದ ದಾಖಲೆಗಳು / ಸಾಕ್ಷ್ಯ', cost: 'ವೆಚ್ಚ / ಶುಲ್ಕ', time: 'ಸಮಯ', askAnother: 'ಮತ್ತೊಂದು ಪ್ರಶ್ನೆ ಕೇಳಿ', newProblem: 'ಹೊಸ ಸಮಸ್ಯೆ', followPh: 'ಮುಂದಿನ ಪ್ರಶ್ನೆ ಕೇಳಿ...', clarify: 'ಇವುಗಳಲ್ಲಿ ಯಾವುದು ಸರಿ?' },
+  gu: { asked: 'તમારો વિષય', docs: 'કયા કાગળો / પુરાવા રાખવા', cost: 'ખર્ચ / ફી', time: 'સમય', askAnother: 'બીજો સવાલ પૂછો', newProblem: 'નવી સમસ્યા', followPh: 'આગળનો સવાલ પૂછો...', clarify: 'આમાંથી કઈ વાત સાચી છે?' },
+};
+
 const LISTEN_COPY = {
   hi: { done: 'हो गया (Done)', hint: 'आराम से बोलें। पूरा होने पर दबाएँ।', noisy: 'शोर वाली जगह', soft: 'कृपया फ़ोन के थोड़ा पास आकर बोलें।' },
   en: { done: 'Done', hint: 'Take your time. Tap when done.', noisy: 'Noisy place', soft: 'Please speak a little closer to the phone.' },
@@ -305,7 +316,8 @@ async function init() {
     const [t1, t2] = pair;
     const title1 = (t1?.locales?.[state.lang] || t1?.locales?.en)?.title || t1?.id || '';
     const title2 = (t2?.locales?.[state.lang] || t2?.locales?.en)?.title || t2?.id || '';
-    const heading = state.lang === 'en' ? 'Which one matches better?' : 'इनमें से कौन-सी बात सही है?';
+    const al = ANSWER_LABELS[state.lang] || ANSWER_LABELS.hi;
+    const heading = al.clarify;
 
     els.mainStage.innerHTML = `
       <section class="stage-card">
@@ -348,15 +360,14 @@ async function init() {
     const entry = flow.getEntry();
     if (!entry) return;
     const icon = SITUATION_ICONS[state.situation] || '⚖️';
-    const askedLabel = state.lang === 'en' ? 'You asked about' : 'आपका विषय';
-    const docsTitle = state.lang === 'en' ? 'Documents / Proof to Keep' : 'कौन-से कागज़ / सबूत रखें';
-    const costTitle = state.lang === 'en' ? 'Cost' : 'खर्च / फीस';
-    const timeTitle = state.lang === 'en' ? 'Timing' : 'समय';
-    const askAnotherLabel = state.lang === 'en' ? 'Ask another question' : 'एक और सवाल पूछें';
-    const newProblemLabel = state.lang === 'en' ? 'New problem' : 'नई समस्या';
-    const followPlaceholder = state.lang === 'en'
-      ? 'Ask a follow-up (e.g. documents? free?) or a new problem...'
-      : 'अगला सवाल पूछें (जैसे: कौन से कागज़? फ्री है?) या नई समस्या लिखें...';
+    const al = ANSWER_LABELS[state.lang] || ANSWER_LABELS.hi;
+    const askedLabel = al.asked;
+    const docsTitle = al.docs;
+    const costTitle = al.cost;
+    const timeTitle = al.time;
+    const askAnotherLabel = al.askAnother;
+    const newProblemLabel = al.newProblem;
+    const followPlaceholder = al.followPh;
 
     const focusedCard = state.focusedField === 'documents' && entry.documents
       ? `<section class="stage-card" style="border:2px solid var(--primary);">

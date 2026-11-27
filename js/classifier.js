@@ -127,32 +127,49 @@ const NUMBER_WORDS = {
   hazaar: 1000, hajar: 1000, thousand: 1000, 'हज़ार': 1000, 'हजार': 1000,
 };
 
+export function normalizeDurationUnit(rawUnit) {
+  const u = String(rawUnit || '').toLowerCase();
+  if (/^(mahine|mahina|month|months)$/.test(u) || u === 'महीने' || u === 'महिने') return 'months';
+  if (/^(hafte|hafta|week|weeks)$/.test(u) || u === 'हफ्ते') return 'weeks';
+  if (/^(din|day|days)$/.test(u) || u === 'दिन' || u === 'दिवस') return 'days';
+  if (/^(saal|year|years)$/.test(u) || u === 'साल' || u === 'वर्ष') return 'years';
+  return 'months';
+}
+
 export function extractDurationOrAmount(text) {
   const norm = normalizeText(text);
   const tokens = norm.split(' ');
   let amount = null;
   let duration = null;
+  let durationParts = null;
 
-  // Match digits + unit
-  const digitDur = norm.match(/(\d+)\s*(mahine|mahina|month|months|hafte|hafta|week|weeks|din|day|days|saal|year|years|saal|year|years|महीने|हफ्ते|दिन|साल)/);
+  const digitDur = norm.match(/(\d+(?:\.\d+)?)\s*(mahine|mahina|month|months|hafte|hafta|week|weeks|din|day|days|saal|year|years|महीने|हफ्ते|दिन|साल)/);
   if (digitDur) {
     duration = `${digitDur[1]} ${digitDur[2]}`;
+    durationParts = { value: Number(digitDur[1]), unit: normalizeDurationUnit(digitDur[2]) };
   }
 
-  // Word numbers + duration unit
   for (let i = 0; i < tokens.length; i++) {
-    const val = NUMBER_WORDS[tokens[i]];
+    let val = NUMBER_WORDS[tokens[i]];
+    if (tokens[i] === 'saade' || tokens[i] === 'साढ़े') {
+      const base = NUMBER_WORDS[tokens[i + 1]];
+      if (base) {
+        val = base + 0.5;
+        i += 1;
+      }
+    }
     if (val && tokens[i + 1]) {
       const next = tokens[i + 1];
-      if (/^(mahine|mahina|month|months|hafte|week|weeks|din|day|days|saal|year|years|महीने|साल|दिन)$/.test(next)) {
+      if (/^(mahine|mahina|month|months|hafte|hafta|week|weeks|din|day|days|saal|year|years)$/.test(next) || next === 'महीने' || next === 'दिन' || next === 'साल') {
         duration = `${val} ${next}`;
-      } else if (/^(hazaar|hajar|thousand|sau|hundred|हज़ार|हजार|सौ)$/.test(next)) {
+        durationParts = { value: val, unit: normalizeDurationUnit(next) };
+      } else if (/^(hazaar|hajar|thousand|sau|hundred)$/.test(next) || next === 'हज़ार' || next === 'हजार' || next === 'सौ') {
         amount = val * NUMBER_WORDS[next];
       }
     }
   }
 
-  return { duration, amount };
+  return { duration, durationParts, amount };
 }
 
 export function detectDanger(text) {
@@ -264,7 +281,7 @@ export function detectQuestionType(text) {
 
 export function extractSlots(text) {
   const norm = normalizeText(text);
-  const { duration, amount } = extractDurationOrAmount(norm);
+  const { duration, durationParts, amount } = extractDurationOrAmount(norm);
   let who = null;
   for (const item of WHO_PATTERNS) {
     if (item.words.some((w) => norm.includes(w))) {
@@ -272,7 +289,7 @@ export function extractSlots(text) {
       break;
     }
   }
-  return { duration, amount, who };
+  return { duration, durationParts, amount, who };
 }
 
 export function classifyTopic(text, topics = []) {
