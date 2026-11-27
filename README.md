@@ -60,7 +60,9 @@ npx serve .
 python3 -m http.server 8080
 ```
 
-Then open `http://localhost:8080` (or `http://localhost:8080/?demo=1` to open with the Demo Mode simulator visible, or `?audiocheck=1` to see any missing audio files).
+Then open `http://localhost:3000` (or `http://localhost:3000/?demo=1` to open with the Demo Mode simulator visible, or `?audiocheck=1` to see any missing audio files).
+
+> **Microphone & Secure Context Note:** Browsers allow microphone access (`SpeechRecognition` & Web Audio API) only on `http://localhost` or over `HTTPS`. Judges running locally via Docker should open **`http://localhost:3000`** (not `http://127.0.0.1:3000` or a plain LAN IP).
 
 ## Generate the audio
 Haq Bolo plays pre-generated natural neural voice MP3s from `/audio/<lang>/<id>.mp3` via `js/audio.js`, falling back cleanly to tuned `speechSynthesis` when offline or when a file is not present.
