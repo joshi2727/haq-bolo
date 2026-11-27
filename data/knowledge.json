@@ -34,5 +34,145 @@
         "label": "15100 — Free Legal Aid (NALSA)"
       }
     }
+  },
+  "police": {
+    "hi": {
+      "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+      "label": "पुलिस ने रोका या हिरासत में लिया",
+      "confirmPrompt": "आप कह रहे हैं कि पुलिस ने आपको रोका है या हिरासत में लिया है। क्या यह सही है?",
+      "rights": [
+        "गिरफ्तारी या हिरासत में लेने पर पुलिस को आपको इसका कारण बताना ज़रूरी है।",
+        "आपको अपने परिवार के किसी सदस्य या दोस्त को इसकी खबर देने का पूरा अधिकार है।",
+        "गिरफ्तारी के 24 घंटे के अंदर आपको मजिस्ट्रेट के सामने पेश करना ज़रूरी है।",
+        "आपको वकील मांगने का अधिकार है — अगर पैसे नहीं हैं तो 15100 पर मुफ़्त कानूनी मदद मिलती है।"
+      ],
+      "whatToSay": "सर, कृपया मुझे बताइए कि मुझे किस कारण से रोका गया है। मुझे अपने परिवार को सूचना देने और वकील से बात करने का अधिकार है।",
+      "nextStep": "शांत रहें और किसी भी खाली कागज़ पर साइन न करें। तुरंत अपने परिवार को जगह बताएं और 15100 (या इमरजेंसी में 112) पर कॉल करें।",
+      "helpline": {
+        "number": "15100",
+        "label": "15100 — मुफ़्त कानूनी मदद (NALSA)"
+      }
+    },
+    "en": {
+      "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+      "label": "Police Stop or Detention",
+      "confirmPrompt": "You are saying the police have stopped or detained you. Is that right?",
+      "rights": [
+        "Police must tell you the reason for your arrest or detention.",
+        "You have the right to inform a family member or friend.",
+        "You must be produced before a magistrate within 24 hours of arrest.",
+        "You have the right to a lawyer, and free legal aid is available via 15100."
+      ],
+      "whatToSay": "Sir, please tell me the reason I am being stopped. I have the right to inform my family and speak to a lawyer.",
+      "nextStep": "Stay calm and do not sign any blank papers. Inform your family of your location and call 15100 for free legal aid (or 112 in emergency).",
+      "helpline": {
+        "number": "15100",
+        "label": "15100 — Free Legal Aid (NALSA)"
+      }
+    }
+  },
+  "landlord": {
+    "hi": {
+      "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+      "label": "मकान मालिक / किराया / डिपॉज़िट",
+      "confirmPrompt": "आप कह रहे हैं कि मकान मालिक ज़बरदस्ती घर खाली करा रहा है या डिपॉज़िट नहीं दे रहा। क्या यह सही है?",
+      "rights": [
+        "मकान मालिक बिना कानूनी प्रक्रिया के आपको ज़बरदस्ती बाहर नहीं निकाल सकता, और न ही बिजली-पानी काट सकता है।",
+        "सिक्योरिटी डिपॉज़िट और नोटिस पीरियड आपके रेंट एग्रीमेंट और राज्य के किराया कानून के अनुसार होते हैं।",
+        "किराए और डिपॉज़िट की रसीद या UPI/बैंक ट्रांज़ैक्शन का सबूत हमेशा संभाल कर रखें।"
+      ],
+      "whatToSay": "कृपया बिना सही नोटिस और कानूनी प्रक्रिया के घर खाली करने का दबाव न डालें। एग्रीमेंट के हिसाब से मेरा डिपॉज़िट और समय मिलना चाहिए।",
+      "nextStep": "मकान मालिक को लिखकर (WhatsApp/SMS) रसीद और नोटिस के लिए कहें। ज़बरदस्ती होने पर 15100 पर मुफ़्त कानूनी मदद लें या इमरजेंसी में 112 पर कॉल करें।",
+      "helpline": {
+        "number": "15100",
+        "label": "15100 — मुफ़्त कानूनी मदद (NALSA)"
+      }
+    },
+    "en": {
+      "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+      "label": "Landlord Eviction or Deposit",
+      "confirmPrompt": "You are saying your landlord is forcing you out or withholding your deposit. Is that right?",
+      "rights": [
+        "A landlord cannot throw you out by force or cut electricity and water without legal process.",
+        "Security deposit and notice period follow your rent agreement or state rent law.",
+        "Always ask for rent receipts and keep UPI/bank payment records safe."
+      ],
+      "whatToSay": "Please do not force eviction without proper written notice and legal process. My deposit and notice period must follow our agreement.",
+      "nextStep": "Send a written message asking for your deposit or proper notice. If threatened, call 112; for legal help, call 15100.",
+      "helpline": {
+        "number": "15100",
+        "label": "15100 — Free Legal Aid (NALSA)"
+      }
+    }
+  },
+  "fraud": {
+    "hi": {
+      "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+      "label": "UPI / ऑनलाइन या ग्राहक धोखाधड़ी",
+      "confirmPrompt": "आप कह रहे हैं कि आपके साथ UPI, ऑनलाइन या खरीदारी में धोखाधड़ी हुई है। क्या यह सही है?",
+      "rights": [
+        "ऑनलाइन या UPI फ्रॉड में जितनी जल्दी 1930 पर रिपोर्ट करेंगे, पैसे फ्रीज़ होकर वापस मिलने की संभावना उतनी ज़्यादा होती है।",
+        "आप cybercrime.gov.in पर भी ऑनलाइन शिकायत दर्ज कर सकते हैं।",
+        "खराब सामान या गलत सेवा के लिए आप 1915 (National Consumer Helpline) या e-Daakhil पोर्टल पर शिकायत कर सकते हैं।"
+      ],
+      "whatToSay": "मेरे खाते से बिना अनुमति के पैसे कटे हैं। कृपया तुरंत मेरा अकाउंट/UPI ब्लॉक करें और इस ट्रांज़ैक्शन की शिकायत दर्ज करें।",
+      "nextStep": "तुरंत अपने बैंक को कॉल करके अकाउंट/कार्ड ब्लॉक कराएं, स्क्रीनशॉट और ट्रांज़ैक्शन ID संभालें, और अभी 1930 पर कॉल करें।",
+      "helpline": {
+        "number": "1930",
+        "label": "1930 — साइबर फ्रॉड हेल्पलाइन (उपभोक्ता: 1915)"
+      }
+    },
+    "en": {
+      "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+      "label": "UPI, Cyber, or Consumer Fraud",
+      "confirmPrompt": "You are saying you faced UPI/online fraud or a consumer issue. Is that right?",
+      "rights": [
+        "In UPI or online fraud, reporting immediately on 1930 helps freeze and recover the money.",
+        "You can also file a complaint on cybercrime.gov.in.",
+        "For faulty goods or bad service, you can complain on 1915 (National Consumer Helpline) or e-Daakhil."
+      ],
+      "whatToSay": "Money was deducted from my account fraudulently. Please block my UPI/card immediately and register my complaint.",
+      "nextStep": "Call your bank immediately to block your account, save screenshots and transaction IDs, and dial 1930 right away.",
+      "helpline": {
+        "number": "1930",
+        "label": "1930 — Cyber Fraud Helpline (Consumer: 1915)"
+      }
+    }
+  },
+  "harassment": {
+    "hi": {
+      "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+      "label": "घरेलू हिंसा या कार्यस्थल पर उत्पीड़न",
+      "confirmPrompt": "आप कह रहे हैं कि घर या काम की जगह पर आपके साथ मारपीट या उत्पीड़न हो रहा है। क्या यह सही है?",
+      "rights": [
+        "अगर आप अभी खतरे में हैं तो तुरंत 112 पर कॉल करें; महिलाओं की मदद के लिए 181 हेल्पलाइन 24 घंटे उपलब्ध है।",
+        "घरेलू हिंसा कानून (Domestic Violence Act) के तहत आप प्रोटेक्शन ऑफिसर (Protection Officer) से मदद ले सकती हैं।",
+        "काम की जगह पर उत्पीड़न की शिकायत कंपनी की Internal Committee (ICC) में की जा सकती है।",
+        "बच्चों से जुड़ी किसी भी समस्या के लिए 1098 (चाइल्ड हेल्पलाइन) पर कॉल करें।"
+      ],
+      "whatToSay": "मैं सुरक्षित नहीं हूँ और मुझे तुरंत मदद चाहिए। कृपया मेरी शिकायत दर्ज करें और मुझे प्रोटेक्शन या सहायता उपलब्ध कराएं।",
+      "nextStep": "चोट, मैसेज या कॉल के सबूत किसी भरोसेमंद जगह पर संभाल कर रखें और अभी 181 (या खतरे में 112) पर कॉल करें।",
+      "helpline": {
+        "number": "181",
+        "label": "181 — महिला हेल्पलाइन (खतरे में 112)"
+      }
+    },
+    "en": {
+      "_verify": "// TODO_VERIFY — check legal facts and helpline numbers before submission",
+      "label": "Harassment or Domestic Violence",
+      "confirmPrompt": "You are saying you are facing domestic violence or workplace harassment. Is that right?",
+      "rights": [
+        "If you are in immediate danger, call 112; women can also call the 181 helpline anytime.",
+        "Under the Domestic Violence Act, you can approach a Protection Officer for safety and support.",
+        "Workplace harassment can be reported to your organization's Internal Committee.",
+        "For any child-related emergency or abuse, call Childline at 1098."
+      ],
+      "whatToSay": "I am not safe and I need immediate help. Please register my complaint and connect me to protection support.",
+      "nextStep": "Keep photos, messages, or medical records in a safe place and call 181 right now (or 112 if in danger).",
+      "helpline": {
+        "number": "181",
+        "label": "181 — Women Helpline (Emergency: 112)"
+      }
+    }
   }
 }

@@ -37,7 +37,31 @@ const SITUATION_KEYWORDS = {
     'mazdoori', 'majdoori', 'majduri', 'thekedaar', 'thekedar', 'contractor',
     'malik', 'maalik', 'seth', 'vetan', 'kamai', 'wages', 'wage', 'unpaid',
     'pay', 'hold', 'cut', 'katti', 'kaat', 'bonus', 'overtime', 'diwali',
-    'पगार', 'तनख्वाह', 'मजदूरी', 'मज़दूरी', 'ठेकेदार', 'मालिक', 'पैसे', 'सैलरी', 'वेतन'
+    'पगार', 'तनख्वाह', 'मजदूरी', 'मज़दूरी', 'ठेकेदार', 'मालिक', 'सैलरी', 'वेतन'
+  ],
+  police: [
+    'police', 'thana', 'thaana', 'chowki', 'daroga', 'hawaldar', 'constable',
+    'arrest', 'giraftar', 'giraftaar', 'hirasat', 'detain', 'roka', 'rok',
+    'challan', 'lockup', 'fir', 'paper', 'sign', 'blank',
+    'पुलिस', 'थाना', 'चौकी', 'गिरफ्तार', 'हिरासत', 'रोका', 'लॉकअप'
+  ],
+  landlord: [
+    'landlord', 'makan', 'makaan', 'malik', 'kiraya', 'kirayedar', 'rent',
+    'deposit', 'security', 'evict', 'eviction', 'khali', 'khaali', 'ghar',
+    'room', 'kamra', 'bijli', 'paani', 'electricity', 'water', 'notice',
+    'मकान', 'किराया', 'किराएदार', 'डिपॉजिट', 'खाली', 'घर', 'कमरा', 'बिजली'
+  ],
+  fraud: [
+    'upi', 'gpay', 'phonepe', 'paytm', 'fraud', 'scam', 'dhokha', 'dhoka',
+    'kat gaye', 'kat gaya', 'deducted', 'otp', 'link', 'bank', 'account',
+    'cyber', 'online', 'refund', 'defective', 'faulty', 'consumer', 'kharab',
+    'नकली', 'धोखा', 'धोखाधड़ी', 'ठगी', 'बैंक', 'खाते', 'ऑनलाइन', 'यूपीआई'
+  ],
+  harassment: [
+    'maarpeet', 'marpeet', 'domestic', 'violence', 'husband', 'pati', 'sasural',
+    'harass', 'harassment', 'chedchad', 'chhedchhad', 'workplace', 'boss',
+    'abuse', 'galat', 'badtameezi', 'safety', 'woman', 'mahila', 'child',
+    'मारपीट', 'घरेलू', 'हिंसा', 'उत्पीड़न', 'छेड़छाड़', 'पति', 'महिला'
   ],
 };
 
@@ -53,9 +77,9 @@ const NO_WORDS = [
 ];
 
 const DANGER_WORDS = [
-  'bachao', 'help', 'madad', 'marta', 'maarta', 'maar', 'maarpeet', 'peet',
-  'threat', 'dhamki', 'band kar', 'locked', 'violence', 'attack', 'gun', 'knife',
-  'बचाओ', 'मदद', 'मारता', 'मारपीट', 'धमकी', 'बंद कर'
+  'bachao', 'help', 'madad', 'marta hai', 'maarta hai', 'band kar diya',
+  'locked me', 'threat', 'dhamki', 'attack', 'gun', 'knife',
+  'बचाओ', 'मदद', 'मारता है', 'धमकी', 'बंद कर दिया'
 ];
 
 const COMMAND_PATTERNS = [
