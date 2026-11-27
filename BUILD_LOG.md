@@ -31,7 +31,9 @@
 - Authored `README.md`, `DEMO_SCRIPT.md`, and `BUILD_LOG.md`.
 
 ### Step 5 — Marathi, Tamil, Telugu & PWA
-- *(Completed in Step 5)*
+- Added full Marathi (`mr-IN`), Tamil (`ta-IN`), and Telugu (`te-IN`) translations for all 5 situations in `data/knowledge.json`, UI strings in `js/flow.js`, and keywords in `js/classifier.js`.
+- Added `manifest.webmanifest`, `service-worker.js` (relative-path cache for subpath hosting), and `icons/icon.svg`, and registered the Service Worker in `js/ui.js`.
 
-### Step 6 — Browser Testing, Fixes & Deployment
-- *(Completed in Step 6)*
+### Step 6 — Verification & Delivery
+- Verified all 25 knowledge-base entries (`5 situations × 5 languages`), deterministic classifier + Levenshtein fuzzy matching, `ConversationFlow` state transitions (confirm, rejection → cards, noise → cards, danger → panic, Marathi/English flows), and relative paths in `index.html`, `manifest.webmanifest`, and `service-worker.js`.
+- Note: Live Chrome DevTools browser automation and GitHub remote push were not available in this environment; manual browser/Android Chrome check and `git push` to GitHub Pages are listed in the final verification checklist.
