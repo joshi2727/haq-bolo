@@ -19,6 +19,7 @@ export class AudioPlayer {
     this.audio.preload = 'auto';
     this.unlocked = false;
     this.playToken = 0;
+    this.seqToken = 0;
     this.rate = 1.0;
     this.preloadCache = new Map();
   }
@@ -96,8 +97,11 @@ export class AudioPlayer {
     }
   }
 
-  stop() {
+  stop(cancelSequence = true) {
     this.playToken += 1;
+    if (cancelSequence) {
+      this.seqToken += 1;
+    }
     try {
       this.audio.pause();
       this.audio.removeAttribute('src');
@@ -106,15 +110,16 @@ export class AudioPlayer {
       // ignore
     }
     this.voice.stopSpeaking();
+    this.cb.onSpeakEnd();
   }
 
   /**
    * Play pre-generated MP3 for `id` in `lang`, falling back to tuned speechSynthesis.
    * Resolves when playback ends. Never throws.
    */
-  async speak(id, { lang = 'hi', rate = this.rate, volume = 1.0, fallbackText = null } = {}) {
+  async speak(id, { lang = 'hi', rate = this.rate, volume = 1.0, fallbackText = null, _fromSequence = false } = {}) {
     this.voice.stopListening();
-    this.stop();
+    this.stop(!_fromSequence);
 
     const token = this.playToken;
     const strObj = this.lookupString(id, lang);
@@ -190,12 +195,13 @@ export class AudioPlayer {
    * Speak multiple string IDs sequentially with a natural pause between them.
    */
   async speakSequence(ids, { lang = 'hi', gapMs = 300, rate = this.rate, volume = 1.0 } = {}) {
-    const startToken = this.playToken + 1;
+    const seqId = ++this.seqToken;
     this.preload(ids.slice(1), lang);
 
     for (let i = 0; i < ids.length; i += 1) {
-      await this.speak(ids[i], { lang, rate, volume });
-      if (i === 0 && this.playToken !== startToken) return;
+      if (seqId !== this.seqToken) return;
+      await this.speak(ids[i], { lang, rate, volume, _fromSequence: true });
+      if (seqId !== this.seqToken) return;
       if (i < ids.length - 1) {
         await new Promise((r) => setTimeout(r, gapMs));
       }

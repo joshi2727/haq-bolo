@@ -51,9 +51,12 @@
 
     <!-- Live Captions Box (shows what the app is speaking) -->
     <section id="captionsBox" class="captions-box" aria-live="polite" aria-label="Spoken Captions">
-      <div class="captions-tag">
-        <span class="speaker-dot" id="speakerDot"></span>
-        <span id="captionsTagText">Haq Bolo</span>
+      <div class="captions-tag" style="justify-content:space-between;">
+        <span style="display:flex;align-items:center;gap:8px;">
+          <span class="speaker-dot" id="speakerDot"></span>
+          <span id="captionsTagText">Haq Bolo</span>
+        </span>
+        <button id="stopAudioBtn" class="hidden" type="button" style="background:rgba(255,255,235,0.18);color:#ffffeb;border:1px solid rgba(255,255,235,0.35);border-radius:9999px;padding:4px 10px;font-size:12px;font-weight:600;cursor:pointer;">⏹ Stop</button>
       </div>
       <p id="captionsText" class="captions-text">नमस्ते। बताइए क्या हुआ?</p>
     </section>

@@ -40,6 +40,7 @@ async function init() {
     captionsBox: document.getElementById('captionsBox'),
     captionsText: document.getElementById('captionsText'),
     captionsToggleBtn: document.getElementById('captionsToggleBtn'),
+    stopAudioBtn: document.getElementById('stopAudioBtn'),
     speakerDot: document.getElementById('speakerDot'),
     noticeBanner: document.getElementById('noticeBanner'),
     panicBtn: document.getElementById('panicBtn'),
@@ -61,10 +62,12 @@ async function init() {
   const voice = new VoiceEngine({
     onSpeakStart: (text) => {
       els.speakerDot.classList.add('speaking');
+      els.stopAudioBtn?.classList.remove('hidden');
       els.captionsText.textContent = text;
     },
     onSpeakEnd: () => {
       els.speakerDot.classList.remove('speaking');
+      els.stopAudioBtn?.classList.add('hidden');
     },
     onListenStart: () => {
       render(flow.state);
@@ -111,11 +114,17 @@ async function init() {
     voiceFallback: voice,
     onSpeakStart: (text) => {
       els.speakerDot.classList.add('speaking');
+      els.stopAudioBtn?.classList.remove('hidden');
       els.captionsText.textContent = text;
     },
     onSpeakEnd: () => {
       els.speakerDot.classList.remove('speaking');
+      els.stopAudioBtn?.classList.add('hidden');
     },
+  });
+
+  els.stopAudioBtn?.addEventListener('click', () => {
+    audio.stop(true);
   });
 
   let debugBox = null;
@@ -315,7 +324,10 @@ async function init() {
       </section>
 
       <section class="stage-card">
-        <h3 class="stage-title">⚖️ ${escapeHtml(flow.t('rightsTitle'))}</h3>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <h3 class="stage-title">⚖️ ${escapeHtml(flow.t('rightsTitle'))}</h3>
+          <button id="playRightsBtn" class="pill-btn pill-outline" type="button" style="min-height:38px;padding:6px 12px;font-size:13px;">🔊</button>
+        </div>
         <ul class="rights-list">
           ${entry.rights.map((r) => `<li>${escapeHtml(r)}</li>`).join('')}
         </ul>
@@ -330,7 +342,10 @@ async function init() {
       </section>
 
       <section class="stage-card">
-        <h3 class="stage-title">📞 ${escapeHtml(flow.t('nextTitle'))}</h3>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <h3 class="stage-title">📞 ${escapeHtml(flow.t('nextTitle'))}</h3>
+          <button id="playNextBtn" class="pill-btn pill-outline" type="button" style="min-height:38px;padding:6px 12px;font-size:13px;">🔊</button>
+        </div>
         <p style="margin:0;color:var(--body);">${escapeHtml(entry.nextStep)}</p>
         <a class="big-action-btn call-btn" href="tel:${escapeHtml(entry.helpline.number)}">
           📞 ${escapeHtml(flow.t('talkToPersonBtn'))} — ${escapeHtml(entry.helpline.label)}
@@ -355,6 +370,14 @@ async function init() {
       </section>
     `;
 
+    document.getElementById('playRightsBtn').addEventListener('click', () => {
+      audio.unlock();
+      audio.speak(`${state.situation}.rights`, { lang: state.lang });
+    });
+    document.getElementById('playNextBtn').addEventListener('click', () => {
+      audio.unlock();
+      audio.speak(`${state.situation}.next`, { lang: state.lang });
+    });
     document.getElementById('sayItForMeBtn').addEventListener('click', () => {
       openSayItModal(entry.whatToSay);
     });
