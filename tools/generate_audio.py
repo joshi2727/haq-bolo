@@ -39,6 +39,9 @@ EDGE_VOICES = {
     "gu": "gu-IN-DhwaniNeural",
 }
 EDGE_RATE = "-8%"
+EDGE_RATE_BY_LANG = {
+    "gu": "+0%",  # gu-IN-DhwaniNeural sounds most natural at default speed
+}
 EDGE_PITCH = "+0Hz"
 
 # Optional ElevenLabs provider (key MUST come from environment variable)
@@ -79,13 +82,13 @@ def collect_strings(data: dict, target_langs: list[str]) -> dict[str, dict[str, 
     return result
 
 
-async def synth_edge_tts(spoken: str, voice: str, out_mp3: Path) -> None:
+async def synth_edge_tts(spoken: str, voice: str, out_mp3: Path, rate: str = EDGE_RATE) -> None:
     import edge_tts
 
     communicate = edge_tts.Communicate(
         text=spoken,
         voice=voice,
-        rate=EDGE_RATE,
+        rate=rate,
         pitch=EDGE_PITCH,
     )
     await communicate.save(str(out_mp3))
@@ -172,7 +175,8 @@ async def generate_for_language(lang: str, strings: dict[str, str], manifest: di
 
             raw_path = tmp / f"{sid}.raw.mp3"
             if PROVIDER == "edge-tts":
-                await synth_edge_tts(spoken, voice, raw_path)
+                lang_rate = EDGE_RATE_BY_LANG.get(lang, EDGE_RATE)
+                await synth_edge_tts(spoken, voice, raw_path, rate=lang_rate)
             elif PROVIDER == "elevenlabs":
                 synth_elevenlabs(spoken, raw_path)
             else:

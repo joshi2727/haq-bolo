@@ -1132,7 +1132,7 @@
     "wages.next": {
       "file": "./audio/gu/wages.next.mp3",
       "duration": null,
-      "hash": "e3b0a0c905faf88c"
+      "hash": "ff2a235e87f217f6"
     },
     "police.confirm": {
       "file": "./audio/gu/police.confirm.mp3",
@@ -1177,17 +1177,17 @@
     "fraud.confirm": {
       "file": "./audio/gu/fraud.confirm.mp3",
       "duration": null,
-      "hash": "600a603eec4b93e1"
+      "hash": "737744d98e3c3ed2"
     },
     "fraud.rights": {
       "file": "./audio/gu/fraud.rights.mp3",
       "duration": null,
-      "hash": "b4af4c8bbd5684ea"
+      "hash": "eea5af301c0497e1"
     },
     "fraud.say": {
       "file": "./audio/gu/fraud.say.mp3",
       "duration": null,
-      "hash": "510604f4b0596169"
+      "hash": "8b494cffa823b08b"
     },
     "fraud.next": {
       "file": "./audio/gu/fraud.next.mp3",
@@ -1202,7 +1202,7 @@
     "harassment.rights": {
       "file": "./audio/gu/harassment.rights.mp3",
       "duration": null,
-      "hash": "fac2316c494a94bc"
+      "hash": "d5824751c97e001a"
     },
     "harassment.say": {
       "file": "./audio/gu/harassment.say.mp3",

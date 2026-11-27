@@ -1,5 +1,5 @@
-const CACHE_NAME = 'haq-bolo-v7';
-const AUDIO_CACHE = 'haq-bolo-audio-v2';
+const CACHE_NAME = 'haq-bolo-v8';
+const AUDIO_CACHE = 'haq-bolo-audio-v3';
 const ASSETS = [
   './',
   './index.html',
