@@ -97,6 +97,8 @@ const DANGER_WORDS = [
 ];
 
 const COMMAND_PATTERNS = [
+  { cmd: 'say', words: ['what to say', 'kya bolu', 'kya bolna', 'kya bole', 'bolna hai', 'क्या बोलें', 'क्या बोलूं', 'काय बोलावे'] },
+  { cmd: 'next', words: ['what to do', 'what should i do', 'now what', 'next step', 'aage kya', 'ab kya', 'kya karu', 'kya kare', 'आगे क्या', 'अब क्या', 'क्या करूं', 'पुढे काय'] },
   { cmd: 'repeat', words: ['repeat', 'phir se', 'fir se', 'dobara', 'again', 'फिर से', 'दोबारा'] },
   { cmd: 'slow', words: ['slow', 'slowly', 'dheere', 'dhire', 'aram se', 'धीरे'] },
   { cmd: 'call', words: ['call', 'phone', 'dial', 'कॉल', 'फोन'] },

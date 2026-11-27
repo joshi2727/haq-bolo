@@ -621,17 +621,27 @@ export class ConversationFlow {
     this.setState({ screen: 'answer' });
     if (!speakOut) return;
 
-    await this.audio.speakSequence(
-      [`${sit}.rights`, `${sit}.say`, `${sit}.next`],
-      { lang: this.state.lang, gapMs: 300 }
-    );
+    // Speak only Your Rights automatically; user can ask or tap for What to Say / What to Do Next
+    this.audio?.preload([`${sit}.say`, `${sit}.next`], this.state.lang);
+    await this.speakId(`${sit}.rights`);
     if (this.state.handsFree && this.state.screen === 'answer') {
       this.beginListening('yesno');
     }
   }
 
   async handleVoiceCommand(cmd) {
-    if (cmd === 'repeat') {
+    const sit = this.state.situation;
+    if (cmd === 'say' && sit) {
+      await this.speakId(`${sit}.say`);
+      if (this.state.handsFree && this.state.screen === 'answer') {
+        this.beginListening('yesno');
+      }
+    } else if (cmd === 'next' && sit) {
+      await this.speakId(`${sit}.next`);
+      if (this.state.handsFree && this.state.screen === 'answer') {
+        this.beginListening('yesno');
+      }
+    } else if (cmd === 'repeat') {
       await this.presentAnswer(true);
     } else if (cmd === 'slow') {
       const slow = !this.state.slowMode;
