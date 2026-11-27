@@ -37,31 +37,39 @@ const SITUATION_KEYWORDS = {
     'mazdoori', 'majdoori', 'majduri', 'thekedaar', 'thekedar', 'contractor',
     'malik', 'maalik', 'seth', 'vetan', 'kamai', 'wages', 'wage', 'unpaid',
     'pay', 'hold', 'cut', 'katti', 'kaat', 'bonus', 'overtime', 'diwali',
-    'पगार', 'तनख्वाह', 'मजदूरी', 'मज़दूरी', 'ठेकेदार', 'मालिक', 'सैलरी', 'वेतन'
+    'sambalam', 'kooli', 'jeetham', 'पगार', 'तनख्वाह', 'मजदूरी', 'मज़दूरी',
+    'मजुरी', 'ठेकेदार', 'मालिक', 'सैलरी', 'वेतन', 'संबलम', 'சம்பளம்', 'கூலி', 'జీతం', 'కూలీ'
   ],
   police: [
     'police', 'thana', 'thaana', 'chowki', 'daroga', 'hawaldar', 'constable',
     'arrest', 'giraftar', 'giraftaar', 'hirasat', 'detain', 'roka', 'rok',
-    'challan', 'lockup', 'fir', 'paper', 'sign', 'blank',
-    'पुलिस', 'थाना', 'चौकी', 'गिरफ्तार', 'हिरासत', 'रोका', 'लॉकअप'
+    'challan', 'lockup', 'fir', 'paper', 'sign', 'blank', 'kaval', 'polisu',
+    'पुलिस', 'थाना', 'चौकी', 'गिरफ्तार', 'हिरासत', 'रोका', 'लॉकअप', 'पोलीस',
+    'போலீஸ்', 'காவல்துறை', 'పోలీసు', 'అరెస్ట్'
   ],
   landlord: [
     'landlord', 'makan', 'makaan', 'malik', 'kiraya', 'kirayedar', 'rent',
     'deposit', 'security', 'evict', 'eviction', 'khali', 'khaali', 'ghar',
     'room', 'kamra', 'bijli', 'paani', 'electricity', 'water', 'notice',
-    'मकान', 'किराया', 'किराएदार', 'डिपॉजिट', 'खाली', 'घर', 'कमरा', 'बिजली'
+    'bhade', 'gharmalak', 'vaadagai', 'addee', 'illu',
+    'मकान', 'किराया', 'किराएदार', 'डिपॉजिट', 'खाली', 'घर', 'कमरा', 'बिजली',
+    'घरमालक', 'भाडे', 'वाडगै', 'வாடகை', 'வீடு', 'అద్దె', 'ఇల్లు'
   ],
   fraud: [
     'upi', 'gpay', 'phonepe', 'paytm', 'fraud', 'scam', 'dhokha', 'dhoka',
     'kat gaye', 'kat gaya', 'deducted', 'otp', 'link', 'bank', 'account',
     'cyber', 'online', 'refund', 'defective', 'faulty', 'consumer', 'kharab',
-    'नकली', 'धोखा', 'धोखाधड़ी', 'ठगी', 'बैंक', 'खाते', 'ऑनलाइन', 'यूपीआई'
+    'fasavnuk', 'mosadi', 'mosam',
+    'नकली', 'धोखा', 'धोखाधड़ी', 'ठगी', 'बैंक', 'खाते', 'ऑनलाइन', 'यूपीआई',
+    'फसवणूक', 'मोसडी', 'மோசடி', 'வங்கி', 'మోసం', 'బ్యాంక్'
   ],
   harassment: [
     'maarpeet', 'marpeet', 'domestic', 'violence', 'husband', 'pati', 'sasural',
     'harass', 'harassment', 'chedchad', 'chhedchhad', 'workplace', 'boss',
     'abuse', 'galat', 'badtameezi', 'safety', 'woman', 'mahila', 'child',
-    'मारपीट', 'घरेलू', 'हिंसा', 'उत्पीड़न', 'छेड़छाड़', 'पति', 'महिला'
+    'marahan', 'chhal', 'thollai', 'vedhimpu',
+    'मारपीट', 'घरेलू', 'हिंसा', 'उत्पीड़न', 'छेड़छाड़', 'पति', 'महिला',
+    'मारहाण', 'छळ', 'வன்முறை', 'தொல்லை', 'హింస', 'వేధింపు'
   ],
 };
 

@@ -359,6 +359,13 @@ async function init() {
     }
   });
 
+  // Register offline Service Worker with relative scope for subpath hosting
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./service-worker.js', { scope: './' }).catch(() => {
+      // Non-fatal if SW registration fails in private mode
+    });
+  }
+
   // Initial render
   render(flow.state);
 }
