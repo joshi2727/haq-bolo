@@ -11,13 +11,6 @@
   <link rel="stylesheet" href="./css/styles.css" />
 </head>
 <body>
-  <!-- Soft pastel atmospheric background orbs (inspired by ElevenLabs editorial design) -->
-  <div class="ambient-orbs" aria-hidden="true">
-    <div class="orb orb-mint"></div>
-    <div class="orb orb-peach"></div>
-    <div class="orb orb-lavender"></div>
-  </div>
-
   <div class="app-shell">
     <!-- Top Navigation -->
     <header class="top-bar">
@@ -31,11 +24,11 @@
 
       <div class="top-actions">
         <button id="captionsToggleBtn" class="pill-btn pill-outline" type="button" aria-pressed="true" title="Toggle live captions">
-          <span aria-hidden="true">💬</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M7 12h4m2 0h4M7 16h6"/></svg>
           <span id="captionsToggleLabel">Captions</span>
         </button>
         <button id="panicBtn" class="pill-btn pill-panic" type="button" aria-label="Emergency Help 112">
-          <span aria-hidden="true">🆘</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v5m0 3.5h.01"/></svg>
           <span id="panicBtnLabel">बचाओ / Help</span>
         </button>
       </div>
