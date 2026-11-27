@@ -47,6 +47,8 @@ html, body {
   margin: 0;
   padding: 0;
   min-height: 100%;
+  width: 100%;
+  overflow-x: hidden;
   background-color: var(--canvas-soft);
   color: var(--ink);
   font-family: var(--font-sans);
@@ -69,13 +71,14 @@ input:focus-visible {
 
 /* App Shell */
 .app-shell {
-  max-width: 520px;
+  width: 100%;
+  max-width: 540px;
   margin: 0 auto;
   min-height: 100dvh;
-  padding: 14px 16px 24px;
+  padding: 12px 14px 24px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
 }
 
 /* Top Bar */
@@ -83,8 +86,9 @@ input:focus-visible {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 8px;
-  min-height: 60px;
+  min-height: 56px;
 }
 
 .brand-btn {
@@ -388,12 +392,15 @@ input:focus-visible {
 /* Typed Fallback Input */
 .typed-fallback {
   width: 100%;
+  min-width: 0;
   display: flex;
   gap: 8px;
 }
 
 .typed-input {
   flex: 1;
+  min-width: 0;
+  width: 100%;
   min-height: 56px;
   padding: 12px 14px;
   border-radius: var(--radius-md);
@@ -717,4 +724,95 @@ input:focus-visible {
   background: var(--primary-pale);
   padding: 18px;
   border-radius: var(--radius-lg);
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (360px phones -> Tablet -> Desktop)
+   ========================================================================== */
+
+@media (max-width: 420px) {
+  .app-shell {
+    padding: 10px 12px 20px;
+    gap: 10px;
+  }
+
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+    font-size: 13px;
+  }
+
+  .brand-text strong {
+    font-size: 17px;
+  }
+
+  .brand-text small {
+    font-size: 11px;
+  }
+
+  .pill-btn {
+    padding: 7px 10px;
+    font-size: 13px;
+    min-height: 40px;
+  }
+
+  .pill-panic {
+    padding: 7px 12px;
+    min-height: 44px;
+  }
+
+  #captionsToggleLabel {
+    display: none;
+  }
+
+  .captions-text {
+    font-size: 18px;
+  }
+
+  .mic-orb-btn {
+    width: 132px;
+    height: 132px;
+  }
+
+  .btn-row,
+  .menu-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .typed-fallback {
+    flex-direction: column;
+  }
+
+  .typed-send-btn {
+    width: 100%;
+    min-height: 52px;
+  }
+
+  .sayit-statement {
+    font-size: 20px;
+    padding: 14px;
+  }
+}
+
+@media (min-width: 640px) {
+  .app-shell {
+    max-width: 660px;
+    padding: 20px 24px 32px;
+    gap: 16px;
+  }
+
+  .lang-strip {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+
+  .situation-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 960px) {
+  .app-shell {
+    max-width: 760px;
+  }
 }
