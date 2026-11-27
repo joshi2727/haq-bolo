@@ -73,12 +73,46 @@ export class VoiceEngine {
     this.voices = window.speechSynthesis.getVoices() || [];
   }
 
+  async ensureVoicesLoaded() {
+    this.loadVoices();
+    if (this.voices.length > 0 || !this.isSynthesisSupported()) return;
+    await new Promise((resolve) => {
+      const timer = setTimeout(resolve, 450);
+      window.speechSynthesis.addEventListener(
+        'voiceschanged',
+        () => {
+          clearTimeout(timer);
+          this.loadVoices();
+          resolve();
+        },
+        { once: true }
+      );
+    });
+  }
+
   setLanguage(lang) {
     this.lang = LANG_BCP47[lang] ? lang : 'hi';
   }
 
   setSlowMode(slow) {
-    this.rate = slow ? 0.76 : 0.96;
+    this.rate = slow ? 0.78 : 0.9;
+  }
+
+  scoreVoice(v, bcp, short) {
+    const vLang = (v.lang || '').toLowerCase();
+    const name = (v.name || '').toLowerCase();
+    if (name.includes('compact') || name.includes('espeak')) return -100;
+
+    let score = 0;
+    if (vLang === bcp.toLowerCase()) score += 50;
+    else if (vLang.startsWith(short)) score += 25;
+    else return 0;
+
+    if (name.includes('natural')) score += 20;
+    if (name.includes('neural')) score += 18;
+    if (name.includes('google')) score += 15;
+    if (name.includes('online')) score += 12;
+    return score;
   }
 
   pickVoice(langCode) {
@@ -86,18 +120,21 @@ export class VoiceEngine {
     const bcp = LANG_BCP47[langCode] || 'hi-IN';
     const short = bcp.split('-')[0].toLowerCase();
 
-    const exact = this.voices.find((v) => v.lang.toLowerCase() === bcp.toLowerCase());
-    if (exact) return { voice: exact, missing: false };
+    const ranked = this.voices
+      .map((v) => ({ v, s: this.scoreVoice(v, bcp, short) }))
+      .filter((x) => x.s > 0)
+      .sort((a, b) => b.s - a.s);
 
-    const prefix = this.voices.find((v) => v.lang.toLowerCase().startsWith(short));
-    if (prefix) return { voice: prefix, missing: false };
+    if (ranked.length > 0) {
+      return { voice: ranked[0].v, missing: false };
+    }
 
     // Fallback to hi-IN then en-IN
-    const hiFallback = this.voices.find((v) => v.lang.toLowerCase().startsWith('hi'));
-    const enFallback = this.voices.find((v) => v.lang.toLowerCase().startsWith('en'));
+    const hiFallback = this.voices.find((v) => v.lang.toLowerCase().startsWith('hi') && !v.name.toLowerCase().includes('espeak'));
+    const enFallback = this.voices.find((v) => v.lang.toLowerCase().startsWith('en') && !v.name.toLowerCase().includes('espeak'));
     return {
       voice: hiFallback || enFallback || null,
-      missing: this.voices.length > 0, // only report missing once voices list is populated
+      missing: this.voices.length > 0,
     };
   }
 
@@ -145,19 +182,22 @@ export class VoiceEngine {
    * Speak text in short chunks, cancelling prior speech and stopping mic first.
    * Resolves when all chunks finish (or immediately if TTS is unavailable).
    */
-  async speak(text, { rate = this.rate, volume = 1.0, lang = this.lang } = {}) {
+  async speak(text, { rate = 0.9, volume = 1.0, lang = this.lang, displayText = null, skipCallbacks = false } = {}) {
     this.stopListening();
     this.stopSpeaking();
 
     const token = this.speechToken;
     const chunks = this.chunkText(text);
-    this.cb.onSpeakStart(text);
+    if (!skipCallbacks) {
+      this.cb.onSpeakStart(displayText || text);
+    }
 
     if (!this.isSynthesisSupported() || !chunks.length) {
-      this.cb.onSpeakEnd();
+      if (!skipCallbacks) this.cb.onSpeakEnd();
       return;
     }
 
+    await this.ensureVoicesLoaded();
     const { voice, missing } = this.pickVoice(lang);
     if (missing) {
       this.cb.onVoiceMissing(lang);
@@ -165,8 +205,10 @@ export class VoiceEngine {
 
     this.isSpeaking = true;
 
-    for (const chunk of chunks) {
+    for (let i = 0; i < chunks.length; i += 1) {
+      const chunk = chunks[i];
       if (token !== this.speechToken) break;
+      window.speechSynthesis.cancel();
       await new Promise((resolve) => {
         const utter = new SpeechSynthesisUtterance(chunk);
         utter.lang = voice ? voice.lang : LANG_BCP47[lang] || 'hi-IN';
@@ -183,18 +225,20 @@ export class VoiceEngine {
           resolve();
         };
 
-        // Android Chrome safety timeout in case onend never fires
         const safetyTimer = setTimeout(done, Math.max(4000, chunk.length * 110));
         utter.onend = done;
         utter.onerror = done;
 
         window.speechSynthesis.speak(utter);
       });
+      if (i < chunks.length - 1 && token === this.speechToken) {
+        await new Promise((r) => setTimeout(r, 180));
+      }
     }
 
     if (token === this.speechToken) {
       this.isSpeaking = false;
-      this.cb.onSpeakEnd();
+      if (!skipCallbacks) this.cb.onSpeakEnd();
     }
   }
 

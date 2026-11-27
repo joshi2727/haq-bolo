@@ -60,7 +60,27 @@ npx serve .
 python3 -m http.server 8080
 ```
 
-Then open `http://localhost:8080` (or `http://localhost:8080/?demo=1` to open with the Demo Mode simulator visible).
+Then open `http://localhost:8080` (or `http://localhost:8080/?demo=1` to open with the Demo Mode simulator visible, or `?audiocheck=1` to see any missing audio files).
+
+## Generate the audio
+Haq Bolo plays pre-generated natural neural voice MP3s from `/audio/<lang>/<id>.mp3` via `js/audio.js`, falling back cleanly to tuned `speechSynthesis` when offline or when a file is not present.
+
+```bash
+# 1. Install edge-tts (no API key needed) and optionally ffmpeg for loudness/padding
+pip3 install --user edge-tts
+brew install ffmpeg
+
+# 2. Generate Hindi and English first (or all 8 languages)
+python3 tools/generate_audio.py --langs hi en mr
+python3 tools/generate_audio.py
+```
+
+Optional ElevenLabs provider (reads key from environment, never committed):
+```bash
+export HAQ_BOLO_TTS_PROVIDER=elevenlabs
+export ELEVENLABS_API_KEY="your-key-here"
+python3 tools/generate_audio.py --langs hi en
+```
 
 ## Deploy to GitHub Pages (Step-by-Step)
 

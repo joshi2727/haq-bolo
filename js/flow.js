@@ -337,8 +337,9 @@ export const SITUATION_ICONS = {
 };
 
 export class ConversationFlow {
-  constructor({ voice, knowledge, onStateChange }) {
+  constructor({ voice, audio, knowledge, onStateChange }) {
     this.voice = voice;
+    this.audio = audio;
     this.knowledge = knowledge;
     this.onStateChange = onStateChange;
 
@@ -356,6 +357,13 @@ export class ConversationFlow {
       lastDuration: null,
       notice: '',
     };
+  }
+
+  speakId(id, opts = {}) {
+    if (this.audio) {
+      return this.audio.speak(id, { lang: this.state.lang, ...opts });
+    }
+    return Promise.resolve();
   }
 
   t(key) {
@@ -376,14 +384,14 @@ export class ConversationFlow {
 
   setLanguage(lang) {
     this.voice.stopListening();
-    this.voice.stopSpeaking();
+    this.audio?.stop();
     this.voice.setLanguage(lang);
     this.setState({
       lang,
       notice: '',
     });
     if (this.state.screen === 'home') {
-      this.voice.speak(this.t('greeting'), { lang });
+      this.speakId('ui.greet', { lang });
     } else if (this.state.screen === 'answer' && this.state.situation) {
       this.presentAnswer(true);
     }
@@ -391,7 +399,7 @@ export class ConversationFlow {
 
   async startHome() {
     this.voice.stopListening();
-    this.voice.stopSpeaking();
+    this.audio?.stop();
     this.setState({
       screen: 'home',
       transcript: '',
@@ -406,9 +414,10 @@ export class ConversationFlow {
   }
 
   async startVoiceInteraction() {
+    this.audio?.unlock();
     this.setState({ handsFree: true, notice: '' });
     if (this.state.screen === 'home') {
-      await this.voice.speak(this.t('greeting'), { lang: this.state.lang });
+      await this.speakId('ui.greet');
     }
     this.beginListening();
   }
@@ -484,16 +493,16 @@ export class ConversationFlow {
     // Unclear: up to 2 short follow-ups
     if (this.state.followupCount < 2) {
       const nextCount = this.state.followupCount + 1;
-      const q = nextCount === 1 ? this.t('followup1') : this.t('followup2');
+      const qId = nextCount === 1 ? 'ui.followup.1' : 'ui.followup.2';
       this.setState({ screen: 'followup', followupCount: nextCount });
-      await this.voice.speak(q, { lang: this.state.lang });
+      await this.speakId(qId);
       if (this.state.handsFree) this.beginListening();
       return;
     }
 
     // Out of scope after follow-ups -> honest message + 15100 + cards
     this.setState({ screen: 'cards' });
-    await this.voice.speak(this.t('outOfScope'), { lang: this.state.lang });
+    await this.speakId('ui.outofscope');
   }
 
   async handleRecognitionFailure(reason) {
@@ -518,18 +527,18 @@ export class ConversationFlow {
     this.setState({ noiseFailures: failures });
 
     if (failures < 2) {
-      await this.voice.speak(this.t('noiseRetry'), { lang: this.state.lang });
+      await this.speakId('ui.noise');
       if (this.state.handsFree) this.beginListening();
     } else {
       this.setState({ screen: 'cards', handsFree: false });
-      await this.voice.speak(this.t('cardsTitle'), { lang: this.state.lang });
+      await this.speakId('ui.cards');
     }
   }
 
   async handleSilence() {
     if (this.state.screen !== 'listening' && this.state.screen !== 'confirm') return;
     this.voice.stopListening();
-    await this.voice.speak(this.t('silencePrompt'), { lang: this.state.lang });
+    await this.speakId('ui.silence');
     if (this.state.handsFree) this.beginListening();
   }
 
@@ -537,7 +546,7 @@ export class ConversationFlow {
     const entry = this.getEntry(situation);
     if (!entry) return;
     this.setState({ screen: 'confirm', situation });
-    await this.voice.speak(entry.confirmPrompt, { lang: this.state.lang });
+    await this.speakId(`${situation}.confirm`);
     if (this.state.handsFree) this.beginListening();
   }
 
@@ -551,17 +560,18 @@ export class ConversationFlow {
     this.setState({ rejections, situation: null });
     if (rejections >= 2) {
       this.setState({ screen: 'cards', handsFree: false });
-      await this.voice.speak(this.t('cardsTitle'), { lang: this.state.lang });
+      await this.speakId('ui.cards');
       return;
     }
     this.setState({ screen: 'listening' });
-    await this.voice.speak(this.t('retryAsk'), { lang: this.state.lang });
+    await this.speakId('ui.retry');
     if (this.state.handsFree) this.beginListening();
   }
 
   async selectCard(situation) {
+    this.audio?.unlock();
     this.voice.stopListening();
-    this.voice.stopSpeaking();
+    this.audio?.stop();
     this.setState({ situation, rejections: 0, noiseFailures: 0 });
     await this.presentAnswer(true);
   }
@@ -569,14 +579,14 @@ export class ConversationFlow {
   async presentAnswer(speakOut = true) {
     const entry = this.getEntry();
     if (!entry) return;
+    const sit = this.state.situation;
     this.setState({ screen: 'answer' });
     if (!speakOut) return;
 
-    const part1 = `${this.t('rightsTitle')}. ${entry.rights.slice(0, 2).join(' ')}`;
-    const part2 = `${this.t('sayTitle')}. ${entry.whatToSay}`;
-    const part3 = `${this.t('nextTitle')}. ${entry.nextStep}`;
-
-    await this.voice.speak(`${part1} ${part2} ${part3}`, { lang: this.state.lang });
+    await this.audio.speakSequence(
+      [`${sit}.rights`, `${sit}.say`, `${sit}.next`],
+      { lang: this.state.lang, gapMs: 300 }
+    );
     if (this.state.handsFree && this.state.screen === 'answer') {
       this.voice.startListening({ lang: this.state.lang });
     }
@@ -587,6 +597,7 @@ export class ConversationFlow {
       await this.presentAnswer(true);
     } else if (cmd === 'slow') {
       const slow = !this.state.slowMode;
+      this.audio?.setSlowMode(slow);
       this.voice.setSlowMode(slow);
       this.setState({ slowMode: slow });
       await this.presentAnswer(true);
@@ -607,11 +618,11 @@ export class ConversationFlow {
   }
 
   async triggerPanic() {
+    this.audio?.unlock();
     this.voice.stopListening();
-    this.voice.stopSpeaking();
+    this.audio?.stop();
     this.setState({ screen: 'panic', handsFree: false });
-    const script = this.t('panicScript').join(' ');
-    await this.voice.speak(script, { lang: this.state.lang });
+    await this.speakId('ui.panic');
   }
 
   openWhatsAppShare() {

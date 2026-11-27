@@ -3,6 +3,7 @@
  */
 
 import { VoiceEngine } from './voice.js';
+import { AudioPlayer } from './audio.js';
 import { ConversationFlow, SITUATION_ICONS } from './flow.js';
 
 const DEMO_PHRASES = [
@@ -15,8 +16,12 @@ const DEMO_PHRASES = [
 ];
 
 async function init() {
-  const res = await fetch('./data/knowledge.json');
-  const knowledge = await res.json();
+  const [kbRes, strRes] = await Promise.all([
+    fetch('./data/knowledge.json'),
+    fetch('./data/strings.json'),
+  ]);
+  const knowledge = await kbRes.json();
+  const strings = await strRes.json();
 
   const els = {
     mainStage: document.getElementById('mainStage'),
@@ -89,8 +94,21 @@ async function init() {
     },
   });
 
+  const audio = new AudioPlayer({
+    strings,
+    voiceFallback: voice,
+    onSpeakStart: (text) => {
+      els.speakerDot.classList.add('speaking');
+      els.captionsText.textContent = text;
+    },
+    onSpeakEnd: () => {
+      els.speakerDot.classList.remove('speaking');
+    },
+  });
+
   const flow = new ConversationFlow({
     voice,
+    audio,
     knowledge,
     onStateChange: (state) => render(state),
   });
@@ -317,18 +335,27 @@ async function init() {
   }
 
   function openSayItModal(statement) {
+    audio.unlock();
     els.sayItStatement.textContent = statement;
     els.sayItModal.classList.remove('hidden');
-    voice.speak(statement, { volume: 1.0, rate: 0.9, lang: flow.state.lang });
+    if (flow.state.situation) {
+      audio.speak(`${flow.state.situation}.say`, { volume: 1.0, rate: 0.92, lang: flow.state.lang });
+    } else {
+      voice.speak(statement, { volume: 1.0, rate: 0.9, lang: flow.state.lang });
+    }
   }
 
   els.sayItCloseBtn.addEventListener('click', () => {
-    voice.stopSpeaking();
+    audio.stop();
     els.sayItModal.classList.add('hidden');
   });
 
   els.sayItReplayBtn.addEventListener('click', () => {
-    voice.speak(els.sayItStatement.textContent, { volume: 1.0, rate: 0.9, lang: flow.state.lang });
+    if (flow.state.situation) {
+      audio.speak(`${flow.state.situation}.say`, { volume: 1.0, rate: 0.92, lang: flow.state.lang });
+    } else {
+      voice.speak(els.sayItStatement.textContent, { volume: 1.0, rate: 0.9, lang: flow.state.lang });
+    }
   });
 
   // Top bar & language chip events
@@ -351,6 +378,18 @@ async function init() {
 
   if (new URLSearchParams(window.location.search).get('demo') === '1') {
     showDemoPanel(true);
+  }
+
+  // Dev helper: ?audiocheck=1 lists every string ID with no pre-generated audio file
+  if (new URLSearchParams(window.location.search).get('audiocheck') === '1') {
+    audio.getMissingAudioIds().then((missing) => {
+      const box = document.createElement('div');
+      box.className = 'notice-banner';
+      box.innerHTML = missing.length
+        ? `<strong>Audio Check (${missing.length} missing — using speechSynthesis fallback):</strong><br><small>${missing.slice(0, 20).join(', ')}${missing.length > 20 ? ' ...' : ''}</small>`
+        : '<strong>Audio Check:</strong> All audio files present!';
+      els.noticeBanner.parentNode.insertBefore(box, els.noticeBanner.nextSibling);
+    });
   }
 
   let pressTimer = null;
