@@ -1,10 +1,11 @@
-const CACHE_NAME = 'haq-bolo-v9';
+const CACHE_NAME = 'haq-bolo-v10';
 const AUDIO_CACHE = 'haq-bolo-audio-v3';
 const ASSETS = [
   './',
   './index.html',
   './css/styles.css',
   './js/audio.js',
+  './js/listener.js',
   './js/voice.js',
   './js/classifier.js',
   './js/flow.js',

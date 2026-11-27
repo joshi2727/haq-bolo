@@ -4,7 +4,19 @@
 
 import { VoiceEngine } from './voice.js';
 import { AudioPlayer } from './audio.js';
+import { VoiceListener } from './listener.js';
 import { ConversationFlow, SITUATION_ICONS } from './flow.js';
+
+const LISTEN_COPY = {
+  hi: { done: 'हो गया (Done)', hint: 'आराम से बोलें। पूरा होने पर दबाएँ।', noisy: 'शोर वाली जगह', soft: 'कृपया फ़ोन के थोड़ा पास आकर बोलें।' },
+  en: { done: 'Done', hint: 'Take your time. Tap when done.', noisy: 'Noisy place', soft: 'Please speak a little closer to the phone.' },
+  mr: { done: 'झाले (Done)', hint: 'सावकाश बोला. पूर्ण झाल्यावर दाबा.', noisy: 'गोंगाटाची जागा', soft: 'कृपया फोनजवळ येऊन थोडे मोठ्याने बोला.' },
+  ta: { done: 'முடிந்தது (Done)', hint: 'மெதுவாகப் பேசுங்கள். முடிந்ததும் அழுத்தவும்.', noisy: 'சத்தமான இடம்', soft: 'தயவுசெய்து போனுக்கு அருகில் பேசுங்கள்.' },
+  te: { done: 'అయిపోయింది (Done)', hint: 'నెమ్మదిగా చెప్పండి. పూర్తయ్యాక నొక్కండి.', noisy: 'శబ్దం ఉన్న చోటు', soft: 'దయచేసి ఫోన్ దగ్గరగా మాట్లాడండి.' },
+  bn: { done: 'হয়ে গেছে (Done)', hint: 'সময় নিয়ে বলুন। শেষ হলে চাপ দিন।', noisy: 'কোলাহলপূর্ণ জায়গা', soft: 'অনুগ্রহ করে ফোনের একটু কাছে এসে বলুন।' },
+  kn: { done: 'ಮುಗಿಯಿತು (Done)', hint: 'ನಿಧಾನವಾಗಿ ಹೇಳಿ. ಮುಗಿದ ಮೇಲೆ ಒತ್ತಿರಿ.', noisy: 'ಗದ್ದಲದ ಜಾಗ', soft: 'ದಯವಿಟ್ಟು ಫೋನ್ ಹತ್ತಿರ ಮಾತನಾಡಿ.' },
+  gu: { done: 'પૂરું થયું (Done)', hint: 'આરામથી બોલો. પૂરું થાય એટલે દબાવો.', noisy: 'ઘોંઘાટવાળી જગ્યા', soft: 'કૃપા કરીને ફોનની થોડી નજીક આવીને બોલો.' },
+};
 
 const DEMO_PHRASES = [
   { label: '💰 Wages (Hinglish)', text: 'Do mahine se pagaar nahi mili, thekedaar phone nahi utha raha' },
@@ -106,9 +118,58 @@ async function init() {
     },
   });
 
+  let debugBox = null;
+  if (new URLSearchParams(window.location.search).get('debug') === '1') {
+    debugBox = document.createElement('pre');
+    debugBox.style.cssText = 'background:#121714;color:#86efac;padding:10px 12px;border-radius:12px;font-size:12px;margin:0;white-space:pre-wrap;';
+    debugBox.textContent = 'VAD Debug (?debug=1): waiting for mic...';
+    els.noticeBanner.parentNode.insertBefore(debugBox, els.noticeBanner.nextSibling);
+  }
+
+  const listener = new VoiceListener({
+    onTranscript: (text) => {
+      flow.setState({ interim: text });
+    },
+    onSpeakingState: (speaking) => {
+      flow.setState({ isSpeakingNow: speaking });
+    },
+    onAudioLevel: (bars) => {
+      const waveEl = document.querySelector('.waveform');
+      if (!waveEl) return;
+      const barEls = waveEl.querySelectorAll('.wave-bar');
+      if (Array.isArray(bars) && barEls.length === bars.length) {
+        waveEl.classList.remove('active');
+        barEls.forEach((el, idx) => {
+          el.style.height = `${Math.round(8 + bars[idx] * 28)}px`;
+          el.style.background = bars[idx] > 0.08 ? 'var(--primary)' : 'var(--border-strong)';
+        });
+      } else {
+        barEls.forEach((el) => {
+          el.style.height = '';
+          el.style.background = '';
+        });
+      }
+    },
+    onSoftVoice: () => {
+      const msg = (LISTEN_COPY[flow.state.lang] || LISTEN_COPY.hi).soft;
+      flow.setState({ notice: msg });
+      voice.speak(msg, { lang: flow.state.lang, rate: 0.9 });
+    },
+    onNoisyAutoOn: (on) => {
+      flow.setState({ noisyMode: on });
+    },
+    onDebug: (info) => {
+      if (!debugBox) return;
+      debugBox.textContent =
+        `RMS: ${info.rms} | Floor: ${info.floor} | Speech: ${info.speech}\n` +
+        `Silence: ${info.silenceMs}ms | Restarts: ${info.restarts} | Mode: ${info.mode} | Err: ${info.lastError}`;
+    },
+  });
+
   const flow = new ConversationFlow({
     voice,
     audio,
+    listener,
     knowledge,
     onStateChange: (state) => render(state),
   });
@@ -147,8 +208,9 @@ async function init() {
   }
 
   function renderHomeOrListening(state) {
-    const isListening = voice.isListening;
+    const isListening = state.isListening;
     const transcriptText = state.interim || state.transcript;
+    const lc = LISTEN_COPY[state.lang] || LISTEN_COPY.hi;
 
     els.mainStage.innerHTML = `
       <section class="hero-card">
@@ -161,6 +223,15 @@ async function init() {
           </button>
         </div>
 
+        ${
+          isListening
+            ? `<p style="margin:0;font-size:14px;color:var(--muted);">${escapeHtml(lc.hint)}</p>
+               <button id="doneListeningBtn" class="big-action-btn primary-btn" type="button" style="max-width:220px;">
+                 ✓ ${escapeHtml(lc.done)}
+               </button>`
+            : ''
+        }
+
         <div class="waveform ${isListening ? 'active' : ''}" aria-hidden="true">
           <span class="wave-bar"></span>
           <span class="wave-bar"></span>
@@ -170,6 +241,10 @@ async function init() {
           <span class="wave-bar"></span>
           <span class="wave-bar"></span>
         </div>
+
+        <button id="noisyToggleBtn" class="pill-btn pill-outline" type="button" aria-pressed="${Boolean(state.noisyMode)}">
+          🔊 ${escapeHtml(lc.noisy)}
+        </button>
 
         <div class="live-transcript ${transcriptText ? '' : 'placeholder'}" aria-live="polite">
           ${escapeHtml(transcriptText || flow.t('transcriptPlaceholder'))}
@@ -183,11 +258,22 @@ async function init() {
     `;
 
     document.getElementById('micOrbBtn').addEventListener('click', () => {
-      if (voice.isListening) {
-        voice.stopListening();
+      if (state.isListening) {
+        listener.finishEarly();
       } else {
         flow.startVoiceInteraction();
       }
+    });
+
+    const doneBtn = document.getElementById('doneListeningBtn');
+    if (doneBtn) {
+      doneBtn.addEventListener('click', () => listener.finishEarly());
+    }
+
+    document.getElementById('noisyToggleBtn').addEventListener('click', () => {
+      const next = !flow.state.noisyMode;
+      listener.setNoisyMode(next);
+      flow.setState({ noisyMode: next });
     });
 
     document.getElementById('typedForm').addEventListener('submit', (e) => {

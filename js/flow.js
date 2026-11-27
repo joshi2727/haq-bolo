@@ -337,9 +337,10 @@ export const SITUATION_ICONS = {
 };
 
 export class ConversationFlow {
-  constructor({ voice, audio, knowledge, onStateChange }) {
+  constructor({ voice, audio, listener, knowledge, onStateChange }) {
     this.voice = voice;
     this.audio = audio;
+    this.listener = listener;
     this.knowledge = knowledge;
     this.onStateChange = onStateChange;
 
@@ -347,6 +348,9 @@ export class ConversationFlow {
       screen: 'home', // home | listening | confirm | followup | answer | cards | panic
       lang: 'hi',
       handsFree: false,
+      isListening: false,
+      isSpeakingNow: false,
+      noisyMode: false,
       transcript: '',
       interim: '',
       situation: null,
@@ -383,11 +387,13 @@ export class ConversationFlow {
   }
 
   setLanguage(lang) {
+    this.listener?.abort();
     this.voice.stopListening();
     this.audio?.stop();
     this.voice.setLanguage(lang);
     this.setState({
       lang,
+      isListening: false,
       notice: '',
     });
     if (this.state.screen === 'home') {
@@ -398,10 +404,13 @@ export class ConversationFlow {
   }
 
   async startHome() {
+    this.listener?.abort();
     this.voice.stopListening();
     this.audio?.stop();
     this.setState({
       screen: 'home',
+      isListening: false,
+      isSpeakingNow: false,
       transcript: '',
       interim: '',
       situation: null,
@@ -415,19 +424,42 @@ export class ConversationFlow {
 
   async startVoiceInteraction() {
     this.audio?.unlock();
+    await this.listener?.unlockAudioContext();
     this.setState({ handsFree: true, notice: '' });
     if (this.state.screen === 'home') {
       await this.speakId('ui.greet');
     }
-    this.beginListening();
+    this.beginListening('story');
   }
 
-  beginListening() {
+  async beginListening(mode = null) {
+    const listenMode = mode || (this.state.screen === 'confirm' || this.state.screen === 'followup' ? 'yesno' : 'story');
+    // Wait 300ms after audio ends so we never listen to ourselves
+    await new Promise((r) => setTimeout(r, 300));
+    if (!this.state.handsFree && this.state.screen === 'home') return;
+
     this.setState({
       screen: this.state.screen === 'confirm' ? 'confirm' : 'listening',
+      isListening: true,
+      isSpeakingNow: false,
       interim: '',
     });
-    this.voice.startListening({ lang: this.state.lang });
+
+    const result = await this.listener.listen({ mode: listenMode, lang: this.state.lang });
+    this.setState({ isListening: false, isSpeakingNow: false });
+
+    if (result.reason === 'error') {
+      if (result.errorType === 'aborted') return;
+      this.handleRecognitionFailure(result.errorType || 'no-speech');
+      return;
+    }
+
+    if (result.reason === 'silence') {
+      this.handleSilence();
+      return;
+    }
+
+    await this.handleUserInput(result.text, result.confidence);
   }
 
   async handleUserInput(text, confidence = 1.0) {
@@ -437,10 +469,15 @@ export class ConversationFlow {
       return;
     }
 
-    // Low confidence check
-    if (confidence > 0 && confidence < 0.38) {
-      this.handleRecognitionFailure('low-confidence');
-      return;
+    // Low confidence check: only reject if NO keywords/confirmation/command matched
+    if (confidence > 0 && confidence < 0.3) {
+      const quickClassify = classifyText(clean);
+      const quickConf = parseConfirmation(clean);
+      const quickCmd = parseVoiceCommand(clean);
+      if (!quickClassify.situation && quickConf === 'unclear' && !quickCmd) {
+        this.handleRecognitionFailure('low-confidence');
+        return;
+      }
     }
 
     // Danger words immediately trigger Panic Mode
@@ -514,7 +551,7 @@ export class ConversationFlow {
       });
       return;
     }
-    if (reason === 'unsupported') {
+    if (reason === 'unsupported' || reason === 'network') {
       this.setState({
         handsFree: false,
         notice: this.t('micUnsupportedNotice'),
@@ -570,9 +607,10 @@ export class ConversationFlow {
 
   async selectCard(situation) {
     this.audio?.unlock();
+    this.listener?.abort();
     this.voice.stopListening();
     this.audio?.stop();
-    this.setState({ situation, rejections: 0, noiseFailures: 0 });
+    this.setState({ situation, rejections: 0, noiseFailures: 0, isListening: false });
     await this.presentAnswer(true);
   }
 
@@ -588,7 +626,7 @@ export class ConversationFlow {
       { lang: this.state.lang, gapMs: 300 }
     );
     if (this.state.handsFree && this.state.screen === 'answer') {
-      this.voice.startListening({ lang: this.state.lang });
+      this.beginListening('yesno');
     }
   }
 
@@ -619,9 +657,10 @@ export class ConversationFlow {
 
   async triggerPanic() {
     this.audio?.unlock();
+    this.listener?.abort();
     this.voice.stopListening();
     this.audio?.stop();
-    this.setState({ screen: 'panic', handsFree: false });
+    this.setState({ screen: 'panic', handsFree: false, isListening: false });
     await this.speakId('ui.panic');
   }
 
