@@ -479,9 +479,10 @@ export class ConversationFlow {
   async startVoiceInteraction() {
     this.audio?.unlock();
     await this.listener?.unlockAudioContext();
-    const turn = this.startTurn({ keepContext: this.state.screen === 'answer' });
-    this.setState({ handsFree: true });
-    if (this.state.screen === 'home') {
+    const wasHome = this.state.screen === 'home';
+    const turn = this.startTurn({ keepContext: false });
+    this.setState({ handsFree: true, screen: wasHome ? 'home' : 'listening' });
+    if (wasHome) {
       await this.speakId('ui.greet');
       if (turn !== this.state.turnId) return;
     }
@@ -489,9 +490,11 @@ export class ConversationFlow {
   }
 
   async beginListening(mode = null, turnId = this.state.turnId) {
+    if (this.state.screen === 'answer' || this.state.screen === 'cards' || this.state.screen === 'panic') return;
     const listenMode = mode || (this.state.screen === 'confirm' || this.state.screen === 'followup' ? 'yesno' : 'story');
     const stillValid = await this.waitTurn(300, turnId);
     if (!stillValid) return;
+    if (this.state.screen === 'answer' || this.state.screen === 'cards' || this.state.screen === 'panic') return;
     if (!this.state.handsFree && this.state.screen === 'home') return;
 
     this.setState({
@@ -503,6 +506,7 @@ export class ConversationFlow {
 
     const result = await this.listener.listen({ mode: listenMode, lang: this.state.lang });
     if (turnId !== this.state.turnId) return;
+    if (this.state.screen === 'answer' || this.state.screen === 'cards' || this.state.screen === 'panic') return;
     this.setState({ isListening: false, isSpeakingNow: false });
 
     if (result.reason === 'error') {
@@ -707,15 +711,15 @@ export class ConversationFlow {
   }
 
   async confirmYes() {
-    const turn = this.state.turnId;
-    this.setState({ rejections: 0 });
+    const turn = this.startTurn({ keepContext: true });
     await this.presentAnswer(true, turn);
   }
 
   async confirmNo() {
-    const turn = this.state.turnId;
-    const rejections = this.state.rejections + 1;
-    this.setState({ rejections, situation: null, topicId: null });
+    const prevRejections = this.state.rejections;
+    const turn = this.startTurn({ keepContext: false });
+    const rejections = prevRejections + 1;
+    this.setState({ rejections });
     if (rejections >= 2) {
       this.setState({ screen: 'cards', handsFree: false });
       await this.speakId('ui.cards');
