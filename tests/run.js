@@ -36,22 +36,7 @@ for (const tc of phrases) {
 
 console.log(`\nPhrase Score: ${passed}/${phrases.length} passed, ${failed} failed\n`);
 
-console.log('=== 2. Multi-Turn Session & No-Leak Tests ===');
-const spokenTexts = [];
-const mockVoice = {
-  setLanguage() {},
-  setSlowMode() {},
-  stopListening() {},
-  stopSpeaking() {},
-  async speak(t) { spokenTexts.push(t); },
-};
-const mockAudio = {
-  unlock() {},
-  stop() {},
-  setSlowMode() {},
-  preload() {},
-  async speak(id) { spokenTexts.push(`[AUDIO:${id}]`); },
-};
+console.log('=== 2. Multi-Turn Session, Short Flow & Silent Checks ===');
 const mockListener = {
   abort() {},
   async unlockAudioContext() {},
@@ -59,8 +44,6 @@ const mockListener = {
 };
 
 const flow = new ConversationFlow({
-  voice: mockVoice,
-  audio: mockAudio,
   listener: mockListener,
   knowledge: kb,
   topics,
@@ -79,44 +62,54 @@ function assert(cond, msg) {
   }
 }
 
-// Sequence A: wages -> police -> landlord (deposit) -> landlord (utilities)
+// Sequence A: strong wages -> strong police -> landlord (deposit) -> landlord (utilities)
 await flow.handleUserInput('Do mahine se pagaar nahi mili, paisa baki hai', 0.95);
-assert(flow.state.situation === 'wages' && flow.state.topicId === 'wages.unpaid' && flow.state.slots.duration === '2 mahine', 'SeqA-1: wages.unpaid with duration=2 mahine');
-await flow.confirmYes();
-assert(flow.state.screen === 'answer', 'SeqA-2: wages answer shown');
+assert(
+  flow.state.screen === 'answer' && flow.state.skippedConfirm === true && flow.state.situation === 'wages' && flow.state.topicId === 'wages.unpaid' && flow.state.slots.duration === '2 mahine',
+  'SeqA-1: strong wages.unpaid skips confirm directly to answer with duration=2 mahine'
+);
 
 await flow.handleUserInput('Police ne raste mein roka hai', 0.95);
-assert(flow.state.situation === 'police' && flow.state.topicId === 'police.stopped' && flow.state.slots.duration === null, 'SeqA-3: police.stopped and duration slot did NOT leak');
-await flow.confirmYes();
+assert(
+  flow.state.screen === 'answer' && flow.state.situation === 'police' && flow.state.topicId === 'police.stopped' && flow.state.slots.duration === null,
+  'SeqA-2: strong police.stopped switches cleanly and duration slot did NOT leak'
+);
 
 await flow.handleUserInput('Landlord deposit nahi de raha', 0.95);
-await flow.confirmYes();
 const depositEntry = flow.getEntry();
 
 await flow.handleUserInput('Makan malik ne bijli kaat di', 0.95);
-await flow.confirmYes();
 const utilEntry = flow.getEntry();
+assert(depositEntry.label !== utilEntry.label && depositEntry.whatToSay !== utilEntry.whatToSay, 'SeqA-3: deposit vs bijli produce completely different answers');
 
-assert(depositEntry.label !== utilEntry.label && depositEntry.whatToSay !== utilEntry.whatToSay, 'SeqA-4: deposit vs bijli produce completely different answers');
+// Sequence B: weak match confirms -> yes -> documents follow-up -> cost follow-up -> naya -> fraud
+await flow.handleUserInput('pagaar ka masla hai', 0.95);
+assert(flow.state.screen === 'confirm' && flow.state.situation === 'wages', 'SeqB-1: weak match shows confirmation card');
+flow.confirmYes();
+assert(flow.state.screen === 'answer', 'SeqB-2: confirmYes shows answer');
 
-// Sequence B: wages -> "kaunse documents chahiye?" -> "free hai?" -> "naya" -> fraud
 await flow.handleUserInput('Thekedaar phone nahi utha raha', 0.95);
-await flow.confirmYes();
-assert(flow.state.topicId === 'wages.contractor', 'SeqB-1: wages.contractor matched');
+assert(flow.state.topicId === 'wages.contractor' && flow.state.screen === 'answer', 'SeqB-3: wages.contractor matched');
 
-spokenTexts.length = 0;
 await flow.handleUserInput('kaunse documents chahiye?', 0.95);
-assert(flow.state.screen === 'answer' && flow.state.focusedField === 'documents' && spokenTexts.length === 1, 'SeqB-2: documents follow-up stayed in context & spoke only documents');
+assert(flow.state.screen === 'answer' && flow.state.focusedField === 'documents', 'SeqB-4: documents follow-up stayed in context');
 
-spokenTexts.length = 0;
 await flow.handleUserInput('free hai?', 0.95);
-assert(flow.state.screen === 'answer' && flow.state.focusedField === 'cost' && spokenTexts.length === 1, 'SeqB-3: cost follow-up spoke only cost');
+assert(flow.state.screen === 'answer' && flow.state.focusedField === 'cost', 'SeqB-5: cost follow-up stayed in context');
 
 await flow.handleUserInput('naya', 0.95);
-assert(flow.state.screen === 'home' && flow.state.situation === null && flow.state.topicId === null, 'SeqB-4: "naya" cleared all context');
+assert(flow.state.screen === 'home' && flow.state.situation === null && flow.state.topicId === null, 'SeqB-6: "naya" cleared all context');
 
 await flow.handleUserInput('UPI se mere paise kat gaye', 0.95);
-assert(flow.state.situation === 'fraud' && flow.state.topicId === 'fraud.upi' && flow.state.focusedField === null, 'SeqB-5: fraud.upi started clean after reset');
+assert(flow.state.situation === 'fraud' && flow.state.topicId === 'fraud.upi' && flow.state.focusedField === null, 'SeqB-7: fraud.upi started clean after reset');
+
+// Verify zero speechSynthesis or Audio playback anywhere in index.html or js/
+const appFiles = ['index.html', 'js/voice.js', 'js/listener.js', 'js/classifier.js', 'js/flow.js', 'js/ui.js', 'service-worker.js'];
+const hasSoundCall = appFiles.some((f) => {
+  const txt = fs.readFileSync(f, 'utf8');
+  return /\b(speechSynthesis\.speak|new Audio|AudioPlayer)\b/.test(txt);
+});
+assert(!hasSoundCall, 'Silent check: zero speechSynthesis.speak, new Audio, or AudioPlayer in app code');
 
 console.log(`\nSession Score: ${sessionPassed}/${sessionTotal} passed`);
 if (failed > 0 || sessionPassed < sessionTotal) {

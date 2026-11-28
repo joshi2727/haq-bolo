@@ -357,6 +357,7 @@ export function classifyTopic(text, topics = []) {
     topic: chosenTopic,
     ambiguousTopics,
     score: Math.max(base.score, top1 ? top1.score : 0),
+    topicScore: top1 ? top1.score : 0,
     danger: base.danger,
     slots,
   };

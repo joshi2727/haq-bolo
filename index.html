@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#034f46" />
-  <meta name="description" content="Haq Bolo — Voice-first legal rights companion for India. Speak in Hindi, Hinglish, Marathi, Tamil, Telugu, or English." />
+  <meta name="description" content="Haq Bolo — Voice-in, text-out legal rights companion for India. Speak in Hindi, Hinglish, Marathi, Tamil, Telugu, Bengali, Kannada, Gujarati, or English." />
   <title>Haq Bolo — हक़ बोलो | Voice Legal Rights</title>
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
@@ -23,10 +23,6 @@
       </button>
 
       <div class="top-actions">
-        <button id="captionsToggleBtn" class="pill-btn pill-outline" type="button" aria-pressed="true" title="Toggle live captions">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M7 12h4m2 0h4M7 16h6"/></svg>
-          <span id="captionsToggleLabel">Captions</span>
-        </button>
         <button id="panicBtn" class="pill-btn pill-panic" type="button" aria-label="Emergency Help 112">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v5m0 3.5h.01"/></svg>
           <span id="panicBtnLabel">बचाओ / Help</span>
@@ -34,7 +30,7 @@
       </div>
     </header>
 
-    <!-- Language Chips -->
+    <!-- Language Chips (always 1 tap away) -->
     <nav class="lang-strip" aria-label="Select Language">
       <button class="lang-chip active" data-lang="hi" type="button">हिन्दी</button>
       <button class="lang-chip" data-lang="mr" type="button">मराठी</button>
@@ -46,19 +42,16 @@
       <button class="lang-chip" data-lang="en" type="button">English</button>
     </nav>
 
-    <!-- Voice Notice Banner (shown if device lacks TTS voice or mic is unavailable) -->
+    <!-- Notice Banner (shown if mic is denied, unsupported, or soft voice detected) -->
     <div id="noticeBanner" class="notice-banner hidden" role="status" aria-live="polite"></div>
 
-    <!-- Live Captions Box (shows what the app is speaking) -->
-    <section id="captionsBox" class="captions-box" aria-live="polite" aria-label="Spoken Captions">
-      <div class="captions-tag" style="justify-content:space-between;">
-        <span style="display:flex;align-items:center;gap:8px;">
-          <span class="speaker-dot" id="speakerDot"></span>
-          <span id="captionsTagText">Haq Bolo</span>
-        </span>
-        <button id="stopAudioBtn" class="hidden" type="button" style="background:rgba(255,255,235,0.18);color:#ffffeb;border:1px solid rgba(255,255,235,0.35);border-radius:9999px;padding:4px 10px;font-size:12px;font-weight:600;cursor:pointer;">⏹ Stop</button>
+    <!-- On-Screen Prompt / Status Box -->
+    <section id="statusBox" class="captions-box" aria-live="polite" aria-label="App Message">
+      <div class="captions-tag">
+        <span class="speaker-dot" id="statusDot"></span>
+        <span id="statusTagText">Haq Bolo</span>
       </div>
-      <p id="captionsText" class="captions-text">नमस्ते। बताइए क्या हुआ?</p>
+      <p id="statusText" class="captions-text">नमस्ते। बताइए क्या हुआ? बस बोलिए।</p>
     </section>
 
     <!-- Main Dynamic Stage -->
@@ -76,26 +69,20 @@
       <div id="demoButtons" class="demo-buttons"></div>
     </aside>
 
-    <!-- Footer: Privacy & Legal Awareness Disclaimer -->
+    <!-- Footer: Privacy Note -->
     <footer class="app-footer">
-      <p id="disclaimerText" class="disclaimer-line">⚖️ यह कानूनी जानकारी (legal awareness) है, कानूनी सलाह नहीं।</p>
       <p id="privacyText" class="privacy-line">🔒 आपकी आवाज़ आपके ब्राउज़र की स्पीच सेवा से प्रोसेस होती है। Haq Bolo इसे सेव नहीं करता।</p>
     </footer>
   </div>
 
-  <!-- Say It For Me Fullscreen Overlay -->
+  <!-- Say It For Me Fullscreen Silent Display Overlay -->
   <div id="sayItModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="sayItTitle">
     <div class="modal-card sayit-card">
       <div class="modal-head">
-        <span id="sayItTitle" class="modal-eyebrow">🔊 मेरे बदले बोलो / SAY IT FOR ME</span>
+        <span id="sayItTitle" class="modal-eyebrow">💬 मेरे बदले दिखाएँ / SHOW THIS</span>
         <button id="sayItCloseBtn" class="pill-btn pill-outline" type="button">✕</button>
       </div>
       <p id="sayItStatement" class="sayit-statement"></p>
-      <div class="modal-actions">
-        <button id="sayItReplayBtn" class="big-action-btn primary-btn" type="button">
-          🔊 <span id="sayItReplayLabel">फिर से बोलें / Speak Loudly</span>
-        </button>
-      </div>
     </div>
   </div>
 

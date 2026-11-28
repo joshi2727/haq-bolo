@@ -45,3 +45,8 @@ I used **Wispr Flow** (voice dictation) for this build instead of typing. Haq Bo
 ### Step 6 — Verification & Delivery
 - Verified all 25 knowledge-base entries (`5 situations × 5 languages`), deterministic classifier + Levenshtein fuzzy matching, `ConversationFlow` state transitions (confirm, rejection → cards, noise → cards, danger → panic, Marathi/English flows), and relative paths in `index.html`, `manifest.webmanifest`, and `service-worker.js`.
 - Note: Live Chrome DevTools browser automation and GitHub remote push were not available in this environment; manual browser/Android Chrome check and `git push` to GitHub Pages are listed in the final verification checklist.
+
+### Step 7 — Voice-In, Text-Out Pivot
+- Removed all spoken output (`js/audio.js`, `speechSynthesis`, `/audio` Docker copy, Replay/Slow down/Captions controls) so the app never speaks automatically and loads fast.
+- Kept continuous `SpeechRecognition` + Web Audio bandpass VAD (`js/listener.js`) across all 8 languages, with immediate mic start, clear visual orb states (*Listening / Understanding / Done*), and on-screen 5s silence prompt.
+- Shortened flow: strong topic matches go straight to the answer screen with a *"Not what you meant?"* link; weak matches show 1 confirmation card.

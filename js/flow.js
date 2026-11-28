@@ -1,6 +1,6 @@
 /**
- * flow.js — Conversation state machine for Haq Bolo
- * States: home | listening | confirm | followup | answer | cards | panic
+ * flow.js — Voice-in, text-out conversation state machine for Haq Bolo.
+ * States: home | listening | clarify | confirm | followup | answer | cards | panic
  */
 
 import {
@@ -14,11 +14,15 @@ import {
 
 export const UI_STRINGS = {
   hi: {
-    greeting: 'नमस्ते। बताइए क्या हुआ?',
+    greeting: 'नमस्ते। बताइए क्या हुआ? बस बोलिए।',
     micLabel: 'बोलने के लिए दबाएँ',
     listeningLabel: 'सुन रहा हूँ...',
+    understandingLabel: 'समझ रहा हूँ...',
+    doneStateLabel: 'हो गया',
+    sayYesNoHint: 'हाँ या नहीं बोलें, या बटन दबाएँ',
+    notWhatYouMeant: 'क्या यह सही विषय नहीं है?',
     transcriptPlaceholder: 'आप जो बोलेंगे, यहाँ दिखेगा...',
-    typedPlaceholder: 'या यहाँ लिखकर भेजें (जैसे: मालिकाने पगार रोकी)...',
+    typedPlaceholder: 'या यहाँ लिखकर भेजें (जैसे: मालिक ने पगार रोकी)...',
     send: 'भेजें',
     silencePrompt: 'मैं सुन रहा हूँ। आप बोलना शुरू कर सकते हैं।',
     noiseRetry: 'आवाज़ साफ़ नहीं आई। कृपया शांत जगह पर जाकर फिर बोलें।',
@@ -32,10 +36,8 @@ export const UI_STRINGS = {
     rightsTitle: 'आपके अधिकार',
     sayTitle: 'क्या बोलें',
     nextTitle: 'आगे क्या करें',
-    sayItBtn: 'मेरे बदले बोलो (Say it for me)',
+    sayItBtn: 'मेरे बदले दिखाएँ (Say it for me)',
     shareBtn: 'WhatsApp पर भेजें',
-    repeatBtn: 'फिर से सुनें',
-    slowBtn: 'धीरे सुनें',
     changeLangBtn: 'भाषा बदलें',
     talkToPersonBtn: 'असली व्यक्ति से बात करें',
     restartBtn: 'नया सवाल पूछें',
@@ -51,12 +53,15 @@ export const UI_STRINGS = {
     ],
     micDeniedNotice: 'माइक की अनुमति नहीं मिली। आप नीचे लिखकर पूछ सकते हैं या कार्ड चुन सकते हैं।',
     micUnsupportedNotice: 'इस ब्राउज़र में वॉइस इनपुट उपलब्ध नहीं है। आप नीचे लिखें या कार्ड चुनें।',
-    voiceMissingNotice: 'आपके फ़ोन में इस भाषा की आवाज़ (TTS) नहीं है, इसलिए टेक्स्ट दिखाया जा रहा है।',
   },
   en: {
-    greeting: 'Namaste. Tell me what happened.',
+    greeting: 'Namaste. Tell me what happened. Just speak.',
     micLabel: 'Tap to Speak',
     listeningLabel: 'Listening...',
+    understandingLabel: 'Understanding...',
+    doneStateLabel: 'Done',
+    sayYesNoHint: 'Say yes or no, or tap',
+    notWhatYouMeant: 'Not what you meant?',
     transcriptPlaceholder: 'Your spoken words will appear here...',
     typedPlaceholder: 'Or type here (e.g. landlord not returning deposit)...',
     send: 'Send',
@@ -74,11 +79,9 @@ export const UI_STRINGS = {
     nextTitle: 'What to Do Next',
     sayItBtn: 'Say it for me',
     shareBtn: 'Share on WhatsApp',
-    repeatBtn: 'Replay',
-    slowBtn: 'Slow down',
     changeLangBtn: 'Change language',
     talkToPersonBtn: 'Talk to a real person',
-    restartBtn: 'Start Again',
+    restartBtn: 'Ask another question',
     cardsTitle: 'Choose your situation',
     disclaimer: '⚖️ This is legal awareness, not legal advice.',
     privacy: '🔒 Your voice is processed by your browser\'s speech service. Haq Bolo does not save it.',
@@ -91,12 +94,15 @@ export const UI_STRINGS = {
     ],
     micDeniedNotice: 'Microphone permission was denied. Please allow mic in browser settings, or type/tap a card below.',
     micUnsupportedNotice: 'Voice input is not supported in this browser. You can type or tap a card below.',
-    voiceMissingNotice: 'Your device has no voice installed for this language. Text is shown on screen.',
   },
   mr: {
-    greeting: 'नमस्कार। काय झाले ते सांगा.',
+    greeting: 'नमस्कार। काय झाले ते सांगा। फक्त बोला.',
     micLabel: 'बोलण्यासाठी दाबा',
     listeningLabel: 'ऐकत आहे...',
+    understandingLabel: 'समजून घेत आहे...',
+    doneStateLabel: 'पूर्ण',
+    sayYesNoHint: 'हो किंवा नाही बोला, किंवा बटण दाबा',
+    notWhatYouMeant: 'हा तुमचा विषय नाही का?',
     transcriptPlaceholder: 'तुम्ही जे बोलाल ते येथे दिसेल...',
     typedPlaceholder: 'किंवा येथे टाइप करा (उदा. पगार मिळाला नाही)...',
     send: 'पाठवा',
@@ -112,10 +118,10 @@ export const UI_STRINGS = {
     rightsTitle: 'तुमचे हक्क',
     sayTitle: 'काय बोलावे',
     nextTitle: 'पुढे काय करावे',
-    sayItBtn: 'माझ्या बदल्यात बोला (Say it for me)',
+    sayItBtn: 'माझ्या बदल्यात दाखवा (Say it for me)',
     shareBtn: 'WhatsApp वर पाठवा',
-    repeatBtn: 'पुन्हा ऐका',
-    slowBtn: 'हळू ऐका',
+    changeLangBtn: 'भाषा बदला',
+    talkToPersonBtn: 'थेट बोला (Call)',
     restartBtn: 'नवीन प्रश्न विचारा',
     cardsTitle: 'तुमची समस्या निवडा',
     disclaimer: '⚖️ ही कायदेशीर माहिती (legal awareness) आहे, कायदेशीर सल्ला नाही.',
@@ -123,18 +129,21 @@ export const UI_STRINGS = {
     panicTitle: 'आणीबाणी मदत (Emergency)',
     panicCall: '📞 112 वर कॉल करा',
     panicScript: [
-      'शांत राहा आणि दीर्घ श्वास घ्या.',
+      'आत्ताच 112 वर कॉल करा. शांत राहा.',
       '112 वर तुमचे अचूक ठिकाण (लोकेशन) सांगा.',
       'न वाचता कोणत्याही कागदावर सही करू नका.'
     ],
     micDeniedNotice: 'माइकची परवानगी मिळाली नाही. तुम्ही खाली टाइप करू शकता किंवा कार्ड निवडू शकता.',
     micUnsupportedNotice: 'या ब्राउझरमध्ये व्हॉइस इनपुट उपलब्ध नाही. खाली टाइप करा किंवा कार्ड निवडा.',
-    voiceMissingNotice: 'तुमच्या फोनमध्ये या भाषेचा आवाज (TTS) नाही, त्यामुळे मजकूर दाखवला आहे.',
   },
   ta: {
     greeting: 'வணக்கம். என்ன நடந்தது என்று சொல்லுங்கள்.',
     micLabel: 'பேச அழுத்தவும்',
     listeningLabel: 'கேட்கிறேன்...',
+    understandingLabel: 'புரிந்துகொள்கிறேன்...',
+    doneStateLabel: 'முடிந்தது',
+    sayYesNoHint: 'ஆம் அல்லது இல்லை சொல்லுங்கள், அல்லது தட்டவும்',
+    notWhatYouMeant: 'இது உங்கள் பிரச்சனை இல்லையா?',
     transcriptPlaceholder: 'நீங்கள் பேசுவது இங்கே தெரியும்...',
     typedPlaceholder: 'அல்லது இங்கே தட்டச்சு செய்யுங்கள்...',
     send: 'அனுப்பு',
@@ -150,10 +159,10 @@ export const UI_STRINGS = {
     rightsTitle: 'உங்கள் உரிமைகள்',
     sayTitle: 'என்ன சொல்ல வேண்டும்',
     nextTitle: 'அடுத்து என்ன செய்வது',
-    sayItBtn: 'எனக்காக பேசு (Say it for me)',
+    sayItBtn: 'எனக்காகக் காட்டு (Say it for me)',
     shareBtn: 'WhatsApp-ல் பகிர்',
-    repeatBtn: 'மீண்டும் கேள்',
-    slowBtn: 'மெதுவாக கேள்',
+    changeLangBtn: 'மொழி மாற்று',
+    talkToPersonBtn: 'உதவி எண்ணில் பேசுங்கள்',
     restartBtn: 'புதிதாக தொடங்கு',
     cardsTitle: 'உங்கள் பிரச்சனையை தேர்ந்தெடுக்கவும்',
     disclaimer: '⚖️ இது சட்ட விழிப்புணர்வு மட்டுமே, சட்ட ஆலோசனை அல்ல.',
@@ -161,18 +170,21 @@ export const UI_STRINGS = {
     panicTitle: 'அவசர உதவி (Emergency)',
     panicCall: '📞 112-ஐ அழைக்கவும்',
     panicScript: [
-      'அமைதியாக இருங்கள்.',
+      'உடனே 112-ஐ அழைக்கவும். அமைதியாக இருங்கள்.',
       '112-ல் உங்கள் சரியான இடத்தைச் சொல்லுங்கள்.',
       'படிக்காமல் எந்த காகிதத்திலும் கையெழுத்திட வேண்டாம்.'
     ],
     micDeniedNotice: 'மைக் அனுமதி மறுக்கப்பட்டது. கீழே தட்டச்சு செய்யவும் அல்லது கார்டை தட்டவும்.',
     micUnsupportedNotice: 'இந்த உலாவியில் குரல் உள்ளீடு இல்லை. கீழே தட்டச்சு செய்யவும் அல்லது கார்டை தட்டவும்.',
-    voiceMissingNotice: 'இந்த மொழிக்கான குரல் உங்கள் சாதனத்தில் இல்லை. உரை திரையில் காட்டப்படுகிறது.',
   },
   te: {
     greeting: 'నమస్కారం. ఏం జరిగిందో చెప్పండి.',
     micLabel: 'మాట్లాడటానికి నొక్కండి',
     listeningLabel: 'వింటున్నాను...',
+    understandingLabel: 'అర్థం చేసుకుంటున్నాను...',
+    doneStateLabel: 'పూర్తయింది',
+    sayYesNoHint: 'అవును లేదా కాదు చెప్పండి, లేదా నొక్కండి',
+    notWhatYouMeant: 'ఇది మీ సమస్య కాదా?',
     transcriptPlaceholder: 'మీరు మాట్లాడేది ఇక్కడ కనిపిస్తుంది...',
     typedPlaceholder: 'లేదా ఇక్కడ టైప్ చేయండి...',
     send: 'పంపు',
@@ -188,10 +200,10 @@ export const UI_STRINGS = {
     rightsTitle: 'మీ హక్కులు',
     sayTitle: 'ఏమి చెప్పాలి',
     nextTitle: 'తర్వాత ఏమి చేయాలి',
-    sayItBtn: 'నా బదులు చెప్పు (Say it for me)',
+    sayItBtn: 'నా బదులు చూపించు (Say it for me)',
     shareBtn: 'WhatsApp లో పంపండి',
-    repeatBtn: 'మళ్ళీ వినండి',
-    slowBtn: 'నెమ్మదిగా వినండి',
+    changeLangBtn: 'భాష మార్చండి',
+    talkToPersonBtn: 'సహాయకులతో మాట్లాడండి',
     restartBtn: 'మళ్ళీ ప్రారంభించండి',
     cardsTitle: 'మీ సమస్యను ఎంచుకోండి',
     disclaimer: '⚖️ ఇది న్యాయ అవగాహన మాత్రమే, న్యాయ సలహా కాదు.',
@@ -199,18 +211,21 @@ export const UI_STRINGS = {
     panicTitle: 'అత్యవసర సహాయం (Emergency)',
     panicCall: '📞 112 కు కాల్ చేయండి',
     panicScript: [
-      'ప్రశాంతంగా ఉండండి.',
+      'వెంటనే 112 కు కాల్ చేయండి. ప్రశాంతంగా ఉండండి.',
       '112 కు మీ ఖచ్చితమైన లోకేషన్ చెప్పండి.',
       'చదవకుండా ఏ కాగితంపైనా సంతకం చేయకండి.'
     ],
     micDeniedNotice: 'మైక్ అనుమతి లేదు. మీరు క్రింద టైప్ చేయవచ్చు లేదా కార్డును ఎంచుకోవచ్చు.',
-    micUnsupportedNotice: 'ఈ బ్రౌజర్‌లో వాయిస్ ఇన్‌పుట్ లేదు. క్రింద టైప్ చేయండి లేదా కార్డును ఎంచుకోండి.',
-    voiceMissingNotice: 'ఈ భాషకు మీ ఫోన్‌లో వాయిస్ లేదు. టెక్స్ట్ స్క్రీన్‌పై చూపబడుతోంది.',
+    micUnsupportedNotice: 'ఈ బ్రౌజర్‌లో వాయిస్ ఇన్‌పుట్ లేదు. క్రింద టైప్ చేయండి లేదా కార్డును ఎంచుకోవచ్చు.',
   },
   bn: {
     greeting: 'নমস্কার। কী হয়েছে বলুন।',
     micLabel: 'বলতে চাপ দিন',
     listeningLabel: 'শুনছি...',
+    understandingLabel: 'বুঝছি...',
+    doneStateLabel: 'সম্পন্ন',
+    sayYesNoHint: 'হ্যাঁ বা না বলুন, অথবা চাপ দিন',
+    notWhatYouMeant: 'এটি কি আপনার সমস্যা নয়?',
     transcriptPlaceholder: 'আপনি যা বলবেন এখানে দেখা যাবে...',
     typedPlaceholder: 'অথবা এখানে লিখুন (যেমন: মালিক বেতন দিচ্ছে না)...',
     send: 'পাঠান',
@@ -226,10 +241,8 @@ export const UI_STRINGS = {
     rightsTitle: 'আপনার অধিকার',
     sayTitle: 'কী বলবেন',
     nextTitle: 'এরপর কী করবেন',
-    sayItBtn: 'আমার হয়ে বলুন (Say it for me)',
+    sayItBtn: 'আমার হয়ে দেখান (Say it for me)',
     shareBtn: 'WhatsApp-এ পাঠান',
-    repeatBtn: 'আবার শুনুন',
-    slowBtn: 'ধীরে শুনুন',
     changeLangBtn: 'ভাষা বদলান',
     talkToPersonBtn: 'সরাসরি কথা বলুন',
     restartBtn: 'আবার শুরু করুন',
@@ -245,12 +258,15 @@ export const UI_STRINGS = {
     ],
     micDeniedNotice: 'মাইকের অনুমতি মেলেনি। নিচে লিখুন বা কার্ড বেছে নিন।',
     micUnsupportedNotice: 'এই ব্রাউজারে ভয়েস ইনপুট নেই। নিচে লিখুন বা কার্ড বেছে নিন।',
-    voiceMissingNotice: 'আপনার ফোনে এই ভাষার ভয়েস নেই। স্ক্রিনে লেখা দেখানো হচ্ছে।',
   },
   kn: {
     greeting: 'ನಮಸ್ಕಾರ. ಏನಾಯಿತು ಹೇಳಿ.',
     micLabel: 'ಮಾತನಾಡಲು ಒತ್ತಿರಿ',
     listeningLabel: 'ಕೇಳುತ್ತಿದ್ದೇನೆ...',
+    understandingLabel: 'ಅರ್ಥಮಾಡಿಕೊಳ್ಳುತ್ತಿದ್ದೇನೆ...',
+    doneStateLabel: 'ಮುಗಿಯಿತು',
+    sayYesNoHint: 'ಹೌದು ಅಥವಾ ಇಲ್ಲ ಹೇಳಿ, ಅಥವಾ ಒತ್ತಿರಿ',
+    notWhatYouMeant: 'ಇದು ನಿಮ್ಮ ಸಮಸ್ಯೆ ಅಲ್ಲವೇ?',
     transcriptPlaceholder: 'ನೀವು ಹೇಳುವುದು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ...',
     typedPlaceholder: 'ಅಥವಾ ಇಲ್ಲಿ ಟೈಪ್ ಮಾಡಿ (ಉದಾ: ಸಂಬಳ ಕೊಟ್ಟಿಲ್ಲ)...',
     send: 'ಕಳುಹಿಸಿ',
@@ -266,10 +282,8 @@ export const UI_STRINGS = {
     rightsTitle: 'ನಿಮ್ಮ ಹಕ್ಕುಗಳು',
     sayTitle: 'ಏನು ಹೇಳಬೇಕು',
     nextTitle: 'ಮುಂದೆ ಏನು ಮಾಡಬೇಕು',
-    sayItBtn: 'ನನ್ನ ಪರವಾಗಿ ಹೇಳು (Say it for me)',
+    sayItBtn: 'ನನ್ನ ಪರವಾಗಿ ತೋರಿಸಿ (Say it for me)',
     shareBtn: 'WhatsApp ನಲ್ಲಿ ಹಂಚಿ',
-    repeatBtn: 'ಮತ್ತೆ ಕೇಳಿ',
-    slowBtn: 'ನಿಧಾನವಾಗಿ ಕೇಳಿ',
     changeLangBtn: 'ಭಾಷೆ ಬದಲಿಸಿ',
     talkToPersonBtn: 'ನೇರವಾಗಿ ಮಾತನಾಡಿ',
     restartBtn: 'ಮತ್ತೆ ಪ್ರಾರಂಭಿಸಿ',
@@ -285,12 +299,15 @@ export const UI_STRINGS = {
     ],
     micDeniedNotice: 'ಮೈಕ್ ಅನುಮತಿ ಇಲ್ಲ. ಕೆಳಗೆ ಟೈಪ್ ಮಾಡಿ ಅಥವಾ ಕಾರ್ಡ್ ಆಯ್ಕೆಮಾಡಿ.',
     micUnsupportedNotice: 'ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಧ್ವನಿ ಇನ್‌ಪುಟ್ ಇಲ್ಲ. ಕೆಳಗೆ ಟೈಪ್ ಮಾಡಿ ಅಥವಾ ಕಾರ್ಡ್ ಆಯ್ಕೆಮಾಡಿ.',
-    voiceMissingNotice: 'ಈ ಭಾಷೆಯ ಧ್ವನಿ ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲಿಲ್ಲ. ಪಠ್ಯವನ್ನು ತೋರಿಸಲಾಗಿದೆ.',
   },
   gu: {
     greeting: 'નમસ્તે. શું થયું તે કહો.',
     micLabel: 'બોલવા માટે દબાવો',
     listeningLabel: 'સાંભળું છું...',
+    understandingLabel: 'સમજું છું...',
+    doneStateLabel: 'પૂરું',
+    sayYesNoHint: 'હા કે ના બોલો, અથવા બટન દબાવો',
+    notWhatYouMeant: 'શું આ તમારી સમસ્યા નથી?',
     transcriptPlaceholder: 'તમે જે બોલશો તે અહીં દેખાશે...',
     typedPlaceholder: 'અથવા અહીં લખો (દા.ત. પગાર આપ્યો નથી)...',
     send: 'મોકલો',
@@ -306,10 +323,8 @@ export const UI_STRINGS = {
     rightsTitle: 'તમારા અધિકારો',
     sayTitle: 'શું બોલવું',
     nextTitle: 'આગળ શું કરવું',
-    sayItBtn: 'મારા વતી બોલો (Say it for me)',
+    sayItBtn: 'મારા વતી બતાવો (Say it for me)',
     shareBtn: 'WhatsApp પર મોકલો',
-    repeatBtn: 'ફરી સાંભળો',
-    slowBtn: 'ધીમે સાંભળો',
     changeLangBtn: 'ભાષા બદલો',
     talkToPersonBtn: 'વાત કરો (Call)',
     restartBtn: 'નવું પૂછો',
@@ -320,12 +335,11 @@ export const UI_STRINGS = {
     panicCall: '📞 અત્યારે જ 112 પર કૉલ કરો',
     panicScript: [
       'અત્યારે જ 112 પર કૉલ કરો. શાંત રહો.',
-      'તમારું ચોક્ಕસ સરનામું કે લોકેશન જણાવો.',
+      'તમારું ચોક્કસ સરનામું કે લોકેશન જણાવો.',
       'વાંચ્યા વગર કોઈ કોરા કાગળ પર સહી ન કરો.'
     ],
     micDeniedNotice: 'માઇકની મંજૂરી મળી નથી. નીચે લખો અથવા કાર્ડ પસંદ કરો.',
     micUnsupportedNotice: 'આ બ્રાઉઝરમાં વૉઇસ ઇનપુટ નથી. નીચે લખો અથવા કાર્ડ પસંદ કરો.',
-    voiceMissingNotice: 'તમારા ફોનમાં આ ભાષાનો અવાજ નથી. લખાણ સ્ક્રીન પર બતાવ્યું છે.',
   }
 };
 
@@ -338,19 +352,16 @@ export const SITUATION_ICONS = {
 };
 
 export class ConversationFlow {
-  constructor({ voice, audio, listener, knowledge, topics = [], onStateChange }) {
-    this.voice = voice;
-    this.audio = audio;
+  constructor({ listener, knowledge, topics = [], onStateChange }) {
     this.listener = listener;
     this.knowledge = knowledge;
     this.topics = topics;
     this.onStateChange = onStateChange;
 
-    this.pendingTimers = new Set();
-
     this.state = {
       turnId: 0,
       screen: 'home', // home | listening | clarify | confirm | followup | answer | cards | panic
+      orbPhase: 'idle', // idle | listening | understanding | done
       lang: 'hi',
       handsFree: false,
       isListening: false,
@@ -358,34 +369,28 @@ export class ConversationFlow {
       noisyMode: false,
       transcript: '',
       interim: '',
+      statusText: UI_STRINGS.hi.greeting,
       situation: null,
       topicId: null,
+      skippedConfirm: false,
       clarifyPair: null,
-      slots: { duration: null, amount: null, who: null },
+      slots: { duration: null, durationParts: null, amount: null, who: null },
       focusedField: null,
       followupCount: 0,
       noiseFailures: 0,
       rejections: 0,
-      slowMode: false,
       notice: '',
     };
   }
 
-  /**
-   * Unified turn reset — runs at the start of every new question (mic, typed, demo, or Start Again).
-   */
   startTurn({ keepContext = false } = {}) {
     this.listener?.abort();
-    this.voice.stopListening();
-    this.audio?.stop(true);
-    for (const id of this.pendingTimers) clearTimeout(id);
-    this.pendingTimers.clear();
-
     const nextTurn = this.state.turnId + 1;
     const baseReset = {
       turnId: nextTurn,
       isListening: false,
       isSpeakingNow: false,
+      orbPhase: 'idle',
       transcript: '',
       interim: '',
       noiseFailures: 0,
@@ -401,29 +406,13 @@ export class ConversationFlow {
         ...baseReset,
         situation: null,
         topicId: null,
+        skippedConfirm: false,
         clarifyPair: null,
-        slots: { duration: null, amount: null, who: null },
+        slots: { duration: null, durationParts: null, amount: null, who: null },
         focusedField: null,
       });
     }
     return nextTurn;
-  }
-
-  waitTurn(ms, turnId) {
-    return new Promise((resolve) => {
-      const id = setTimeout(() => {
-        this.pendingTimers.delete(id);
-        resolve(this.state.turnId === turnId);
-      }, ms);
-      this.pendingTimers.add(id);
-    });
-  }
-
-  speakId(id, opts = {}) {
-    if (this.audio) {
-      return this.audio.speak(id, { lang: this.state.lang, ...opts });
-    }
-    return Promise.resolve();
   }
 
   t(key) {
@@ -461,46 +450,43 @@ export class ConversationFlow {
   }
 
   setLanguage(lang) {
-    const turn = this.startTurn({ keepContext: this.state.screen === 'answer' });
-    this.voice.setLanguage(lang);
-    this.setState({ lang });
-    if (this.state.screen === 'home') {
-      this.speakId('ui.greet', { lang });
-    } else if (this.state.screen === 'answer' && this.state.situation && turn === this.state.turnId) {
-      this.presentAnswer(true, turn);
-    }
+    this.startTurn({ keepContext: this.state.screen === 'answer' });
+    this.setState({
+      lang,
+      statusText: this.state.screen === 'home' ? (UI_STRINGS[lang] || UI_STRINGS.hi).greeting : this.state.statusText,
+    });
   }
 
-  async startHome() {
+  startHome() {
     this.startTurn({ keepContext: false });
-    this.setState({ screen: 'home', handsFree: false });
+    this.setState({
+      screen: 'home',
+      handsFree: false,
+      statusText: this.t('greeting'),
+    });
   }
 
   async startVoiceInteraction() {
-    this.audio?.unlock();
     await this.listener?.unlockAudioContext();
-    const wasHome = this.state.screen === 'home';
     const turn = this.startTurn({ keepContext: false });
-    this.setState({ handsFree: true, screen: wasHome ? 'home' : 'listening' });
-    if (wasHome) {
-      await this.speakId('ui.greet');
-      if (turn !== this.state.turnId) return;
-    }
+    this.setState({
+      handsFree: true,
+      screen: 'listening',
+      orbPhase: 'listening',
+      statusText: this.t('greeting'),
+    });
     this.beginListening('story', turn);
   }
 
   async beginListening(mode = null, turnId = this.state.turnId) {
     if (this.state.screen === 'answer' || this.state.screen === 'cards' || this.state.screen === 'panic') return;
     const listenMode = mode || (this.state.screen === 'confirm' || this.state.screen === 'followup' ? 'yesno' : 'story');
-    const stillValid = await this.waitTurn(300, turnId);
-    if (!stillValid) return;
-    if (this.state.screen === 'answer' || this.state.screen === 'cards' || this.state.screen === 'panic') return;
-    if (!this.state.handsFree && this.state.screen === 'home') return;
 
     this.setState({
       screen: this.state.screen === 'confirm' ? 'confirm' : 'listening',
       isListening: true,
       isSpeakingNow: false,
+      orbPhase: 'listening',
       interim: '',
     });
 
@@ -516,10 +502,15 @@ export class ConversationFlow {
     }
 
     if (result.reason === 'silence') {
-      this.handleSilence(turnId);
+      // Show on-screen silence prompt and keep listening
+      this.setState({ statusText: this.t('silencePrompt') });
+      if (this.state.handsFree && (this.state.screen === 'listening' || this.state.screen === 'confirm')) {
+        this.beginListening(listenMode, turnId);
+      }
       return;
     }
 
+    this.setState({ orbPhase: 'understanding' });
     await this.handleUserInput(result.text, result.confidence, { fromListener: true });
   }
 
@@ -530,21 +521,19 @@ export class ConversationFlow {
       return;
     }
 
-    // Danger words immediately trigger Panic Mode
     if (detectDanger(clean)) {
       this.triggerPanic();
       return;
     }
 
-    // Confirmation screen yes/no
     if (this.state.screen === 'confirm') {
       const ans = parseConfirmation(clean);
       if (ans === 'yes') {
-        await this.confirmYes();
+        this.confirmYes();
         return;
       }
       if (ans === 'no') {
-        await this.confirmNo();
+        this.confirmNo();
         return;
       }
     }
@@ -552,17 +541,14 @@ export class ConversationFlow {
     const qType = detectQuestionType(clean);
     const result = classifyTopic(clean, this.topics);
 
-    // Voice commands ("naya", "repeat", "slow", "call", "share", "language")
-    // Only trigger "call"/"share"/etc. if it's not a full new problem description
     const cmd = parseVoiceCommand(clean);
     const wordCount = clean.split(/\s+/).length;
     if (cmd && (cmd === 'restart' || (this.state.screen === 'answer' && wordCount <= 4 && result.score < 5))) {
-      await this.handleVoiceCommand(cmd);
+      this.handleVoiceCommand(cmd);
       return;
     }
 
-    // Follow-up in same session: user is on answer screen and asks for a specific field
-    // (documents, cost, time, who, say, next, rights) without switching to a new situation
+    // Follow-up in same session
     const isSwitchingSituation =
       result.situation &&
       this.state.situation &&
@@ -582,22 +568,19 @@ export class ConversationFlow {
       !isSwitchingSituation &&
       !isSwitchingTopic
     ) {
-      const turn = this.startTurn({ keepContext: true });
-      this.setState({ transcript: clean, focusedField: qType });
-      await this.answerFocusedField(qType, turn);
+      this.startTurn({ keepContext: true });
+      this.setState({ transcript: clean, focusedField: qType, orbPhase: 'done' });
       return;
     }
 
-    // Otherwise: this is a NEW question -> reset previous turn completely
+    // New question
     const turn = this.startTurn({ keepContext: false });
 
     const detectedLang = detectInputLanguage(clean);
     if (detectedLang && detectedLang !== this.state.lang) {
-      this.voice.setLanguage(detectedLang);
       this.setState({ lang: detectedLang });
     }
 
-    // Low confidence check only if nothing matched
     if (confidence > 0 && confidence < 0.3 && !result.situation && !qType) {
       this.handleRecognitionFailure('low-confidence', turn);
       return;
@@ -610,33 +593,37 @@ export class ConversationFlow {
     });
 
     if (result.ambiguousTopics && result.ambiguousTopics.length === 2) {
-      await this.askClarifyingQuestion(result.ambiguousTopics, turn);
+      this.askClarifyingQuestion(result.ambiguousTopics, turn);
       return;
     }
 
+    // Strong clear topic match -> skip confirmation and go straight to answer with "Not what you meant?" link
+    if (result.situation && result.topic && result.topicScore >= 5) {
+      this.setState({ situation: result.situation, topicId: result.topic.id, skippedConfirm: true });
+      this.presentAnswer(true);
+      return;
+    }
+
+    // Weak/general match -> show 1 confirmation card
     if (result.situation) {
-      await this.askConfirmation(result.situation, result.topic?.id || null, turn);
+      this.askConfirmation(result.situation, result.topic?.id || null, turn);
       return;
     }
 
-    // Unclear: up to 2 short follow-ups
+    // Unclear: up to 2 short follow-ups as text
     if (this.state.followupCount < 2) {
       const nextCount = this.state.followupCount + 1;
-      const qId = nextCount === 1 ? 'ui.followup.1' : 'ui.followup.2';
-      this.setState({ screen: 'followup', followupCount: nextCount });
-      await this.speakId(qId);
-      if (turn !== this.state.turnId) return;
+      const q = nextCount === 1 ? this.t('followup1') : this.t('followup2');
+      this.setState({ screen: 'followup', followupCount: nextCount, statusText: q });
       if (this.state.handsFree) this.beginListening('yesno', turn);
       return;
     }
 
     // Out of scope -> 15100 + cards
-    this.setState({ screen: 'cards' });
-    await this.speakId('ui.outofscope');
+    this.setState({ screen: 'cards', statusText: this.t('outOfScope') });
   }
 
-  async askClarifyingQuestion(pair, turnId) {
-    this.setState({ screen: 'clarify', clarifyPair: pair });
+  askClarifyingQuestion(pair, turnId) {
     const [t1, t2] = pair;
     const l1 = (t1.locales?.[this.state.lang] || t1.locales?.en)?.title || t1.id;
     const l2 = (t2.locales?.[this.state.lang] || t2.locales?.en)?.title || t2.id;
@@ -650,28 +637,30 @@ export class ConversationFlow {
       kn: `ಇದು "${l1}" ಬಗ್ಗೆನಾ, ಅಥವಾ "${l2}" ಬಗ್ಗೆನಾ?`,
       gu: `આ વાત "${l1}" વિશે છે, કે "${l2}" વિશે?`,
     };
-    const q = CLARIFY[this.state.lang] || CLARIFY.en;
-    await this.voice.speak(q, { lang: this.state.lang, rate: 0.9 });
-    if (turnId !== this.state.turnId) return;
+    this.setState({
+      screen: 'clarify',
+      clarifyPair: pair,
+      statusText: CLARIFY[this.state.lang] || CLARIFY.en,
+    });
     if (this.state.handsFree) this.beginListening('yesno', turnId);
   }
 
-  async selectClarifiedTopic(topicId) {
+  selectClarifiedTopic(topicId) {
     const topic = this.getTopic(topicId);
     if (!topic) return;
-    const turn = this.state.turnId;
-    this.setState({ situation: topic.situation, topicId: topic.id, clarifyPair: null });
-    await this.presentAnswer(true, turn);
+    this.startTurn({ keepContext: true });
+    this.setState({ situation: topic.situation, topicId: topic.id, clarifyPair: null, skippedConfirm: false });
+    this.presentAnswer(false);
   }
 
-  async handleRecognitionFailure(reason, turnId = this.state.turnId) {
+  handleRecognitionFailure(reason, turnId = this.state.turnId) {
     if (turnId !== this.state.turnId) return;
     if (reason === 'permission-denied') {
-      this.setState({ handsFree: false, notice: this.t('micDeniedNotice'), screen: 'cards' });
+      this.setState({ handsFree: false, notice: this.t('micDeniedNotice'), screen: 'cards', statusText: this.t('cardsTitle') });
       return;
     }
     if (reason === 'unsupported' || reason === 'network') {
-      this.setState({ handsFree: false, notice: this.t('micUnsupportedNotice'), screen: 'cards' });
+      this.setState({ handsFree: false, notice: this.t('micUnsupportedNotice'), screen: 'cards', statusText: this.t('cardsTitle') });
       return;
     }
 
@@ -679,63 +668,49 @@ export class ConversationFlow {
     this.setState({ noiseFailures: failures });
 
     if (failures < 2) {
-      await this.speakId('ui.noise');
-      if (turnId !== this.state.turnId) return;
+      this.setState({ statusText: this.t('noiseRetry') });
       if (this.state.handsFree) this.beginListening('story', turnId);
     } else {
-      this.setState({ screen: 'cards', handsFree: false });
-      await this.speakId('ui.cards');
+      this.setState({ screen: 'cards', handsFree: false, statusText: this.t('cardsTitle') });
     }
   }
 
-  async handleSilence(turnId = this.state.turnId) {
-    if (turnId !== this.state.turnId) return;
-    if (this.state.screen !== 'listening' && this.state.screen !== 'confirm') return;
-    this.voice.stopListening();
-    await this.speakId('ui.silence');
-    if (turnId !== this.state.turnId) return;
-    if (this.state.handsFree && (this.state.screen === 'listening' || this.state.screen === 'confirm')) {
-      this.beginListening('story', turnId);
-    }
-  }
-
-  async askConfirmation(situation, topicId = null, turnId = this.state.turnId) {
+  askConfirmation(situation, topicId = null, turnId = this.state.turnId) {
     const entry = this.getEntry(situation, this.state.lang, topicId);
     if (!entry) return;
-    this.setState({ screen: 'confirm', situation, topicId });
-    const hasTopicLocale = Boolean(topicId && this.getTopic(topicId)?.locales?.[this.state.lang]);
-    const audioId = hasTopicLocale ? `${topicId}.confirm` : `${situation}.confirm`;
-    await this.speakId(audioId, { fallbackText: entry.confirmPrompt });
-    if (turnId !== this.state.turnId) return;
+    this.setState({
+      screen: 'confirm',
+      situation,
+      topicId,
+      skippedConfirm: false,
+      statusText: entry.confirmPrompt,
+    });
     if (this.state.handsFree) this.beginListening('yesno', turnId);
   }
 
-  async confirmYes() {
-    const turn = this.startTurn({ keepContext: true });
-    await this.presentAnswer(true, turn);
+  confirmYes() {
+    this.startTurn({ keepContext: true });
+    this.setState({ skippedConfirm: false });
+    this.presentAnswer(false);
   }
 
-  async confirmNo() {
+  confirmNo() {
     const prevRejections = this.state.rejections;
     const turn = this.startTurn({ keepContext: false });
     const rejections = prevRejections + 1;
     this.setState({ rejections });
     if (rejections >= 2) {
-      this.setState({ screen: 'cards', handsFree: false });
-      await this.speakId('ui.cards');
+      this.setState({ screen: 'cards', handsFree: false, statusText: this.t('cardsTitle') });
       return;
     }
-    this.setState({ screen: 'listening' });
-    await this.speakId('ui.retry');
-    if (turn !== this.state.turnId) return;
+    this.setState({ screen: 'listening', statusText: this.t('retryAsk') });
     if (this.state.handsFree) this.beginListening('story', turn);
   }
 
-  async selectCard(situation) {
-    this.audio?.unlock();
-    const turn = this.startTurn({ keepContext: false });
-    this.setState({ situation, topicId: null });
-    await this.presentAnswer(true, turn);
+  selectCard(situation) {
+    this.startTurn({ keepContext: false });
+    this.setState({ situation, topicId: null, skippedConfirm: false });
+    this.presentAnswer(false);
   }
 
   formatDuration(slots, lang) {
@@ -774,69 +749,24 @@ export class ConversationFlow {
     return (TEMPLATES[this.state.lang] || TEMPLATES.hi)();
   }
 
-  async presentAnswer(speakOut = true, turnId = this.state.turnId) {
+  presentAnswer(skippedConfirm = this.state.skippedConfirm) {
     const entry = this.getEntry();
     if (!entry) return;
-    const sit = this.state.situation;
-    // Stay on answer screen until user clicks mic/Ask another question; do not auto-listen
-    this.setState({ screen: 'answer', focusedField: null, handsFree: false });
-    if (!speakOut) return;
-
-    const hasTopicLocale = Boolean(this.state.topicId && this.getTopic(this.state.topicId)?.locales?.[this.state.lang]);
-    const rightsId = hasTopicLocale ? `${this.state.topicId}.rights` : `${sit}.rights`;
-    const sayId = hasTopicLocale ? `${this.state.topicId}.say` : `${sit}.say`;
-    const nextId = hasTopicLocale ? `${this.state.topicId}.next` : `${sit}.next`;
-
-    this.audio?.preload([sayId, nextId], this.state.lang);
-    await this.speakId(rightsId, { fallbackText: (entry.rights || []).slice(0, 2).join(' ') });
+    const personal = this.buildPersonalizedOpening();
+    this.setState({
+      screen: 'answer',
+      orbPhase: 'done',
+      handsFree: false,
+      focusedField: null,
+      skippedConfirm,
+      statusText: personal || entry.label,
+    });
   }
 
-  async answerFocusedField(field, turnId = this.state.turnId) {
+  handleVoiceCommand(cmd) {
     const entry = this.getEntry();
-    if (!entry) return;
-    const sit = this.state.situation;
-    const hasTopicLocale = Boolean(this.state.topicId && this.getTopic(this.state.topicId)?.locales?.[this.state.lang]);
-    const prefix = hasTopicLocale ? this.state.topicId : sit;
-
-    if (field === 'say' || field === 'next' || field === 'rights') {
-      const fallbackText =
-        field === 'say'
-          ? entry.whatToSay
-          : field === 'next'
-            ? entry.nextStep
-            : (entry.rights || []).slice(0, 2).join(' ');
-      await this.speakId(`${prefix}.${field}`, { fallbackText });
-      return;
-    }
-
-    let textToSpeak = '';
-    if (field === 'documents') textToSpeak = entry.documents || entry.nextStep;
-    else if (field === 'cost') textToSpeak = entry.cost || '15100 पर कानूनी मदद मुफ़्त है।';
-    else if (field === 'time') textToSpeak = entry.timeNote || entry.nextStep;
-    else if (field === 'who') textToSpeak = entry.helpline?.label || entry.nextStep;
-
-    await this.voice.speak(textToSpeak, { lang: this.state.lang, rate: 0.9 });
-  }
-
-  async handleVoiceCommand(cmd) {
-    const turn = this.state.turnId;
-    const entry = this.getEntry();
-    if (cmd === 'say' && entry) {
-      this.setState({ focusedField: 'say' });
-      await this.answerFocusedField('say', turn);
-    } else if (cmd === 'next' && entry) {
-      this.setState({ focusedField: 'next' });
-      await this.answerFocusedField('next', turn);
-    } else if (cmd === 'repeat') {
-      await this.presentAnswer(true, turn);
-    } else if (cmd === 'slow') {
-      const slow = !this.state.slowMode;
-      this.audio?.setSlowMode(slow);
-      this.voice.setSlowMode(slow);
-      this.setState({ slowMode: slow });
-      await this.presentAnswer(true, turn);
-    } else if (cmd === 'restart') {
-      await this.startHome();
+    if (cmd === 'restart') {
+      this.startHome();
     } else if (cmd === 'language') {
       const order = ['hi', 'en', 'mr', 'ta', 'te', 'bn', 'kn', 'gu'];
       const next = order[(order.indexOf(this.state.lang) + 1) % order.length];
@@ -848,11 +778,13 @@ export class ConversationFlow {
     }
   }
 
-  async triggerPanic() {
-    this.audio?.unlock();
+  triggerPanic() {
     this.startTurn({ keepContext: false });
-    this.setState({ screen: 'panic', handsFree: false });
-    await this.speakId('ui.panic');
+    this.setState({
+      screen: 'panic',
+      handsFree: false,
+      statusText: this.t('panicTitle'),
+    });
   }
 
   openWhatsAppShare() {
