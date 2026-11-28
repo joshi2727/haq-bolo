@@ -50,3 +50,8 @@ I used **Wispr Flow** (voice dictation) for this build instead of typing. Haq Bo
 - Removed all spoken output (`js/audio.js`, `speechSynthesis`, `/audio` Docker copy, Replay/Slow down/Captions controls) so the app never speaks automatically and loads fast.
 - Kept continuous `SpeechRecognition` + Web Audio bandpass VAD (`js/listener.js`) across all 8 languages, with immediate mic start, clear visual orb states (*Listening / Understanding / Done*), and on-screen 5s silence prompt.
 - Shortened flow: strong topic matches go straight to the answer screen with a *"Not what you meant?"* link; weak matches show 1 confirmation card.
+
+### Step 7 — Voice-In, Text-Out Pivot
+- Removed all spoken output (`js/audio.js`, `speechSynthesis`, `/audio` Docker copy, Replay/Slow down/Captions controls) so the app never speaks automatically and loads fast.
+- Kept continuous `SpeechRecognition` + Web Audio bandpass VAD (`js/listener.js`) across all 8 languages, with immediate mic start, clear visual orb states (*Listening / Understanding / Done*), and on-screen 5s silence prompt.
+- Shortened flow: strong topic matches go straight to the answer screen with a *"Not what you meant?"* link; weak matches show 1 confirmation card.
