@@ -60,9 +60,14 @@ Every day, millions of daily-wage labourers, construction and domestic workers, 
 - **Fact verification:** All entries in `data/topics.json` and `data/knowledge.json` are marked `// TODO_VERIFY` for final human legal review before submission.
 - **Android mic & TTS:** Web Speech API continuous restarts and non-Hindi recognition should be verified on a physical Android Chrome device over HTTPS.
 
-## Wispr Flow Note
-> **[TO BE FILLED BY AUTHOR BEFORE SUBMISSION]**
-> Describe honestly how **Wispr Flow** (voice dictation) was used during this build (see also `BUILD_LOG.md`).
+## How I used Wispr Flow to build this
+I used **Wispr Flow** (voice dictation) throughout this build, speaking instead of typing. A voice-first product felt like the right one to build by voice.
+
+- **Prompting:** I dictated my prompts to the AI app builder (Antigravity), from the first build prompt through to the later ones.
+- **Changes and fixes:** When I tested the app and found something wrong or wanted something changed, I described it out loud with Wispr Flow and sent that as the next prompt.
+- **Everything else:** I also used it for the other writing and instructions around the project.
+
+Speaking let me explain problems quickly and in my own natural words, including mixed Hindi and English, which is how the people Haq Bolo is for really talk. More detail is in [`BUILD_LOG.md`](BUILD_LOG.md).
 
 ---
 *Disclaimer: Haq Bolo provides legal awareness, not legal advice. Your voice is processed by your browser's speech service and is never saved or uploaded.*

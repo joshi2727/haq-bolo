@@ -1,8 +1,16 @@
 # Haq Bolo — Build Log (`BUILD_LOG.md`)
 
-## Wispr Flow Note
-> **[TO BE FILLED BY AUTHOR BEFORE SUBMISSION]**
-> Describe honestly how you used **Wispr Flow** (voice dictation) during this build—for example, dictating prompts, bug reports, Hinglish test phrases, or README/documentation edits.
+## How I Used Wispr Flow
+
+I used **Wispr Flow** (voice dictation) for this build instead of typing. Haq Bolo is a voice-first product, so building it by voice felt natural.
+
+**1. Prompting.** I dictated my prompts to the AI app builder (Antigravity) by voice, from the first build prompt through to the later ones.
+
+**2. Changes and fixes.** After testing the app, I described bugs and changes out loud with Wispr Flow and used that as the next prompt. Examples of the kind of changes I asked for this way: improving how the app listens, making answers more specific, and improving the voice quality.
+
+**3. Everything else.** I also used Wispr Flow for the other instructions and writing around the project, such as notes and documentation edits.
+
+**Why it helped.** Speaking let me explain problems quickly, in my own words and in mixed Hindi and English, which is how the app's users talk too. It was faster than typing, especially for long prompts and for describing bugs while I was testing on my phone.
 
 ---
 
