@@ -690,18 +690,18 @@ export class ConversationFlow {
     this.voice.stopListening();
     await this.speakId('ui.silence');
     if (turnId !== this.state.turnId) return;
-    if (this.state.handsFree) this.beginListening('story', turnId);
+    if (this.state.handsFree && (this.state.screen === 'listening' || this.state.screen === 'confirm')) {
+      this.beginListening('story', turnId);
+    }
   }
 
   async askConfirmation(situation, topicId = null, turnId = this.state.turnId) {
     const entry = this.getEntry(situation, this.state.lang, topicId);
     if (!entry) return;
     this.setState({ screen: 'confirm', situation, topicId });
-    if (topicId && entry.confirmPrompt) {
-      await this.voice.speak(entry.confirmPrompt, { lang: this.state.lang, rate: 0.9 });
-    } else {
-      await this.speakId(`${situation}.confirm`);
-    }
+    const hasTopicLocale = Boolean(topicId && this.getTopic(topicId)?.locales?.[this.state.lang]);
+    const audioId = hasTopicLocale ? `${topicId}.confirm` : `${situation}.confirm`;
+    await this.speakId(audioId, { fallbackText: entry.confirmPrompt });
     if (turnId !== this.state.turnId) return;
     if (this.state.handsFree) this.beginListening('yesno', turnId);
   }
@@ -774,48 +774,44 @@ export class ConversationFlow {
     const entry = this.getEntry();
     if (!entry) return;
     const sit = this.state.situation;
-    this.setState({ screen: 'answer', focusedField: null });
+    // Stay on answer screen until user clicks mic/Ask another question; do not auto-listen
+    this.setState({ screen: 'answer', focusedField: null, handsFree: false });
     if (!speakOut) return;
 
-    // Speak personalized slot line if user mentioned duration/amount
-    const personalLine = this.buildPersonalizedOpening();
-    if (personalLine) {
-      await this.voice.speak(personalLine, { lang: this.state.lang, rate: 0.9 });
-      if (turnId !== this.state.turnId) return;
-    }
-
-    // Speak Your Rights for the specific topic (or pre-generated audio if general)
     const hasTopicLocale = Boolean(this.state.topicId && this.getTopic(this.state.topicId)?.locales?.[this.state.lang]);
-    if (hasTopicLocale && entry.rights?.length) {
-      await this.voice.speak(entry.rights.slice(0, 2).join(' '), { lang: this.state.lang, rate: 0.9 });
-    } else {
-      this.audio?.preload([`${sit}.say`, `${sit}.next`], this.state.lang);
-      await this.speakId(`${sit}.rights`);
-    }
-    if (turnId !== this.state.turnId) return;
+    const rightsId = hasTopicLocale ? `${this.state.topicId}.rights` : `${sit}.rights`;
+    const sayId = hasTopicLocale ? `${this.state.topicId}.say` : `${sit}.say`;
+    const nextId = hasTopicLocale ? `${this.state.topicId}.next` : `${sit}.next`;
 
-    if (this.state.handsFree && this.state.screen === 'answer') {
-      this.beginListening('yesno', turnId);
-    }
+    this.audio?.preload([sayId, nextId], this.state.lang);
+    await this.speakId(rightsId, { fallbackText: (entry.rights || []).slice(0, 2).join(' ') });
   }
 
   async answerFocusedField(field, turnId = this.state.turnId) {
     const entry = this.getEntry();
     if (!entry) return;
+    const sit = this.state.situation;
+    const hasTopicLocale = Boolean(this.state.topicId && this.getTopic(this.state.topicId)?.locales?.[this.state.lang]);
+    const prefix = hasTopicLocale ? this.state.topicId : sit;
+
+    if (field === 'say' || field === 'next' || field === 'rights') {
+      const fallbackText =
+        field === 'say'
+          ? entry.whatToSay
+          : field === 'next'
+            ? entry.nextStep
+            : (entry.rights || []).slice(0, 2).join(' ');
+      await this.speakId(`${prefix}.${field}`, { fallbackText });
+      return;
+    }
+
     let textToSpeak = '';
     if (field === 'documents') textToSpeak = entry.documents || entry.nextStep;
     else if (field === 'cost') textToSpeak = entry.cost || '15100 पर कानूनी मदद मुफ़्त है।';
     else if (field === 'time') textToSpeak = entry.timeNote || entry.nextStep;
     else if (field === 'who') textToSpeak = entry.helpline?.label || entry.nextStep;
-    else if (field === 'say') textToSpeak = entry.whatToSay;
-    else if (field === 'next') textToSpeak = entry.nextStep;
-    else textToSpeak = (entry.rights || []).slice(0, 2).join(' ');
 
     await this.voice.speak(textToSpeak, { lang: this.state.lang, rate: 0.9 });
-    if (turnId !== this.state.turnId) return;
-    if (this.state.handsFree && this.state.screen === 'answer') {
-      this.beginListening('yesno', turnId);
-    }
   }
 
   async handleVoiceCommand(cmd) {

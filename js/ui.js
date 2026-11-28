@@ -539,8 +539,10 @@ async function init() {
     audio.unlock();
     els.sayItStatement.textContent = statement;
     els.sayItModal.classList.remove('hidden');
-    if (flow.state.situation) {
-      audio.speak(`${flow.state.situation}.say`, { volume: 1.0, rate: 0.92, lang: flow.state.lang });
+    if (flow.state.topicId && flow.getTopic(flow.state.topicId)?.locales?.[flow.state.lang]) {
+      audio.speak(`${flow.state.topicId}.say`, { volume: 1.0, rate: 0.92, lang: flow.state.lang, fallbackText: statement });
+    } else if (flow.state.situation) {
+      audio.speak(`${flow.state.situation}.say`, { volume: 1.0, rate: 0.92, lang: flow.state.lang, fallbackText: statement });
     } else {
       voice.speak(statement, { volume: 1.0, rate: 0.9, lang: flow.state.lang });
     }
@@ -552,10 +554,13 @@ async function init() {
   });
 
   els.sayItReplayBtn.addEventListener('click', () => {
-    if (flow.state.situation) {
-      audio.speak(`${flow.state.situation}.say`, { volume: 1.0, rate: 0.92, lang: flow.state.lang });
+    const stmt = els.sayItStatement.textContent;
+    if (flow.state.topicId && flow.getTopic(flow.state.topicId)?.locales?.[flow.state.lang]) {
+      audio.speak(`${flow.state.topicId}.say`, { volume: 1.0, rate: 0.92, lang: flow.state.lang, fallbackText: stmt });
+    } else if (flow.state.situation) {
+      audio.speak(`${flow.state.situation}.say`, { volume: 1.0, rate: 0.92, lang: flow.state.lang, fallbackText: stmt });
     } else {
-      voice.speak(els.sayItStatement.textContent, { volume: 1.0, rate: 0.9, lang: flow.state.lang });
+      voice.speak(stmt, { volume: 1.0, rate: 0.9, lang: flow.state.lang });
     }
   });
 

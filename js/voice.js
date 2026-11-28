@@ -49,6 +49,7 @@ export class VoiceEngine {
     this.silenceTimer = null;
     this.speechToken = 0;
     this.voices = [];
+    this.lockedVoiceByLang = {};
     this.audioCtx = null;
     this.analyser = null;
     this.micStream = null;
@@ -116,6 +117,9 @@ export class VoiceEngine {
   }
 
   pickVoice(langCode) {
+    if (this.lockedVoiceByLang[langCode]) {
+      return { voice: this.lockedVoiceByLang[langCode], missing: false };
+    }
     if (!this.voices.length) this.loadVoices();
     const bcp = LANG_BCP47[langCode] || 'hi-IN';
     const short = bcp.split('-')[0].toLowerCase();
@@ -126,6 +130,7 @@ export class VoiceEngine {
       .sort((a, b) => b.s - a.s);
 
     if (ranked.length > 0) {
+      this.lockedVoiceByLang[langCode] = ranked[0].v;
       return { voice: ranked[0].v, missing: false };
     }
 
