@@ -66,7 +66,7 @@ I used **Wispr Flow** (voice dictation) throughout this build, speaking instead 
 - **Changes and fixes:** When I tested the app and found something wrong or wanted something changed, I described it out loud with Wispr Flow and sent that as the next prompt.
 - **Everything else:** I also used it for the other writing and instructions around the project.
 
-Speaking let me explain problems quickly and in my own natural words, including mixed Hindi and English, which is how the people Haq Bolo is for really talk. More detail is in [`BUILD_LOG.md`](BUILD_LOG.md).
+Speaking let me explain problems quickly and in my own natural words, including mixed Hindi and English, which is how the people Haq Bolo is for really talk.
 
 ---
 *Disclaimer: Haq Bolo provides legal awareness, not legal advice. Your voice is processed by your browser's speech service and is never saved or uploaded.*
