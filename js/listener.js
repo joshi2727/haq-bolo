@@ -50,8 +50,14 @@ export class VoiceListener {
       onDebug,
     };
 
+    const ua = navigator.userAgent || '';
+    this.isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.maxTouchPoints > 1 && /Macintosh/i.test(ua));
+    this.isMobile = this.isIOS || /Android|Mobile/i.test(ua);
+
+    const vadParam = new URLSearchParams(window.location.search).get('vad');
     this.noisyMode = false;
-    this.vadDisabled = new URLSearchParams(window.location.search).get('vad') === '0';
+    // Skip concurrent getUserMedia VAD on mobile by default so SpeechRecognition gets exclusive mic access
+    this.vadDisabled = vadParam === '0' || (this.isMobile && vadParam !== '1');
     this.debugEnabled = new URLSearchParams(window.location.search).get('debug') === '1';
 
     this.micStream = null;
@@ -171,20 +177,21 @@ export class VoiceListener {
 
   /**
    * Listen continuously until end-of-speech, 5s initial silence, 45s cap, or Done tap.
+   * Starts SpeechRecognition synchronously inside the user gesture for mobile compatibility.
    * Returns Promise<{ text, confidence, reason, errorType? }>
    */
-  async listen({ mode = 'story', lang = 'hi' } = {}) {
+  listen({ mode = 'story', lang = 'hi' } = {}) {
     if (!this.isSupported()) {
-      return { text: '', confidence: 0, reason: 'error', errorType: 'unsupported' };
+      return Promise.resolve({ text: '', confidence: 0, reason: 'error', errorType: 'unsupported' });
     }
 
     this.abort();
 
-    const vadReady = await this.ensureVadPipeline();
     const baseSilenceMs = mode === 'yesno' ? 1500 : 3000;
-    const silenceMs = vadReady
+    let vadActive = false;
+    const getSilenceMs = () => (vadActive
       ? baseSilenceMs + (this.noisyMode ? 500 : 0)
-      : 3500; // timer-only fallback when VAD is disabled
+      : (mode === 'yesno' ? 1800 : 3500));
 
     return new Promise((resolve) => {
       let settled = false;
@@ -215,13 +222,6 @@ export class VoiceListener {
       let belowFrames = 0;
       let softVoiceFrames = 0;
 
-      const timeBuf = vadReady && this.analyserNode
-        ? new Float32Array(this.analyserNode.fftSize)
-        : null;
-      const freqBuf = vadReady && this.analyserNode
-        ? new Uint8Array(this.analyserNode.frequencyBinCount)
-        : null;
-
       const getFullText = () => mergeWithOverlap(
         mergeWithOverlap(committed, currentInstanceCommitted),
         currentInterim
@@ -236,7 +236,7 @@ export class VoiceListener {
           speech: isSpeechNow ? 'YES' : 'no',
           silenceMs: hasAnySpeechOrResult ? Math.max(0, now - Math.max(lastResultAt, lastVadSpeechAt)) : 0,
           restarts,
-          mode: vadReady && !this.vadDisabled ? `${mode}${this.noisyMode ? '+noisy' : ''}` : `${mode} (timer-only)`,
+          mode: vadActive && !this.vadDisabled ? `${mode}${this.noisyMode ? '+noisy' : ''}` : `${mode} (timer-only)`,
           lastError: lastError || 'none',
         });
       };
@@ -253,6 +253,8 @@ export class VoiceListener {
 
         if (recognition) {
           recognition.onresult = null;
+          recognition.onspeechstart = null;
+          recognition.onspeechend = null;
           recognition.onerror = null;
           recognition.onend = null;
           try { recognition.abort(); } catch {}
@@ -297,15 +299,20 @@ export class VoiceListener {
         }
 
         const noResultFor = now - lastResultAt;
-        const noVadFor = vadReady && !this.vadDisabled ? (now - lastVadSpeechAt) : noResultFor;
+        const noVadFor = vadActive && !this.vadDisabled ? (now - lastVadSpeechAt) : noResultFor;
+        const silenceMs = getSilenceMs();
 
         if (!isSpeechNow && noResultFor >= silenceMs && noVadFor >= silenceMs) {
           finish('done');
         }
       }, 100);
 
-      // Web Audio VAD loop every 50ms
-      if (vadReady && this.analyserNode && timeBuf && freqBuf) {
+      // Web Audio VAD loop every 50ms (desktop only; started asynchronously so rec.start() keeps tap gesture)
+      const startVadLoop = () => {
+        if (settled || this.vadDisabled || !this.analyserNode) return;
+        vadActive = true;
+        const timeBuf = new Float32Array(this.analyserNode.fftSize);
+        const freqBuf = new Uint8Array(this.analyserNode.frequencyBinCount);
         vadInterval = setInterval(() => {
           if (settled || !this.analyserNode) return;
           this.analyserNode.getFloatTimeDomainData(timeBuf);
@@ -380,18 +387,37 @@ export class VoiceListener {
           this.cb.onAudioLevel(bars);
           emitDebug(rms);
         }, 50);
-      }
+      };
 
       const startInstance = () => {
         if (settled) return;
         const rec = new SpeechRecognition();
         rec.lang = LANG_BCP47[lang] || 'hi-IN';
-        rec.continuous = true;
+        rec.continuous = !this.isIOS;
         rec.interimResults = true;
         rec.maxAlternatives = 3;
 
         currentInstanceCommitted = '';
         currentInterim = '';
+
+        rec.onspeechstart = () => {
+          if (settled) return;
+          hasAnySpeechOrResult = true;
+          lastVadSpeechAt = Date.now();
+          if (!vadActive) {
+            isSpeechNow = true;
+            this.cb.onSpeakingState(true);
+          }
+        };
+
+        rec.onspeechend = () => {
+          if (settled) return;
+          if (!vadActive) {
+            isSpeechNow = false;
+            lastVadSpeechAt = Date.now();
+            this.cb.onSpeakingState(false);
+          }
+        };
 
         rec.onresult = (event) => {
           if (settled) return;
@@ -500,6 +526,12 @@ export class VoiceListener {
       };
 
       startInstance();
+
+      if (!this.vadDisabled) {
+        this.ensureVadPipeline().then((ready) => {
+          if (!settled && ready) startVadLoop();
+        });
+      }
     });
   }
 }

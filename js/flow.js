@@ -466,8 +466,7 @@ export class ConversationFlow {
     });
   }
 
-  async startVoiceInteraction() {
-    await this.listener?.unlockAudioContext();
+  startVoiceInteraction() {
     const turn = this.startTurn({ keepContext: false });
     this.setState({
       handsFree: true,

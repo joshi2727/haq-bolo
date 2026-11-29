@@ -824,10 +824,6 @@ input:focus-visible {
     min-height: 44px;
   }
 
-  #captionsToggleLabel {
-    display: none;
-  }
-
   .captions-text {
     font-size: 19px;
   }
